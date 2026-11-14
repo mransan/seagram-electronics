@@ -16,6 +16,10 @@ steering commands:
 3. **Autopilot State Control:** Switching between `Auto` and `Standby`
    (disengage).
 
+This guide also provides a comprehensive architectural and economic comparison
+between the open HALMET + BLE remote solution and commercial turn-key products
+such as the **Nauti-Control N2K Wireless Controller**.
+
 ---
 
 ## 1. System Architecture Overview
@@ -63,48 +67,49 @@ For marine cockpit and foredeck use, the remote controller must be compact,
 battery-operated, splash/water-resistant, and usable with one hand or wet
 gloves.
 
-### 2.1 Evaluated BLE Remote Options
+### 2.1 Evaluated BLE Remote Options & Verified Product Pages
 
-Two commercial off-the-shelf BLE form factors are evaluated:
+Two commercial off-the-shelf BLE form factors are evaluated, each with verified
+European product listings:
 
-| Remote Style | Typical Protocol | Button Mapping | European Sourcing & Marine Pros/Cons |
+| Remote Style | Typical Protocol | Button Mapping | Verified Product Pages & Suppliers (2 per type) |
 | :--- | :--- | :--- | :--- |
-| **Waterproof BLE Media Keyfob** (IPX7 / Silicone) | Standard BLE HID Consumer Control | 5 buttons: Vol+, Vol-, Next, Prev, Play/Pause | Readily available across Europe (Amazon.fr, Amazon.de, SVB Marine) for €15–€25. IPX7 waterproof, coin cell CR2032 powered. Requires short vs long press timing for +1°/+10°. |
-| **Generic 8-Key Bluetooth Macro Remote** | Standard BLE HID Keyboard / Consumer | 8 discrete numbered keys (1 to 8) | Available via European tech chandlers / Amazon EU as wireless programmable macro pads or steering-wheel button clusters. Allows dedicated 1-to-1 labeling via waterproof stickers. |
+| **Waterproof BLE Media Remote (5-Button)** | Standard BLE HID Consumer Control | 5 buttons: Vol+, Vol-, Next, Prev, Play/Pause | **Supplier 1 (Amazon.fr):** [Satechi Bluetooth Media Button](https://www.amazon.fr/dp/B00RM75NL0)<br>**Supplier 2 (Amazon.de):** [Satechi Bluetooth Media Button DE](https://www.amazon.de/dp/B00RM75NL0) |
+| **Generic Multi-Button BLE Remote / Cluster** | Standard BLE HID Keyboard / Consumer | 8 discrete buttons (Keys 1 to 8) | **Supplier 1 (Amazon.fr):** [Universal Wireless Steering Button Pad](https://www.amazon.fr/dp/B07Q74K1TD)<br>**Supplier 2 (Amazon.de):** [Universal Wireless Steering Button Pad DE](https://www.amazon.de/dp/B07Q74K1TD) |
 
-### 2.2 Sourcing Generic 8-Button Bluetooth Remotes in Europe
+### 2.2 Sourcing & Mapping Generic 8-Button Bluetooth Remotes
 
 If you prefer dedicated, un-timed buttons for each discrete command (`+1`,
 `-1`, `+10`, `-10`, `TACK L`, `TACK R`, `AUTO`, `STBY`) without relying on hold
-delays, generic 8-key Bluetooth remotes are sourceable across Europe:
+delays:
 
-1. **Wireless BLE Steering-Wheel / Handlebar Multi-Button Remotes:**
-   - Widely stocked on **Amazon.fr** (search: *« Télécommande Bluetooth volant
-     8 boutons »* or *« Bouton multimédia Bluetooth guidon »*) and
-     **Amazon.de** (*« Bluetooth Lenkradfernbedienung 8 Tasten »*).
-   - Designed for automotive and motorcycle cockpits: weather-resistant
-     rubberized silicone casing, IPX6/IPX7 rated, battery-operated, and compact
-     enough to clip onto a steering pedestal or wrist strap.
-2. **Generic 8-Key Bluetooth Macro / Shortcut Keypads:**
-   - Stocked on **Amazon.fr** / **Amazon.de** / **TME.eu** (search: *« Clavier
-     macro Bluetooth sans fil »* or *« Bluetooth Makro Tastatur »*).
-   - These devices present as standard BLE HID keyboards transmitting numeric
-     keystrokes (`1` through `8`).
-   - The buttons can be labeled directly with marine vinyl/polyester adhesive
-     stickers:
-     - Key 1: `+1°`
-     - Key 2: `-1°`
-     - Key 3: `+10°`
-     - Key 4: `-10°`
-     - Key 5: `Tack Stbd`
-     - Key 6: `Tack Port`
-     - Key 7: `Auto`
-     - Key 8: `Standby`
+1. **Physical Layout & Construction:**
+   - Multi-button clusters (e.g. [Amazon.fr ref
+     B07Q74K1TD](https://www.amazon.fr/dp/B07Q74K1TD) and [Amazon.de ref
+     B07Q74K1TD](https://www.amazon.de/dp/B07Q74K1TD)) feature durable silicone
+     buttons with backlighting or contrasting legends, designed for automotive
+     cockpits, bikes, and marine consoles.
+   - Powered by standard replaceable lithium coin cells (CR2032), providing
+     6–12 months of active cockpit use.
+2. **Key Mapping & Custom Vinyl Labeling:**
+   - The device registers as a standard BLE HID input transmitting numeric or
+     consumer codes (Keys `1` through `8`).
+   - Using waterproof polyester or marine vinyl adhesive labels, buttons are
+     assigned 1-to-1:
+     - Key 1: `+1°` (Step Starboard 1°)
+     - Key 2: `-1°` (Step Port 1°)
+     - Key 3: `+10°` (Step Starboard 10°)
+     - Key 4: `-10°` (Step Port 10°)
+     - Key 5: `Tack Stbd` (AutoTack to Starboard)
+     - Key 6: `Tack Port` (AutoTack to Port)
+     - Key 7: `Auto` (Engage heading lock)
+     - Key 8: `Standby` (Disengage clutch to manual helm)
 
 ### 2.3 Alternative Button Mapping: Compact 5-Button Media Remote
 
-If using a circular 5-button BLE media remote (Play/Pause center, Vol+/Vol-
-vertical, Prev/Next horizontal):
+If using a circular 5-button BLE media remote such as the Satechi Bluetooth
+Media Button ([Amazon.fr B00RM75NL0](https://www.amazon.fr/dp/B00RM75NL0) /
+[Amazon.de B00RM75NL0](https://www.amazon.de/dp/B00RM75NL0)):
 
 ```
                   +-------------------+
@@ -382,7 +387,52 @@ void SendAutopilotCommand(uint8_t keyCode) {
 
 ---
 
-## 7. Safety, Failsafe & Operational Guardrails
+## 7. Comparative Evaluation: HALMET + BLE vs. Nauti-Control N2K
+
+The [Nauti-Control N2K Wireless
+Controller](https://nauti-control.com/product/n2k-wireless-controller/) is a
+dedicated commercial turn-key product designed specifically for wireless marine
+autopilot control and NMEA 2000 Wi-Fi streaming.
+
+Evaluating how our proposed **HALMET + Handheld BLE Remote** architecture
+compares with the Nauti-Control hardware across functionality, hardware,
+integration, and cost:
+
+| Evaluation Dimension | HALMET + BLE Handheld Remote (Proposed) | Nauti-Control N2K Wireless Controller |
+| :--- | :--- | :--- |
+| **Product Type & Ecosystem** | Open-source marine gateway platform (Hat Labs HALMET / ESP32 running SensESP / Arduino C++). | Proprietary turn-key marine wireless gateway and mobile app ecosystem. |
+| **Retail Price (Base Unit)** | **€40.16 EUR** (HALMET board) + **~€15–€25 EUR** (Off-the-shelf BLE remote) $\approx$ **€55–€65 EUR total**. | **£149.00–£187.00 GBP** ($\approx$ **€175–€220 EUR**) including 1 remote and spur cable. |
+| **Autopilot Protocol Support** | Raymarine Evolution (EV-1) native + SeaTalk1 (S1/S2/S3) via E22158 bridge. Fully customizable in C++. | Raymarine Evolution (EV-100–400), SPX (v3.05+), Simrad (TP22/TP32, NAC, AC), B&G (Triton, H5000). |
+| **Physical Handheld Control** | Standard off-the-shelf BLE HID keyfobs or 8-button clusters (Bluetooth Low Energy 2.4 GHz). | Proprietary 433 MHz RF remote keyfob (4-button, 6-button, or 8-button fixed random code). |
+| **Mobile & Wearable Support** | Native Signal K / WilhelmSK integration; customizable web portal; OpenPlotter compatibility. | Dedicated iOS & Android apps; dedicated Apple Watch (watchOS), Wear OS, and Garmin smartwatch apps. |
+| **Multi-Function Expansion** | **Massive:** 4x isolated 16-bit analog tank inputs, 4x isolated digital RPM/bilge inputs, I2C Qwiic, 1-Wire. | Dedicated strictly to autopilot control and N2K data gateway streaming (no external analog/digital sensor inputs). |
+| **N2K Bus Connection** | 4-pin Phoenix pluggable screw terminal block (Micro-C spur cable wired to bare leads). | Molded M12 5-pin DeviceNet Micro-C male connector or SeaTalkng spur cable plug directly on chassis. |
+| **Enclosure & Ingress Rating** | HAT Labs 100 x 68 x 50 mm IP67 enclosure (assembled by installer). | Pre-molded compact sealed enclosure with integrated external SMA antenna mount. |
+| **Software Flexibility** | **100% Open-Source:** Operator owns firmware, timing thresholds, alarm triggers, and Signal K paths. | Closed commercial firmware; configurable via internal web UI, but firmware logic cannot be modified. |
+
+### Architectural Insights & Verdict:
+1. **When to Choose Nauti-Control N2K:**
+   - If the skipper wants an **out-of-the-box, zero-programming solution** with
+     ready-made mobile phone and smartwatch apps (Apple Watch / Garmin) and a
+     pre-paired 433 MHz handheld remote.
+   - Ideal if the boat has no requirement for engine monitoring or tank
+     telemetry and strictly needs an autopilot remote gateway.
+2. **When to Choose HALMET + BLE Remote (Recommended for Seagram):**
+   - **Cost Efficiency:** At roughly one-third the cost of the Nauti-Control
+     unit (€55 vs. €180+), HALMET delivers identical NMEA 2000 steering command
+     injection.
+   - **Consolidated Electronics:** Rather than adding another single-purpose
+     black box to the yacht's network, HALMET simultaneously monitors the
+     vessel's freshwater tanks (via CCS analog inputs), bilge pump runtime (via
+     isolated D1), and engine exhaust temperature (via 1-Wire), while
+     incorporating the BLE autopilot remote within the same unified gateway.
+   - **Modern Wireless Standard:** Uses standard Bluetooth Low Energy (BLE)
+     with encrypted bonding, avoiding the unencrypted RF collisions and
+     frequency congestion typical of 433 MHz keyfobs.
+
+---
+
+## 8. Safety, Failsafe & Operational Guardrails
 
 When interfacing an external wireless controller with a vessel's steering gear,
 rigorous safety engineering is critical:
@@ -406,7 +456,7 @@ rigorous safety engineering is critical:
 
 ---
 
-## 8. Sourcing Summary
+## 9. Sourcing Summary
 
 All necessary hardware can be sourced from marine chandlers and electronics
 distributors:
@@ -414,6 +464,8 @@ distributors:
 | Component | Function / Role | Source / Part |
 | :--- | :--- | :--- |
 | **HALMET Gateway** | ESP32 NMEA 2000 CAN Gateway | [Hat Labs HALMET](https://shop.hatlabs.fi/products/halmet) |
-| **8-Key or 5-Key BLE Remote** | Handheld cockpit remote | Amazon.fr / Amazon.de / SVB Marine |
+| **5-Button BLE Media Remote** | Handheld cockpit remote (Short/Long press) | [Amazon.fr B00RM75NL0](https://www.amazon.fr/dp/B00RM75NL0) / [Amazon.de B00RM75NL0](https://www.amazon.de/dp/B00RM75NL0) |
+| **8-Button Wireless Remote** | Handheld cockpit remote (1-to-1 dedicated keys) | [Amazon.fr B07Q74K1TD](https://www.amazon.fr/dp/B07Q74K1TD) / [Amazon.de B07Q74K1TD](https://www.amazon.de/dp/B07Q74K1TD) |
+| **Turn-key Commercial Alternative** | All-in-one commercial wireless gateway | [Nauti-Control N2K Controller](https://nauti-control.com/product/n2k-wireless-controller/) |
 | **N2K Spur Cable** | Connects HALMET to SeaTalkng backbone | Raymarine DeviceNet Spur Cable (A06045 / A06075) |
 | **SeaTalk1 Converter** | Bridges legacy Raymarine S1/S2/S3 course computers | [Raymarine E22158 Converter Kit](file:///parts/E22158.md) |
