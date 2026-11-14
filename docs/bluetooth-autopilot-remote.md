@@ -4,14 +4,15 @@ This document evaluates the electrical, wireless, and software architecture for
 integrating an off-the-shelf handheld Bluetooth (BLE) remote control with the
 **HALMET** gateway (Hat Labs Marine Engine & Tank Interface) connected to an
 NMEA 2000 (N2K) / SeaTalkng backbone to remotely control a marine autopilot
-(Raymarine Evolution EV-1 or SeaTalk1 S1/S2/S3 course computers).
+(whether a modern Raymarine Evolution EV-1 or a legacy SeaTalk1 S1/S2/S3 course
+computer bridged via a Raymarine E22158 converter).
 
 The primary objective is providing handheld wireless control of core autopilot
 steering commands:
 1. **Course Adjustments:** `+1°`, `-1°`, `+10°`, and `-10°`.
 2. **AutoTack Maneuvers:** Port tack (equivalent to `-1°` and `-10°` pressed
-   simultaneously) and Starboard tack (equivalent to `+1°` and `+10°` pressed
-   simultaneously).
+   simultaneously on a Raymarine control head) and Starboard tack (equivalent
+   to `+1°` and `+10°` pressed simultaneously).
 3. **Autopilot State Control:** Switching between `Auto` and `Standby`
    (disengage).
 
@@ -23,13 +24,12 @@ HALMET features an **Espressif ESP32-WROOM-32E** microcontroller with built-in
 2.4 GHz Wi-Fi and Bluetooth Low Energy (BLE v4.2), alongside an isolated CAN
 bus controller connected directly to the boat's NMEA 2000 backbone.
 
-Because HALMET is powered directly from the NMEA 2000 bus (via its onboard
-6–32V switching buck regulator), it remains energized whenever the navigation
-instrument network is active.
+Because HALMET is powered directly from the NMEA 2000 bus, it remains energized
+whenever the navigation instrument network is active.
 
 ```mermaid
 flowchart TD
-    REMOTE["Waterproof Handheld BLE Remote\n(BLE HID Peripheral / GATT Server)\ne.g. 5-Button Media Keyfob / Shutter"]
+    REMOTE["Waterproof Handheld BLE Remote\n(BLE HID Peripheral / GATT Server)\ne.g. 5-Button Media Remote or 8-Key Generic Pad"]
     
     subgraph HALMET["Hat Labs HALMET Gateway (ESP32)"]
         BLE_CLIENT["NimBLE Client / GATT Central\n(ESP32 Bluetooth Radio)"]
@@ -63,20 +63,48 @@ For marine cockpit and foredeck use, the remote controller must be compact,
 battery-operated, splash/water-resistant, and usable with one hand or wet
 gloves.
 
-### 2.1 Off-the-Shelf BLE Options
+### 2.1 Evaluated BLE Remote Options
 
-Commercial BLE handhelds generally fall into three categories:
+Two commercial off-the-shelf BLE form factors are evaluated:
 
-| Remote Style | Typical Protocol | Button Mapping | Marine Pros & Cons | Recommendation |
-| :--- | :--- | :--- | :--- | :--- |
-| **Waterproof BLE Media Keyfob** (IPX7 / Silicone) | Standard BLE HID Consumer Control | 5 buttons: Vol+, Vol-, Next, Prev, Play/Pause | Inexpensive ($15–$25); IPX7 rated; uses standard coin cell (CR2032); easily maps to `+1`, `-1`, `+10`, `-10`, `Standby`. | **Recommended (Best Off-The-Shelf)** |
-| **Custom 3D-Printed ESP32-C3 Remote** | Custom BLE GATT Service / ESP-NOW | Dedicated labeled buttons: `+1`, `-1`, `+10`, `-10`, `TACK L`, `TACK R`, `STBY` | 100% customizable layout; requires 3D printing, IP sealing, and battery management circuit. | Excellent DIY alternative if custom buttons are required. |
-| **433 MHz RF Keyfob + RXB6 Receiver** | 433 MHz ASK / OOK RF | 4 buttons (A, B, C, D) | Requires external RF receiver module wired to HALMET GPIOs; no encryption; prone to RF collisions. | Inferior to native ESP32 BLE. |
+| Remote Style | Typical Protocol | Button Mapping | European Sourcing & Marine Pros/Cons |
+| :--- | :--- | :--- | :--- |
+| **Waterproof BLE Media Keyfob** (IPX7 / Silicone) | Standard BLE HID Consumer Control | 5 buttons: Vol+, Vol-, Next, Prev, Play/Pause | Readily available across Europe (Amazon.fr, Amazon.de, SVB Marine) for €15–€25. IPX7 waterproof, coin cell CR2032 powered. Requires short vs long press timing for +1°/+10°. |
+| **Generic 8-Key Bluetooth Macro Remote** | Standard BLE HID Keyboard / Consumer | 8 discrete numbered keys (1 to 8) | Available via European tech chandlers / Amazon EU as wireless programmable macro pads or steering-wheel button clusters. Allows dedicated 1-to-1 labeling via waterproof stickers. |
 
-### 2.2 Recommended Button Mapping (5-Button Media Remote)
+### 2.2 Sourcing Generic 8-Button Bluetooth Remotes in Europe
 
-A standard 5-button circular BLE media remote (Play/Pause in center, Vol+/Vol-
-top/bottom, Prev/Next left/right) provides the most intuitive physical layout:
+If you prefer dedicated, un-timed buttons for each discrete command (`+1`,
+`-1`, `+10`, `-10`, `TACK L`, `TACK R`, `AUTO`, `STBY`) without relying on hold
+delays, generic 8-key Bluetooth remotes are sourceable across Europe:
+
+1. **Wireless BLE Steering-Wheel / Handlebar Multi-Button Remotes:**
+   - Widely stocked on **Amazon.fr** (search: *« Télécommande Bluetooth volant
+     8 boutons »* or *« Bouton multimédia Bluetooth guidon »*) and
+     **Amazon.de** (*« Bluetooth Lenkradfernbedienung 8 Tasten »*).
+   - Designed for automotive and motorcycle cockpits: weather-resistant
+     rubberized silicone casing, IPX6/IPX7 rated, battery-operated, and compact
+     enough to clip onto a steering pedestal or wrist strap.
+2. **Generic 8-Key Bluetooth Macro / Shortcut Keypads:**
+   - Stocked on **Amazon.fr** / **Amazon.de** / **TME.eu** (search: *« Clavier
+     macro Bluetooth sans fil »* or *« Bluetooth Makro Tastatur »*).
+   - These devices present as standard BLE HID keyboards transmitting numeric
+     keystrokes (`1` through `8`).
+   - The buttons can be labeled directly with marine vinyl/polyester adhesive
+     stickers:
+     - Key 1: `+1°`
+     - Key 2: `-1°`
+     - Key 3: `+10°`
+     - Key 4: `-10°`
+     - Key 5: `Tack Stbd`
+     - Key 6: `Tack Port`
+     - Key 7: `Auto`
+     - Key 8: `Standby`
+
+### 2.3 Alternative Button Mapping: Compact 5-Button Media Remote
+
+If using a circular 5-button BLE media remote (Play/Pause center, Vol+/Vol-
+vertical, Prev/Next horizontal):
 
 ```
                   +-------------------+
@@ -89,12 +117,7 @@ top/bottom, Prev/Next left/right) provides the most intuitive physical layout:
                   +-------------------+
 ```
 
-#### Multi-Press and Hold Logic in Firmware:
-Standard Raymarine p70 control heads provide dedicated keys for `+1`, `-1`,
-`+10`, and `-10`, while tacking is initiated by pressing `+1` and `+10`
-together (or `-1` and `-10` together). On a 5-button remote, this is mapped in
-HALMET's firmware using press timing:
-
+#### Multi-Press and Hold Timing Logic:
 * **Short Tap on `Next` ($< 500\,\text{ms}$):** Step course `+1°` Starboard.
 * **Long Press on `Next` ($> 800\,\text{ms}$):** Step course `+10°` Starboard.
 * **Double Tap on `Next` ($< 300\,\text{ms}$ interval):** Step course `+10°`
@@ -113,165 +136,181 @@ HALMET's firmware using press timing:
 
 ---
 
-## 3. BLE Implementation on HALMET (ESP32)
+## 3. BLE Implementation & Device Pairing Workflow
 
-### 3.1 BLE Architecture: Central (Client) Role
-In Bluetooth Low Energy topology:
-* The handheld keyfob acts as a **GATT Server / Peripheral** (advertising its
-  presence and exposing standard HID Human Interface Device services).
-* The **HALMET ESP32** acts as the **GATT Client / Central** device. It scans
-  for the specific MAC address or UUID of the keyfob, establishes an active
-  connection, pairs/bonds securely, and subscribes to HID notifications.
+### 3.1 Roles and Initial Discovery
+In Bluetooth Low Energy:
+* The **handheld remote** acts as a **GATT Server / Peripheral**, broadcasting
+  advertisement packets exposing the standard Human Interface Device (HID)
+  service (`0x1812`).
+* The **HALMET ESP32** acts as the **GATT Client / Central**, listening for
+  advertisements, establishing the connection, and handling security keys.
 
-### 3.2 Using NimBLE-Arduino for Stability and Low Memory
-Standard ESP32 Bluedroid Bluetooth stacks consume over 120 KB of RAM and 1 MB
-of flash memory, which can conflict with SensESP and NMEA 2000 libraries.
+### 3.2 First-Time Pairing & Bonding Procedure
 
-The **NimBLE-Arduino** library is strongly recommended for HALMET:
-* **Footprint:** Consumes 50% less RAM and 60% less flash than Bluedroid.
-* **Connection Resilience:** Offers superior automatic reconnection and timeout
-  handling when the handheld remote drops connection or goes into sleep mode to
-  conserve battery.
-* **Low Latency:** Processing latency between physical keypress and CAN bus
-  transmission is under $15\,\text{ms}$.
+How do HALMET and the remote recognize each other without a physical keyboard
+or screen on the HALMET gateway?
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Remote as BLE Remote (GATT Server)
-    participant NimBLE as HALMET NimBLE Client
-    participant Parser as Key Parser & Debounce
-    participant N2K as NMEA 2000 Stack (TWAI)
-    participant Bus as NMEA 2000 Backbone
+    participant User as Boat Operator
+    participant Web as HALMET SensESP Web UI (Phone/PC)
+    participant HALMET as HALMET ESP32 (NimBLE Central)
+    participant Remote as BLE Remote (GATT Peripheral)
 
-    Remote->>NimBLE: BLE HID Input Notification (Report 0x2A4D)
-    Note over NimBLE,Parser: Key: Next Track (0x00B5) Pressed
-    NimBLE->>Parser: Dispatch Raw HID Code
-    Parser->>Parser: Timing Evaluation (Short tap = +1° / Long press = +10°)
-    Parser->>N2K: Trigger Autopilot Command (+1° Starboard)
-    N2K->>Bus: PGN 126208 / PGN 126720 CAN Frames
-    Bus-->>N2K: Acknowledgment / State Echo
+    User->>Remote: Put in Pairing Mode (Hold Power/Center for 5s)
+    Remote-->>Remote: Fast Advertising (HID Service 0x1812)
+    User->>Web: Open HALMET Configuration Page -> BLE Remote
+    User->>Web: Click "Scan for BLE Remotes"
+    Web->>HALMET: Start Discovery Scan (10s)
+    HALMET->>Remote: Detect Advertisement (MAC & Device Name)
+    HALMET->>Web: Display Discovered Devices List
+    User->>Web: Select Remote ("BLE Remote" / AA:BB:CC:DD:EE:FF) & Click "Pair"
+    HALMET->>Remote: Establish BLE Connection & Request Bonding (Just Works / Passkey)
+    Remote-->>HALMET: Exchange Encryption Keys
+    HALMET->>HALMET: Persist Target MAC & Bond Keys to Flash (NVS)
+    HALMET->>Web: Status: "Paired & Bonded Successfully"
 ```
+
+1. **Initial Pairing Mode:**
+   - The user puts the remote into discovery/pairing mode (usually holding the
+     center or power button for 5 seconds until a status LED flashes rapidly).
+2. **Web UI Discovery Portal:**
+   - HALMET hosts a local SensESP web configuration page accessible via boat
+     Wi-Fi (`http://halmet.local` or through Signal K).
+   - In the **Bluetooth Remote Settings** tab, the operator clicks **"Scan for
+     Remotes"**. HALMET initiates a 10-second active BLE scan filtering for
+     devices advertising the HID Service UUID (`0x1812`).
+   - The UI lists all detected remotes with their advertised name, MAC address,
+     and signal strength (RSSI).
+3. **Bonding and Key Storage:**
+   - The operator clicks **"Pair"** next to their remote.
+   - HALMET connects, performs BLE security bonding (typically using BLE *Just
+     Works* or standard PIN encryption), and stores the remote's unique MAC
+     address and encryption keys into the ESP32's non-volatile flash storage
+     (NVS).
+4. **Autonomous Reconnection (Zero-Touch in Daily Use):**
+   - After initial setup, no web interaction is ever needed again.
+   - When HALMET boots up, it automatically starts targeted scanning for the
+     stored bonded MAC address.
+   - When the remote wakes up from sleep upon any button press, HALMET
+     instantaneously reconnects within $50\text{–}100\,\text{ms}$, verifies the
+     stored bond keys, and resumes listening for HID reports.
+
+### 3.3 Using NimBLE-Arduino
+The lightweight **NimBLE-Arduino** library is used on HALMET:
+* Consumes 50% less RAM than the default ESP32 Bluedroid stack, ensuring full
+  headroom for N2K packet processing and SensESP transforms.
+* Handles sleep/wake reconnection cycles smoothly without memory leaks.
+* Provides deterministic event callbacks for low-latency button response ($<
+  15\,\text{ms}$).
 
 ---
 
-## 4. NMEA 2000 & SeaTalk Autopilot Command Protocols
+## 4. Autopilot Command Generation & Network Agnosticism
 
-Raymarine autopilot systems process commands across NMEA 2000 using two
-distinct architectures depending on whether the vessel has an Evolution (EV-1)
-course computer or a legacy SmartPilot (S1, S2, S3) bridged via an E22158
-converter.
+A key architectural advantage of injecting commands via HALMET onto the NMEA
+2000 backbone is **network agnosticism**.
 
-### 4.1 Modern Raymarine Evolution Systems (EV-1 / ACU-100 / ACU-200 / p70)
+HALMET generates standardized NMEA 2000 / SeaTalkng command datagrams onto the
+CAN bus. The remote software running on HALMET does not need to know whether
+the autopilot actuator on the boat is a modern N2K Evolution system (EV-1 /
+ACU-100) or a legacy SeaTalk1 computer (SmartPilot S1, S2, S2G, S3). The
+SeaTalkng-to- SeaTalk1 converter ([Raymarine E22158](file:///parts/E22158.md))
+handles all downstream protocol conversion transparently.
 
-Raymarine Evolution course computers receive commands natively over the N2K bus
-via standard **NMEA Group Functions (PGN 126208)** and proprietary fast-packet
-containers:
+```mermaid
+flowchart LR
+    subgraph HALMET["HALMET Gateway"]
+        BUTTON["Remote Keypress\n(+1, -1, Tack, Auto)"] --> N2K_GEN["Generate Standard N2K\nAutopilot Command (PGN 126208 / 126720)"]
+    end
+    
+    N2K_GEN ==>|"Single Common N2K Command Format"| N2K_BUS["NMEA 2000 / SeaTalkng Backbone"]
+    
+    N2K_BUS -->|"Scenario A: Modern Autopilot"| EV1["Raymarine Evolution EV-1\n(Consumes N2K natively)"]
+    N2K_BUS -->|"Scenario B: Legacy Autopilot"| E22158["Raymarine E22158 Converter\n(Translates N2K -> ST1 0x86)"]
+    E22158 -->|"SeaTalk1 Yellow Wire"| S2["SmartPilot S2 / S3\n(Receives legacy datagram)"]
+```
 
-#### 1. Course Changes (`±1°`, `±10°`):
-Course changes can be commanded by altering the locked heading parameter using
-**PGN 126208 (NMEA Command Group Function)** targeting the EV-1 source address:
-* **Commanded PGN:** `127237` (Heading / Track Control) or Raymarine private
-  parameter group.
-* **Heading Step Logic:** Firmware tracks the current locked heading (received
-  from **PGN 127250 Vessel Heading** or **PGN 65360 Locked Heading**). When
-  `+1°` or `+10°` is triggered, the new commanded target heading is computed:
-  $$\text{New Heading} = (\text{Current Heading} + \Delta\text{Heading})
-  \pmod{360^\circ}$$
-* The new heading is converted to radians ($10^{-4}\,\text{rad}$) and
-  transmitted via PGN 126208.
+### 4.1 Common NMEA 2000 Command Format (Sent by HALMET)
 
-#### 2. Mode Changes (Auto / Standby):
-Autopilot state transitions are dispatched via PGN 126208 targeting Raymarine
-Manufacturer Code `0x073B` (decimal 1851):
-* **Function Code:** `0x01` (Command).
-* **Target PGN:** `0x1F112` (PGN 127250 / Pilot Mode).
-* **Mode Values:**
-  * `0x40` = Standby (Disengaged)
-  * `0x00` = Auto (Compass heading locked)
-  * `0x01` = Wind Vane Mode
-  * `0x02` = Track Mode (Waypoint navigation)
+HALMET emits two standard N2K command structures onto the backbone:
 
-### 4.2 Proprietary SeaTalkng Fast-Packet Protocol (PGN 126720)
+1. **Course Changes (`±1°`, `±10°`) via PGN 126208 (NMEA Command Group
+   Function):**
+   - Transmitted directly onto the N2K bus targeting Raymarine Manufacturer
+     Code `0x073B` (1851):
+     - **Function Code:** `0x01` (Command)
+     - **Target PGN:** `0x1F112` (PGN 127250 / Pilot Mode & Heading)
+     - **Heading Adjustment:** New target heading calculated as $(\text{Locked
+       Heading} + \Delta) \pmod{360^\circ}$ in radians.
+2. **Direct Keystroke Emulation via PGN 126720 (Raymarine Proprietary
+   Fast-Packet):**
+   - Emulates physical control head button presses (`+1`, `-1`, `+10`, `-10`,
+     `Auto`, `Standby`, `Tack Port`, `Tack Starboard`) using Raymarine
+     proprietary command payloads (`0x3B 0x07`).
+   - This single message stream commands both EV-1 course computers directly
+     and is bridged by the E22158 converter.
 
-For direct keystroke emulation matching a physical p70 control head, Raymarine
-uses **PGN 126720 (Proprietary Fast-Packet)**:
-* **Manufacturer ID:** `0x073B` (Raymarine little-endian: `0x3B, 0x07`).
-* **Industry Code:** `4` (Marine Industry).
-* **Command Header:** Emulates control head button presses directly to the
-  autopilot computer without calculating intermediate heading angles.
+### 4.2 Downstream Translation by the Raymarine E22158 Bridge
 
-### 4.3 Legacy SeaTalk1 Autopilots via Raymarine E22158 Converter
+For vessels equipped with a legacy course computer (such as Seagram's Raymarine
+S2 SmartPilot):
 
-If the vessel uses an Autohelm / Raymarine SmartPilot (S1, S2, S2G, S3)
-connected to NMEA 2000 via a **Raymarine E22158 SeaTalk1-to-SeaTalkng
-converter**, the converter translates N2K commands into legacy **SeaTalk1 9-bit
-serial datagrams (Command `0x86`)**:
-
-#### SeaTalk1 Datagram `0x86` Structure:
-A SeaTalk1 keystroke datagram consists of 4 bytes: `[ 0x86 ] [ 0x11 ] [ Key
-Code ] [ ~Key Code (Inverted Complement) ]`
-
-| Autopilot Action | Key Code | Inverted (~Key) | Full 4-Byte SeaTalk1 Datagram | E22158 PGN Conversion |
-| :--- | :--- | :--- | :--- | :--- |
-| **`-1°` (Port 1°)** | `0x05` | `0xFA` | `0x86 0x11 0x05 0xFA` | PGN 126720 / 126208 |
-| **`-10°` (Port 10°)** | `0x06` | `0xF9` | `0x86 0x11 0x06 0xF9` | PGN 126720 / 126208 |
-| **`+1°` (Starboard 1°)** | `0x07` | `0xF8` | `0x86 0x11 0x07 0xF8` | PGN 126720 / 126208 |
-| **`+10°` (Starboard 10°)** | `0x08` | `0xF7` | `0x86 0x11 0x08 0xF7` | PGN 126720 / 126208 |
-| **AutoTack Port** (`-1` & `-10`) | `0x21` | `0xDE` | `0x86 0x11 0x21 0xDE` | Auto-tack maneuver port |
-| **AutoTack Starboard** (`+1` & `+10`) | `0x22` | `0xDD` | `0x86 0x11 0x22 0xDD` | Auto-tack maneuver starboard |
-| **Auto Engage** | `0x01` | `0xFE` | `0x86 0x11 0x01 0xFE` | Lock course |
-| **Standby (Release)** | `0x02` | `0xFD` | `0x86 0x11 0x02 0xFD` | Disengage clutch |
-
-> [!NOTE] Raymarine course computers internally interpret `0x21` and `0x22` as
-> the exact hardware button combination of pressing `+1°` and `+10°` (or `-1°`
-> and `-10°`) simultaneously on a physical ST6001/ST6002 control head.
+1. **Transparent Protocol Conversion:**
+   - The [Raymarine E22158 Converter Kit](file:///parts/E22158.md) listens on
+     the SeaTalkng backbone for PGN 126208 and PGN 126720 autopilot commands.
+   - It automatically translates these incoming N2K messages into legacy
+     **SeaTalk1 9-bit serial keystroke datagrams (Command `0x86`)** at 4800
+     baud onto the yellow SeaTalk1 wire.
+2. **How AutoTack is Translated:**
+   - When HALMET broadcasts an AutoTack Starboard command over N2K, the E22158
+     converter synthesizes the exact SeaTalk1 keystroke datagram: `0x86 0x11
+     0x22 0xDD`.
+   - The S2 course computer interprets this datagram identically to an operator
+     physically pressing the `+1` and `+10` buttons simultaneously on an ST6002
+     control head, executing the 100° tack maneuver immediately.
+3. **Firmware Requirement:**
+   - Ensure the E22158 converter block is updated to firmware **v1.21 or
+     v2.08** for complete bidirectional autopilot command bridging support.
 
 ---
 
-## 5. Wiring & Electrical Integration with HALMET
+## 5. Electrical Connection & RF Guidelines
 
-HALMET connects directly to the NMEA 2000 bus via its 4-pin Phoenix terminal:
+### 5.1 Bus Connection and Power
+HALMET connects directly to the boat's NMEA 2000 / SeaTalkng backbone via its
+standard 4-pin Phoenix terminal block (NET-S $+12\,\text{V}$, NET-C
+$0\,\text{V}$, CAN_H, CAN_L) and draws its operating power directly from the
+bus buck regulator, consuming $\approx 70\text{–}90\,\text{mA}$ (**LEN 2**).
 
-```
-        NMEA 2000 Backbone / Spur Cable
-  +--------------------------------------------+
-  | Conductor Color | Function   | HALMET Pin  |
-  |:----------------|:-----------|:------------|
-  | Red             | NET-S +12V | V+ (Pin 1)  |
-  | Black           | NET-C 0V   | V- (Pin 2)  |
-  | White           | CAN_H      | CAN_H (Pin 3)|
-  | Blue            | CAN_L      | CAN_L (Pin 4)|
-  +--------------------------------------------+
-```
+*(For complete pinout mappings, reverse-polarity protection specs, and internal
+power domain isolation diagrams, refer to
+[`parts/HALMET.md`](file:///parts/HALMET.md)).*
 
-### 5.1 Power & Safety Considerations
-1. **LEN (Load Equivalency Number):**
-   * HALMET operating with ESP32 CAN and active BLE scanning draws $\approx
-     70\text{–}90\,\text{mA}$ at $12\,\text{V}$ DC.
-   * This corresponds to a **LEN of 2** ($100\,\text{mA}$ ceiling), well within
-     standard spur drop power limits.
-2. **RF Placement:**
-   * Do not enclose HALMET inside a fully shielded metal enclosure. Use an ABS
-     or polycarbonate waterproof junction box (such as Hat Labs standard 100 x
-     68 x 50 mm box) so the internal 2.4 GHz BLE PCB trace antenna can
-     propagate through the cabin trunk to the cockpit.
-   * If installed deep behind metal engine bulkheads, an ESP32 module with an
-     external IPEX/U.FL antenna routed outside the enclosure is recommended.
+### 5.2 RF Placement in the Vessel
+* **Enclosure Material:** Install HALMET in an ABS, polycarbonate, or plastic
+  junction box (such as Hat Labs standard enclosure). Do not use an aluminum or
+  steel enclosure, which attenuates the 2.4 GHz BLE signal.
+* **Line of Sight to Cockpit:** Mount HALMET high up behind the companionway or
+  navigation station bulkhead. 2.4 GHz BLE signals easily penetrate fiberglass
+  (GRP) deck laminates and wooden cabin joinery, providing a reliable 10-meter
+  operational radius covering the helm, cockpit benches, and foredeck.
 
 ---
 
 ## 6. Software Architecture & SensESP Implementation
 
-The software running on HALMET integrates the `NimBLE-Arduino` BLE client stack
-with Timo Lappalainen's `NMEA2000` library (or SensESP).
+HALMET integrates the `NimBLE-Arduino` BLE client stack with Timo Lappalainen's
+`NMEA2000` library.
 
 ### 6.1 Firmware Block Diagram
 
 ```mermaid
 flowchart TD
-    BLE_IN["BLE HID Notification\n(Callback from Remote)"] --> DECODE["HID Report Parser\n(Vol+, Vol-, Next, Prev, Play)"]
-    DECODE --> STATE_MGR["Key State & Combo Engine\n- Detects Press Duration\n- Detects Double Tap\n- Detects Simultaneous Presses"]
+    BLE_IN["BLE HID Notification\n(Callback from Remote)"] --> DECODE["HID Report Parser\n(Vol+, Vol-, Next, Prev, Play / Keys 1-8)"]
+    DECODE --> STATE_MGR["Key State & Combo Engine\n- Detects Press Duration\n- Detects Discrete Key Hits\n- Detects Combos"]
     
     STATE_MGR -->|"+1° / +10°"| CMD_GEN["Raymarine Command Generator"]
     STATE_MGR -->|"-1° / -10°"| CMD_GEN
@@ -283,10 +322,7 @@ flowchart TD
     CAN_SEND --> TWAI["ESP32 CAN Transceiver (GPIO 18/19)"]
 ```
 
-### 6.2 C++ Code Example: Raymarine Autopilot Keystroke Injector
-
-The following implementation demonstrates initializing the CAN interface and
-transmitting Raymarine autopilot commands upon receiving BLE button events:
+### 6.2 C++ Code Example: Autopilot Command Dispatcher
 
 ```cpp
 #include <Arduino.h>
@@ -302,7 +338,7 @@ transmitting Raymarine autopilot commands upon receiving BLE button events:
 // Raymarine Manufacturer Information
 #define RAYMARINE_MFG_CODE 1851  // 0x073B
 
-// Autopilot Key Codes (SeaTalk1 / Raymarine Fast-Packet)
+// Autopilot Key Codes (Compatible with EV-1 and E22158 ST1 Bridge)
 enum EvoKeyCommand {
     CMD_STANDBY     = 0x02,
     CMD_AUTO        = 0x01,
@@ -314,12 +350,12 @@ enum EvoKeyCommand {
     CMD_TACK_STBD   = 0x22   // +1 and +10 combination
 };
 
-// Send Raymarine Proprietary Autopilot Command via PGN 126720 / 126208
+// Send Raymarine Autopilot Command via PGN 126208 / 126720
 void SendAutopilotCommand(uint8_t keyCode) {
     tN2kMsg N2kMsg;
     N2kMsg.SetPGN(126208UL);
     N2kMsg.Priority = 2;
-    N2kMsg.Destination = 204; // Address of EV-1 or E22158 converter
+    N2kMsg.Destination = 204; // EV-1 or E22158 converter node address
 
     // Format Command Group Function packet
     N2kMsg.AddByte(0x01); // Function: Command
@@ -340,7 +376,7 @@ void SendAutopilotCommand(uint8_t keyCode) {
     N2kMsg.AddByte(0x00);
 
     NMEA2000.SendMsg(N2kMsg);
-    Serial.printf("[N2K] Sent Autopilot Command: 0x%02X\n", keyCode);
+    Serial.printf("[N2K] Dispatched Autopilot Command: 0x%02X\n", keyCode);
 }
 ```
 
@@ -354,15 +390,15 @@ rigorous safety engineering is critical:
 1. **Dedicated Physical Standby Override:**
    * A wireless remote should never be the *sole* means of disengaging the
      autopilot. The physical **Standby** button on the helm-mounted Raymarine
-     p70 control head or course computer must remain operational at all times.
+     control head (e.g. ST6002 or p70) must remain operational at all times.
 2. **Heartbeat & Connection Loss Detection:**
    * If the handheld remote drops out of Bluetooth range (e.g., crew member
      falling overboard), the system **must not** alter course. The autopilot
-     continues holding its last commanded heading safely until intervened.
+     continues holding its last commanded heading safely.
 3. **Accidental Multi-Click Guard (Debouncing):**
-   * Firmware must enforce a refractory period ($\approx 150\,\text{ms}$)
-     between incremental course adjustment commands to prevent a sticky button
-     or pocket-press from commanding massive cumulative rudder deflections.
+   * Firmware enforces a refractory period ($\approx 150\,\text{ms}$) between
+     incremental course adjustment commands to prevent a sticky button from
+     commanding runaway course changes.
 4. **AutoTack Confirmation Barrier:**
    * Tack commands require an explicit two-button sequence or long-press hold
      ($> 1.5\,\text{seconds}$) to prevent accidental tacking while trimming
@@ -372,12 +408,12 @@ rigorous safety engineering is critical:
 
 ## 8. Sourcing Summary
 
-All necessary hardware can be easily sourced from marinechandlers and
-electronics distributors:
+All necessary hardware can be sourced from marine chandlers and electronics
+distributors:
 
 | Component | Function / Role | Source / Part |
 | :--- | :--- | :--- |
 | **HALMET Gateway** | ESP32 NMEA 2000 CAN Gateway | [Hat Labs HALMET](https://shop.hatlabs.fi/products/halmet) |
-| **Waterproof BLE Remote** | Handheld 5-button cockpit remote | Standard IPX7 Bluetooth Media Button (Amazon / AliExpress) |
+| **8-Key or 5-Key BLE Remote** | Handheld cockpit remote | Amazon.fr / Amazon.de / SVB Marine |
 | **N2K Spur Cable** | Connects HALMET to SeaTalkng backbone | Raymarine DeviceNet Spur Cable (A06045 / A06075) |
-| **SeaTalk1 Converter** | Bridges legacy Raymarine computers | [Raymarine E22158 Converter Kit](https://www.raymarine.com) |
+| **SeaTalk1 Converter** | Bridges legacy Raymarine S1/S2/S3 course computers | [Raymarine E22158 Converter Kit](file:///parts/E22158.md) |
