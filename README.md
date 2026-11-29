@@ -15,10 +15,11 @@ electronics for the Seagram sailing yacht.
     panel switch) with HALMET isolated digital inputs, cycle counts, runtime
     logging, and Signal K / N2K mapping.
   - [`bluetooth-autopilot-remote`](docs/bluetooth-autopilot-remote.md):
-    Architecture, BLE HID central implementation, and NMEA 2000 / SeaTalk1
-    keystroke command injection (+1/-1, +10/-10, tacking, auto/standby) for
-    Raymarine Evolution and legacy SmartPilot autopilots using the HALMET
-    gateway.
+    Wireless autopilot remote architecture (+1/-1, +10/-10, tacking,
+    auto/standby) on HALMET over NMEA 2000 / SeaTalk1, covering BLE HID/BTHome
+    pairing and multi-function button methodologies, 433.92 MHz RF vs. BLE deep
+    dive with HALMET GPIO RF receiver integration, and comparison with
+    Nauti-Control N2K.
   - [`esp32-n2k-wifi-gateway`](docs/esp32-n2k-wifi-gateway.md): DIY ESP32 NMEA
     2000 to Wi-Fi/Ethernet gateway specification (alternative to YDWG-02), with
     I2C environmental/motion and 1-Wire engine monitoring sensors across
