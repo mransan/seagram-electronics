@@ -412,28 +412,61 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
   ground with any external boat circuit), powering it from HALMET's core 3.3 V
   rail remains **100% NMEA 2000 compliant**.
 * **Logic Voltage & Antenna:** Prefer **3.3 V-native** receivers so DATA wires
-  directly to the ESP32 GPIO. If using a 5 V-only receiver, add a resistor
+  directly to the ESP32 GPIO. If using a 5 V-only receiver, insert a resistor
   voltage divider ($10\,\text{k}\Omega$ series + $20\,\text{k}\Omega$ to GND)
-  on DATA to step 5 V down to $\approx 3.3\,\text{V}$. Add $100\,\text{nF} +
-  10\,\mu\text{F}$ decoupling capacitors across VCC/GND and attach a
-  **$17.3\,\text{cm}$ quarter-wave whip antenna** ($\lambda / 4$ at 433.92 MHz)
-  or external SMA pigtail routed away from the ESP32 PCB trace antenna.
+  on DATA to step 5 V down to $5\,\text{V} \times \frac{20}{10 + 20} \approx
+  3.33\,\text{V}$ (safely under the ESP32's $3.6\,\text{V}$ GPIO limit). Attach
+  a **$17.3\,\text{cm}$ quarter-wave whip antenna** ($\lambda / 4$ at 433.92
+  MHz, straight 22 AWG insulated wire) or an external SMA pigtail routed away
+  from HALMET's ESP32 PCB trace antenna.
 
-```mermaid
-flowchart LR
-    ANT["17.3 cm Quarter-Wave Whip\n(or External SMA Antenna)"] --> RX["433.92 MHz Superheterodyne RX\n(e.g., Whadda WPI469 / RXB6 / M5Stack RF433R)"]
+#### Wiring Schematic & VCC Decoupling (100 nF + 10 µF)
 
-    subgraph HALMET["HALMET 2x10 GPIO Header (Core ESP32 Domain)"]
-        V33["3.3 V Rail\n(+ 100 nF & 10 uF Decoupling)"]
-        GND["Core GND"]
-        GPIO16["GPIO 16 (RMT Hardware RX)"]
-        GPIO32["GPIO 32 (Optional Piezo Buzzer)"]
-    end
+When HALMET's ESP32 transmits Wi-Fi packets (SensESP / Signal K), it draws
+abrupt $\sim 250\,\text{mA}$ current bursts from the 3.3 V power rail, causing
+brief voltage dips and high-frequency switching noise that can desensitize a
+nearby 433 MHz RF amplifier.
 
-    V33 -->|"VCC (3.3 V)"| RX
-    GND -->|"GND"| RX
-    RX -->|"DATA (3.3 V OOK Pulse Stream)"| GPIO16
-    GPIO32 --> BUZZ["Piezo Buzzer\n(Audible Helm Confirmation)"]
+**VCC decoupling** simply means wiring **two small capacitors in parallel
+directly across the RF receiver's `VCC` and `GND` pins** (physically within
+$5\text{–}10\,\text{mm}$ of the receiver PCB—for example, soldered directly
+across the receiver's `VCC`/`GND` header pins or on a small perfboard adapter
+plugged into HALMET's 2x10 header):
+* **$100\,\text{nF}$ ($0.1\,\mu\text{F}$) Ceramic Capacitor (non-polarized,
+  X7R/MLCC):** Exhibits very low inductance and shunts **high-frequency RF and
+  digital switching noise** (MHz range) straight to ground.
+* **$10\,\mu\text{F}$ Electrolytic Capacitor (polarized: `+` lead to `VCC`, `-`
+  stripe lead to `GND`, rated $\ge 10\,\text{V}$):** Acts as a local **bulk
+  energy reservoir** that smooths millisecond voltage sags during Wi-Fi
+  transmit bursts.
+
+```
+   Option A: 3.3 V-Native RF Receiver (e.g., Whadda WPI469 / RXB6)
+   ===============================================================
+
+   HALMET 2x10 GPIO Header                         433.92 MHz RX Module
+   +----------------------+                        +-------------------+
+   |                  3V3 +-------+--------+------>+ VCC               |
+   |                      |       |        |       |                   |
+   |                      |     [10uF]  [100nF]    |   (Mount caps     |
+   |                      |    (+ top) (ceramic)   |    within 10 mm   |
+   |                      |       |        |       |    of RX pins)    |
+   |                  GND +-------+--------+------>+ GND               |
+   |                      |                        |                   |
+   |     GPIO 16 (RMT RX) +<-----------------------+ DATA              |
+   |                      |                        |                   |
+   |    GPIO 32 (Optional)+--->[ Piezo Buzzer ]    | ANT o~~~ 17.3 cm  |
+   +----------------------+          |             +-------------------+
+                                    GND
+
+   Option B: 5 V-Only RF Receiver DATA Level Shifter (e.g., HopeRF RFM210LCF)
+   ==========================================================================
+
+   RF Module DATA (0-5 V) ----[ 10 kOhm ]----+----> HALMET GPIO 16 (0-3.33 V)
+                                             |
+                                        [ 20 kOhm ]
+                                             |
+                                         HALMET GND
 ```
 
 #### Verified 433.92 MHz Receiver Modules Compatible with HALMET
@@ -631,23 +664,54 @@ flowchart TD
 
 [ti-cc1101]: https://www.ti.com/product/CC1101
 
+#### What Is `rc-switch` (and Why ESP32 Hardware RMT Replaces It)
+
+[**`rc-switch`** (`sui77/rc-switch`)][rc-switch] is the standard open-source
+Arduino C++ library for decoding and transmitting 433 MHz / 315 MHz OOK/ASK
+fixed-code protocols such as **EV1527**, **PT2262**, and **SC2262** (used in
+community projects like
+[`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`][ak-evo]).
+
+* **How `rc-switch` works:** It attaches a software GPIO Interrupt Service
+  Routine (`attachInterrupt()`) to the receiver's `DATA` pin. Every rising and
+  falling voltage edge interrupts the CPU, reads `micros()` to measure the
+  duration since the previous edge, and buffers timings until it matches the
+  EV1527 $1T/31T$ sync preamble and 24 data bits.
+* **Why `rc-switch` drops keystrokes on an ESP32 running Wi-Fi:**
+  1. Because a Class A receiver's AGC emits thousands of random noise edges per
+     second while idle, `rc-switch` triggers its software ISR continuously.
+  2. On ESP32, the Wi-Fi driver runs higher-priority interrupts on Core 0 (and
+     briefly pauses flash-cached ISRs during NVS/Wi-Fi tasks). Delaying
+     `rc-switch`'s ISR by even $100\text{–}200\,\mu\text{s}$ skews its
+     `micros()` pulse measurements outside EV1527's $1T:3T$ tolerance window,
+     causing valid frames to be discarded.
+* **Why ESP32 Hardware RMT solves it:** Instead of waking the CPU on every pin
+  edge, ESP32's dedicated [**RMT (Remote Control Transceiver)**][esp-rmt]
+  hardware silicon timestamps incoming pulse widths autonomously into a
+  hardware ring buffer and notifies the CPU only after a complete burst (or
+  idle gap) finishes—eliminating Wi-Fi ISR jitter completely while still
+  decoding standard EV1527 frames.
+
+[rc-switch]: https://github.com/sui77/rc-switch
+
 #### ESP32 Wi-Fi Interference Root Causes & Mitigation Accountability
 
-Community deployments such as
-[`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`][ak-evo] document that
-**running software-interrupt 433 MHz decoding (`rc-switch`) on an ESP32 with
-active Wi-Fi (SensESP) causes missed keystrokes**. This stems from **two
-separate physical/software mechanisms**, each requiring a distinct mitigation:
+As documented in [`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`][ak-evo],
+running a 433 MHz receiver alongside active ESP32 Wi-Fi (SensESP) faces **two
+separate physical/software interference mechanisms**, each requiring its own
+mitigation:
 
-1. **Software CPU Interrupt Jitter (Affects Class A Only):** With a Class A raw
-   receiver, `rc-switch` attaches a software GPIO ISR to measure microsecond
-   pulse widths on every edge (including thousands of idle AGC noise
-   edges/sec). When ESP32 Wi-Fi preempts Core 0 with higher-priority
-   interrupts, pulse timestamps drift and valid 24-bit frames are discarded.
+1. **Software CPU Interrupt Jitter (Affects Class A + `rc-switch` Only):**
+   Wi-Fi interrupts on Core 0 corrupt `rc-switch`'s software `micros()` edge
+   timing. Solved either in firmware (ESP32 Hardware RMT) or in hardware (Class
+   B / Class C receivers).
 2. **2.4 GHz RF & Power-Rail Supply Noise (Affects ALL Classes A, B, and C):**
    ESP32 Wi-Fi transmit bursts draw $\sim 250\,\text{mA}$ spikes, injecting
    ripple onto the 3.3 V rail and near-field RF noise into any 433 MHz receiver
-   front-end placed millimeters from the ESP32 PCB antenna.
+   front-end placed near the ESP32 PCB antenna. Solved via the
+   **$100\,\text{nF}
+   + 10\,\mu\text{F}$ VCC decoupling capacitors** and antenna separation shown
+     in Section 3.1.
 
 The table below clarifies **whether each suggested module in Section 3.1
 implements these mitigations onboard, or whether HALMET firmware / wiring must
@@ -797,5 +861,7 @@ rigorous safety engineering is critical:
   https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/rmt.html)
 * [Texas Instruments CC1101 Sub-1 GHz RF Transceiver](
   https://www.ti.com/product/CC1101)
+* [rc-switch Arduino 433 MHz OOK/EV1527 Library (`sui77/rc-switch`)](
+  https://github.com/sui77/rc-switch)
 * [AK-Homberger ESP32 Evolution Remote Pilot (433 MHz RXB6 + Wi-Fi Caveats)](
   https://github.com/AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000)
