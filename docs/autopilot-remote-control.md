@@ -439,15 +439,20 @@ flowchart LR
 #### Verified 433.92 MHz Receiver Modules Compatible with HALMET
 
 Avoid ultra-cheap superregenerative modules (`XY-MK-5V`), which suffer from
-poor selectivity and RF drift; always use a **superheterodyne** receiver:
+poor selectivity and RF drift; always use a **superheterodyne** front-end. The
+table below explicitly classifies each part by its **processing level** and
+whether it **mitigates ESP32 Wi-Fi ISR jitter onboard** (detailed in Section
+3.5):
 
-| Module / IC | Supply & Logic | Sensitivity | Verified Source | Integration Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Whadda WPI469 (433.92 MHz ASK/OOK Kit)** | **3.3–5 V native** | $-110\,\text{dBm}$ | [GoTronic France (Ref 40212)](https://www.gotronic.fr/art-module-rf-433mhz-e-r-40212.htm) | Direct 3.3 V wiring to HALMET 2x10 header (2.54 mm pins); includes matching TX board if programming clone fobs. |
-| **HopeRF RFM210LCF-433D-A (Superhet)** | 4.5–5.5 V | $-114\,\text{dBm}$ | [GoTronic France (Ref 36679)](https://www.gotronic.fr/art-recepteur-am-ask-ook-433-92-rfm210lcf-36679.htm) | Very low cost (€2.07 TTC), high sensitivity, compact; requires 5 V supply + $10\,\text{k}\Omega / 20\,\text{k}\Omega$ divider on DATA. |
-| **M5Stack Unit RF433R (SYN531R)** | 5 V Grove | $-109\,\text{dBm}$ | [M5Stack Unit RF433R Docs](https://docs.m5stack.com/en/unit/Unit_RF433R) (Mouser `170-U113`) | Enclosed plastic housing with integrated PCB antenna; clean mechanical mounting inside HALMET enclosure. |
-| **RXB6 (SYN470R / SYN480R Superhet)** | **3.0–5.5 V native** | $-116\,\text{dBm}$ | Widely stocked on EU maker shops (proven in [`AK-Homberger`][ak-evo]) | Community reference superheterodyne board; direct 3.3 V operation; pair with $17.3\,\text{cm}$ whip antenna. |
-| **DFRobot Gravity TEL0142 (EV1527 Decoder)** | **3.3–5 V native** | 15 m indoor | [GoTronic France (Ref 34382)](https://www.gotronic.fr/art-recepteur-sans-fil-gravity-tel0142-34382.htm) | Hardware-decoded EV1527 example (single-channel digital output; eliminates timing-sensitive ESP32 pulse decoding). |
+| Module / IC | Receiver Class & Wire Data Format | Built-In Wi-Fi ISR Mitigation? | Supply & Sensitivity | Verified Source | Integration Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Whadda WPI469 (ASK/OOK Kit)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | **3.3–5 V native**, $-110\,\text{dBm}$ | [GoTronic France (Ref 40212)](https://www.gotronic.fr/art-module-rf-433mhz-e-r-40212.htm) | Direct 3.3 V wiring to HALMET 2x10 header (2.54 mm pins); includes TX board for clone fobs. |
+| **HopeRF RFM210LCF-433D-A** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | 4.5–5.5 V, $-114\,\text{dBm}$ | [GoTronic France (Ref 36679)](https://www.gotronic.fr/art-recepteur-am-ask-ook-433-92-rfm210lcf-36679.htm) | Very low cost (€2.07 TTC), high sensitivity; needs 5 V + $10\,\text{k}\Omega / 20\,\text{k}\Omega$ divider on DATA. |
+| **M5Stack Unit RF433R (SYN531R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | 5 V Grove, $-109\,\text{dBm}$ | [M5Stack Unit RF433R Docs](https://docs.m5stack.com/en/unit/Unit_RF433R) (Mouser `170-U113`) | Enclosed plastic housing with PCB antenna; clean mounting inside HALMET box. |
+| **RXB6 (SYN470R / SYN480R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | **3.0–5.5 V native**, $-116\,\text{dBm}$ | Widely stocked on EU maker shops (used in [`AK-Homberger`][ak-evo]) | Community reference superheterodyne board; direct 3.3 V operation; add $17.3\,\text{cm}$ whip. |
+| **DFRobot Gravity TEL0142** | **Class B** — Hardware EV1527 decoder (1 clean HIGH/LOW pin) | **Yes** (onboard MCU decodes pulses; still decouple VCC) | **3.3–5 V native**, 15 m indoor | [GoTronic France (Ref 34382)](https://www.gotronic.fr/art-recepteur-sans-fil-gravity-tel0142-34382.htm) | **1-channel only** (cannot distinguish multiple autopilot buttons; illustrates Class B architecture). |
+| **4-Ch EV1527 Decoder (e.g., RX480E-4)** | **Class B** — Hardware EV1527 decoder (4 clean HIGH/LOW pins `D0–D3`) | **Yes** (onboard MCU decodes pulses; still decouple VCC) | **3.3–5 V native**, $-108\,\text{dBm}$ | Widely stocked generic EV1527 learning receiver boards | Zero ESP32 timing code; uses 4 HALMET GPIOs (or isolated DI1–DI4); limited to 4 channels unless multiplexed. |
+| **TI CC1101 / EV1527-to-UART Bridge** | **Class C** — Structured binary bytes over SPI FIFO or UART RX | **Yes** (hardware SPI/UART FIFO buffers bytes) | **3.3 V native** (CC1101), $-116\,\text{dBm}$ | [TI CC1101 Product Page](https://www.ti.com/product/CC1101) | Supports arbitrary 4/6/8-button fobs with zero ESP32 pulse timing; higher SPI register setup effort (CC1101). |
 
 ### 3.2 Handheld 433.92 MHz Remote Availability
 
@@ -544,34 +549,118 @@ sequenceDiagram
      walks out of range, frames stop arriving within $\sim 120\,\text{ms}$,
      inherently preventing the BLE "stuck Key-Down" hazard.
 
-### 3.5 RF Constraints: ESP32 Wi-Fi Interference & Hardware RMT Mitigation
+### 3.5 RF Receiver Processing Levels, Wire Data Formats & Wi-Fi Mitigation
+
+Not all 433.92 MHz receiver modules perform the same level of processing.
+Selecting the right hardware—and understanding why ESP32 Wi-Fi can disrupt
+naive RF decoding—depends on **where the processing boundary sits** between the
+RF receiver module and HALMET's ESP32, and **what exact signal format travels
+over the wire(s) between them**.
+
+```mermaid
+flowchart TD
+    subgraph T1["Class A: Raw OOK/ASK Demodulator (RF-Only)"]
+        direction LR
+        A1["RF Module\n(Whadda WPI469, HopeRF RFM210LCF,\nM5Stack RF433R, RXB6)"] -->|"1-Wire Raw Baseband Pulses\n(3.3V HIGH/LOW ~300us-1.2ms\n+ Continuous AGC Static Noise)"| A2["ESP32 on HALMET\n- Pulse-Width Capture (ISR or Hardware RMT)\n- Static Rejection & EV1527 24-Bit Decode\n- 20-Bit ID Whitelist Check"]
+    end
+
+    subgraph T2["Class B: Hardware-Decoded EV1527 Receiver (RF + Decoder MCU)"]
+        direction LR
+        B1["RF + Onboard Decoder Module\n(DFRobot TEL0142 [1-Ch],\nRX480E-4 [4-Ch])"] -->|"N Parallel Digital Lines (D0..D3)\n(Clean 3.3V Logic HIGH while held,\nLOW when idle — zero pulse timing)"| B2["ESP32 on HALMET\n- Simple digitalRead() / Debounce\n- Zero Pulse Timing / Zero RF Noise"]
+    end
+
+    subgraph T3["Class C: Serial / Packet RF Transceiver (SPI or UART)"]
+        direction LR
+        C1["Smart RF Transceiver / Bridge\n(TI CC1101 SPI or\nEV1527-to-UART Bridge)"] -->|"Structured Binary Bytes\n(SPI FIFO Registers or\n9600-Baud UART 3-Byte Packet)"| C2["ESP32 on HALMET\n- Hardware SPI / UART Read\n- Direct Byte Lookup (Zero Pulse Timing)"]
+    end
+```
+
+#### Processing Split & Wire Data Formats Across the Three Classes
+
+1. **Class A — Raw OOK/ASK Demodulator (Whadda WPI469, HopeRF RFM210LCF,
+   M5Stack RF433R, RXB6):**
+   - **What the RF receiver does:** Analog RF front-end *only*. It tunes to
+     433.92 MHz, down-converts and filters via a superheterodyne stage, detects
+     the carrier envelope (OOK/ASK), and feeds an internal comparator/slicer.
+     It has **zero awareness** of EV1527, addresses, or buttons.
+   - **Data format on the wire (`1 wire: DATA`):** A continuous raw digital
+     baseband square wave (3.3 V or 5 V). When **idle** (no keyfob pressed),
+     Automatic Gain Control (AGC) maximizes receiver gain so `DATA` outputs
+     **continuous random static noise** (thousands of spurious edges/sec). When
+     an EV1527 button is **pressed**, the carrier quiets the noise and produces
+     a pulse-width-modulated (PWM) bit stream ($T \approx
+     300\text{–}400\,\mu\text{s}$):
+     - Sync preamble: `HIGH` $1T$, `LOW` $31T$ ($\approx
+       9\text{–}12\,\text{ms}$).
+     - Logic `0`: `HIGH` $1T$, `LOW` $3T$; Logic `1`: `HIGH` $3T$, `LOW` $1T$.
+     - 24 bits total (20-bit transmitter ID + 4-bit key) repeated every
+       $30\text{–}50\,\text{ms}$.
+   - **What HALMET's ESP32 does:** Continuously measures the microsecond width
+     of every `HIGH`/`LOW` pulse, rejects AGC static noise, locks onto the
+     $31T$ sync gap, decodes all 24 bits, verifies the 20-bit ID against NVS,
+     and maps the 4-bit key code (supporting 4-, 6-, 8-, or 15-button fobs on a
+     single GPIO).
+2. **Class B — Hardware-Decoded EV1527 Receiver (DFRobot TEL0142, RX480E-4):**
+   - **What the RF receiver does:** Combines a 433.92 MHz RF front-end **plus a
+     dedicated onboard decoder MCU** on the receiver PCB. The module itself
+     handles keyfob learning (via a tactile Learn button on the RF PCB),
+     rejects static noise, decodes EV1527 frames, verifies the learned 20-bit
+     address in its own EEPROM, and drives discrete output pins.
+   - **Data format on the wire (`N parallel wires: D0..Dn`):** Clean, slow 3.3
+     V DC logic levels—steady `HIGH` while the matching fob button is held,
+     `LOW` when released—identical to mechanical push-button switches.
+   - **What HALMET's ESP32 does:** Runs simple `digitalRead()` / debounce logic
+     with zero microsecond timing or RF protocol parsing.
+   - **Limitation:** Consumes 1 HALMET GPIO per button channel. Note that
+     DFRobot TEL0142 exposes only **1 output channel**, so a 4-channel board
+     such as RX480E-4 is required for multi-button autopilot control (using 4
+     GPIOs on the 2x10 header, or HALMET's isolated DI1–DI4).
+3. **Class C — Serial / Packet RF Transceiver (TI CC1101 SPI or EV1527-to-UART
+   Bridge):**
+   - **What the RF receiver does:** Either a programmable sub-GHz transceiver
+     IC ([TI CC1101][ti-cc1101]) with hardware sync/packet FIFO over SPI, or an
+     RF receiver paired with a tiny onboard MCU that decodes EV1527 frames and
+     emits framed serial bytes over UART.
+   - **Data format on the wire (`SPI` or `1-wire UART RX`):** Structured binary
+     bytes—e.g., a clean 3-byte UART packet `[ID_H, ID_M, ID_L | Key]` at 9600
+     baud, or buffered SPI FIFO bytes—completely free of raw static noise and
+     microsecond edge timing.
+   - **What HALMET's ESP32 does:** Reads buffered bytes from hardware `Serial2`
+     (on HALMET's free GPIO 16/17) or hardware SPI and looks up the 20-bit ID
+     and button code directly.
+
+[ti-cc1101]: https://www.ti.com/product/CC1101
+
+#### ESP32 Wi-Fi Interference Root Causes & Mitigation Accountability
 
 Community deployments such as
-[`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`][ak-evo] document an important
-real-world pitfall: **running software-interrupt 433 MHz decoding (`rc-switch`)
-on an ESP32 with active Wi-Fi (like SensESP) can cause missed keystrokes** due
-to:
+[`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`][ak-evo] document that
+**running software-interrupt 433 MHz decoding (`rc-switch`) on an ESP32 with
+active Wi-Fi (SensESP) causes missed keystrokes**. This stems from **two
+separate physical/software mechanisms**, each requiring a distinct mitigation:
 
-1. **Software Interrupt Jitter:** ESP32's Wi-Fi stack executes high-priority
-   ISRs on Core 0, introducing microsecond timing jitter that corrupts
-   `rc-switch`'s software GPIO pulse-width measurement.
-2. **RF & Power-Rail Noise:** Wi-Fi 2.4 GHz transmit bursts ($\sim
-   250\,\text{mA}$ current spikes) couple supply ripple and near-field noise
-   into unshielded 433 MHz receivers mounted millimeters from the ESP32
-   antenna.
+1. **Software CPU Interrupt Jitter (Affects Class A Only):** With a Class A raw
+   receiver, `rc-switch` attaches a software GPIO ISR to measure microsecond
+   pulse widths on every edge (including thousands of idle AGC noise
+   edges/sec). When ESP32 Wi-Fi preempts Core 0 with higher-priority
+   interrupts, pulse timestamps drift and valid 24-bit frames are discarded.
+2. **2.4 GHz RF & Power-Rail Supply Noise (Affects ALL Classes A, B, and C):**
+   ESP32 Wi-Fi transmit bursts draw $\sim 250\,\text{mA}$ spikes, injecting
+   ripple onto the 3.3 V rail and near-field RF noise into any 433 MHz receiver
+   front-end placed millimeters from the ESP32 PCB antenna.
 
-**Engineering Mitigations on HALMET:**
-* **Use ESP32 Hardware RMT Peripheral (Recommended):** ESP32's built-in **RMT
-  (Remote Control Transceiver)** captures incoming OOK pulse widths directly
-  into hardware RAM buffers at microsecond resolution with zero CPU interrupt
-  jitter—completely immune to Wi-Fi Core 0 load.
-* **Superheterodyne Front-End + Decoupling + Antenna Separation:** Use a
-  superheterodyne module ($\le -109\,\text{dBm}$), add $100\,\text{nF} +
-  10\,\mu\text{F}$ decoupling across VCC/GND, and route the $17.3\,\text{cm}$
-  whip (or external SMA antenna) away from the ESP32 PCB antenna.
-* **Hardware EV1527 Decoder Option:** For ultra-simple 1–4 channel setups,
-  hardware-decoded EV1527 modules (such as DFRobot TEL0142) offload pulse
-  decoding off the ESP32 entirely.
+The table below clarifies **whether each suggested module in Section 3.1
+implements these mitigations onboard, or whether HALMET firmware / wiring must
+provide them**:
+
+| Suggested Module (from Section 3.1) | Class | Mitigates Wi-Fi CPU ISR Jitter Onboard? | Required HALMET Firmware / Wiring Mitigations |
+| :--- | :--- | :--- | :--- |
+| **Whadda WPI469**, **HopeRF RFM210LCF**, **M5Stack RF433R**, **RXB6** | **Class A** (Raw OOK) | **No.** All four output raw timing-sensitive OOK pulses. | **Firmware:** Decode via ESP32's hardware [**RMT peripheral**][esp-rmt] (captures pulse widths directly in hardware RAM buffers with zero CPU ISR jitter) instead of software `rc-switch`.<br>**Wiring:** Add $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling + route $17.3\,\text{cm}$ whip away from ESP32 antenna. |
+| **DFRobot TEL0142** (1-Ch), **RX480E-4** (4-Ch) | **Class B** (HW Decoder) | **Yes.** Dedicated onboard decoder MCU handles all pulse timing off the ESP32. | **Firmware:** Standard GPIO `digitalRead()` only (no RMT needed).<br>**Wiring:** Still add $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling + separate antenna from ESP32 Wi-Fi trace. |
+| **TI CC1101** (SPI) / **EV1527-to-UART Bridge** | **Class C** (SPI / UART) | **Yes.** Hardware SPI/UART FIFO buffers structured bytes independently of Wi-Fi ISRs. | **Firmware:** Standard hardware `SPI` or `Serial2` reads.<br>**Wiring:** Still add VCC decoupling + separate 433 MHz antenna from ESP32 Wi-Fi trace. |
+
+[esp-rmt]:
+https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/rmt.html
 
 ---
 
@@ -704,5 +793,9 @@ rigorous safety engineering is critical:
   https://github.com/esp32beans/BLE_HID_Client)
 * [Espressif ESP-IDF RF Coexistence Guide (Wi-Fi + BLE)](
   https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/coexist.html)
+* [Espressif ESP-IDF Remote Control Transceiver (RMT) Peripheral](
+  https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/rmt.html)
+* [Texas Instruments CC1101 Sub-1 GHz RF Transceiver](
+  https://www.ti.com/product/CC1101)
 * [AK-Homberger ESP32 Evolution Remote Pilot (433 MHz RXB6 + Wi-Fi Caveats)](
   https://github.com/AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000)
