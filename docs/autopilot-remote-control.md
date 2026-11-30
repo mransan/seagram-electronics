@@ -580,41 +580,55 @@ once a full burst (or idle gap) finishes:
 | **Software `rc-switch` (`sui77/rc-switch`)** | `attachInterrupt()` + `micros()` on every edge | **High** (thousands of CPU ISRs/sec) | **Fragile** — Core 0 Wi-Fi interrupts jitter `micros()` and drop EV1527 frames. |
 | **Hardware ESP32 RMT (`RCSwitchRmt` / ESP-IDF RMT)** | Dedicated silicon timer + RAM ring buffer + glitch filter | **Near-Zero** (hardware filters short spikes; wakes CPU per burst) | **Robust** — hardware pulse capture is completely immune to Wi-Fi CPU load. |
 
-#### 3. Real-World Hardware References for Power-Rail VCC Decoupling
+#### 3. Power-Rail VCC Decoupling: When Is It Actually Needed?
 
-To address the second interference mechanism (ESP32 Wi-Fi $\sim 250\,\text{mA}$
-supply ripple and RF noise), established hardware design references prescribe
-placing **two parallel decoupling capacitors—a $10\,\mu\text{F}$ bulk capacitor
-and a $100\,\text{nF}$ ($0.1\,\mu\text{F}$) ceramic capacitor—directly across
-`VCC` and `GND` at the receiver pins**:
+ESP32 Wi-Fi transmit bursts do draw sharp current spikes (up to
+$240\,\text{mA}$ during 802.11b TX and $\sim 380\,\text{mA}$ during RF
+calibration), which is why hardware references prescribe parallel
+**$10\,\mu\text{F}$ bulk + $100\,\text{nF}$ ($0.1\,\mu\text{F}$) ceramic**
+decoupling capacitors on chip power rails:
 * [**Espressif ESP32 Hardware Design Guidelines (PCB Layout)**][esp-hw]:
-  Explicitly specifies adding *"a 10 µF capacitor before the power trace enters
-  the chip"* together with *"a 0.1 µF or 1 µF capacitor in parallel"* close to
-  power pins to suppress switching transients and RF harmonics.
+  Specifies adding *"a 10 µF capacitor before the power trace enters the chip"*
+  together with *"a 0.1 µF or 1 µF capacitor in parallel"* close to power pins.
 * [**SparkFun Capacitors Guide (Decoupling / Bypass Applications)**][sfe-cap]
   and [**TI Application Note SCAA048 (Bypass Capacitor
-  Selection)**][ti-scaa048]: Detail why pairing a low-inductance
-  $100\,\text{nF}$ ceramic capacitor (shunts MHz switching/RF noise to ground)
-  with a $10\,\mu\text{F}$ electrolytic bulk capacitor (buffers millisecond
-  current dips) stabilizes sensitive mixed-signal and RF power rails.
+  Selection)**][ti-scaa048]: Explain how pairing a low-inductance
+  $100\,\text{nF}$ ceramic capacitor with a $10\,\mu\text{F}$ bulk capacitor
+  filters both MHz switching noise and millisecond current dips.
+
+> [!TIP] **Practical Reality on HALMET — Start Without External Capacitors:**
+> Most ESP32 "3.3 V brownout / Wi-Fi voltage sag" horror stories come from
+> low-cost DevKits powered through thin USB cables and weak 500 mA LDOs. By
+> contrast, **HALMET has an onboard 2 A switching regulator with proper PCB
+> decoupling**, and pre-built receiver boards (such as **Whadda WPI469** and
+> **RXB6**) **already include onboard SMD bypass capacitors** next to their
+> receiver IC. In real-world open-source deployments (ESPHome, OpenMQTTGateway,
+> `RCSwitchRmt`), switching from software `rc-switch` to **ESP32 Hardware RMT**
+> is what solves missed keystrokes—direct 3-wire hookup works out of the box.
+> Treat external $100\,\text{nF} + 10\,\mu\text{F}$ decoupling as an **optional
+> range-hardening step**, needed only if your 3.3 V jumper wires are long ($>
+> 15\text{–}20\,\text{cm}$) or deck testing shows noticeably shorter range when
+> Wi-Fi is actively streaming.
 
 #### 4. Architectural Conclusion & Mitigation Accountability
 
 Combining these open-source findings yields a clear first-choice design for
-HALMET: **a Class A superheterodyne receiver decoded by ESP32 Hardware RMT,
-paired with $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling and antenna
-separation**. It requires only **1 HALMET GPIO**, supports **any 4-, 6-, 8-, or
-15-button EV1527 fob**, keeps 20-bit ID whitelisting in HALMET software/NVS,
-eliminates Wi-Fi ISR jitter via RMT silicon, and costs only $€2\text{–}€10$.
+HALMET: **a Class A superheterodyne receiver wired directly via 3 short wires
+to HALMET's 2x10 header and decoded by ESP32 Hardware RMT** (with optional
+$100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling only if field testing shows
+Wi-Fi range degradation). It requires only **1 HALMET GPIO**, supports **any
+4-, 6-, 8-, or 15-button EV1527 fob**, keeps 20-bit ID whitelisting in HALMET
+software/NVS, eliminates Wi-Fi ISR jitter via RMT silicon, and costs only
+$€2\text{–}€10$.
 
 The matrix below summarizes which mitigations live inside each receiver class
 vs. HALMET firmware and physical wiring:
 
 | Receiver Class | Mitigates Wi-Fi CPU ISR Jitter Onboard? | Required HALMET Firmware / Wiring Mitigations |
 | :--- | :--- | :--- |
-| **Class A** (Raw OOK Superhet — **Recommended First Choice**) | **No.** Outputs raw timing-sensitive OOK pulses. | **Firmware:** Use ESP32 Hardware [**RMT**][esp-rmt] (`RCSwitchRmt` / ESP-IDF RMT) instead of software `rc-switch`.<br>**Wiring:** Add $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling + route $17.3\,\text{cm}$ whip away from ESP32 antenna. |
-| **Class B** (HW EV1527 Decoder, e.g., TEL0142 / RX480E-4) | **Yes.** Dedicated onboard decoder MCU handles all pulse timing off the ESP32. | **Firmware:** Standard `digitalRead()` only (no RMT needed).<br>**Wiring:** Still add $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling + separate antenna from ESP32 Wi-Fi trace. |
-| **Class C** (SPI / UART, e.g., TI CC1101 / UART Bridge) | **Yes.** Hardware SPI/UART FIFO buffers structured bytes independently of Wi-Fi ISRs. | **Firmware:** Standard hardware `SPI` or `Serial2` reads.<br>**Wiring:** Still add VCC decoupling + separate 433 MHz antenna from ESP32 Wi-Fi trace. |
+| **Class A** (Raw OOK Superhet — **Recommended First Choice**) | **No.** Outputs raw timing-sensitive OOK pulses. | **Firmware (Required):** Use ESP32 Hardware [**RMT**][esp-rmt] (`RCSwitchRmt` / ESP-IDF RMT) instead of software `rc-switch`.<br>**Wiring:** Keep leads short ($< 10\,\text{cm}$) and separate antenna from ESP32 Wi-Fi trace; $100\,\text{nF} + 10\,\mu\text{F}$ VCC decoupling is **optional** (add only if Wi-Fi reduces range). |
+| **Class B** (HW EV1527 Decoder, e.g., TEL0142 / RX480E-4) | **Yes.** Dedicated onboard decoder MCU handles all pulse timing off the ESP32. | **Firmware:** Standard `digitalRead()` only (no RMT needed).<br>**Wiring:** Separate antenna from ESP32 Wi-Fi trace; external VCC decoupling is **optional**. |
+| **Class C** (SPI / UART, e.g., TI CC1101 / UART Bridge) | **Yes.** Hardware SPI/UART FIFO buffers structured bytes independently of Wi-Fi ISRs. | **Firmware:** Standard hardware `SPI` or `Serial2` reads.<br>**Wiring:** Separate 433 MHz antenna from ESP32 Wi-Fi trace; external VCC decoupling is **optional**. |
 
 [ak-evo]: https://github.com/AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000
 
@@ -662,10 +676,17 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
   Solder a **$17.3\,\text{cm}$ quarter-wave whip antenna** ($\lambda / 4$ at
   433.92 MHz, straight 22 AWG insulated wire) or external SMA pigtail routed
   away from HALMET's ESP32 PCB trace antenna.
-* **Physical VCC Decoupling Assembly:** Wire both decoupling capacitors **in
-  parallel directly across the RF module's `VCC` and `GND` pins** (within
-  $5\text{–}10\,\text{mm}$ of the receiver PCB—soldered across the header pins
-  or on a small perfboard adapter):
+* **Recommended Day-1 Baseline (Direct 3-Wire Hookup — Zero Soldering):**
+  Connect a 3.3 V-native module (such as **Whadda WPI469**) directly to
+  HALMET's 2x10 header (`3V3`, `GND`, `GPIO 16`) using a short ($<
+  10\,\text{cm}$) keyed 3-pin female-to-female 2.54 mm cable, keep the module
+  separated from HALMET's ESP32 PCB trace antenna, and deck-test with SensESP
+  Wi-Fi actively streaming.
+* **Optional VCC Decoupling ($100\,\text{nF} + 10\,\mu\text{F}$):** Only needed
+  if your jumper leads exceed $15\text{–}20\,\text{cm}$ or deck testing reveals
+  shorter range while Wi-Fi is active. When added, wire both capacitors **in
+  parallel across the RF module's `VCC` and `GND` pins** (within
+  $5\text{–}10\,\text{mm}$ of the receiver PCB):
   - **$100\,\text{nF}$ ($0.1\,\mu\text{F}$) ceramic capacitor** (non-polarized,
     X7R/MLCC): shunts MHz switching/RF noise straight to ground.
   - **$10\,\mu\text{F}$ electrolytic capacitor** (polarized: `+` lead to `VCC`,
@@ -679,10 +700,10 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
    HALMET 2x10 GPIO Header                         433.92 MHz RX Module
    +----------------------+                        +-------------------+
    |                  3V3 +-------+--------+------>+ VCC               |
-   |                      |       |        |       |                   |
-   |                      |     [10uF]  [100nF]    |   (Mount caps     |
-   |                      |    (+ top) (ceramic)   |    within 10 mm   |
-   |                      |       |        |       |    of RX pins)    |
+   |                      |       :        :       |                   |
+   |                      |    [10uF]  [100nF]     |  (Caps optional;  |
+   |                      |   (opt +)   (opt)      |   mount <= 10 mm  |
+   |                      |       :        :       |   if needed)      |
    |                  GND +-------+--------+------>+ GND               |
    |                      |                        |                   |
    |     GPIO 16 (RMT RX) +<-----------------------+ DATA              |
@@ -701,14 +722,21 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
                                          HALMET GND
 ```
 
-#### Physical Integration Example: Whadda WPI469 + Decoupling Capacitors
+#### Physical Integration Example: Whadda WPI469 (Direct or With Optional Caps)
 
 The **Whadda WPI469** receiver module ($37 \times 25\,\text{mm}$ including its
 3-pin 2.54 mm male header: `VCC`, `DATA`, `GND`) already includes an integrated
-PCB antenna (no separate wire whip required inside an ABS enclosure) and runs
-natively at 3.3 V. To attach the $100\,\text{nF} + 10\,\mu\text{F}$ decoupling
-capacitors cleanly without loose floating leads under marine vibration, use one
-of three practical build methods:
+PCB antenna (no separate wire whip required inside an ABS enclosure), onboard
+SMD bypass capacitors, and native 3.3 V operation.
+
+* **Default (No External Capacitors):** Plug a single keyed **3-pin female-to-
+  female 2.54 mm jumper cable** ($< 10\,\text{cm}$) directly between the WPI469
+  header and HALMET's 2x10 header (`3V3`, `GND`, `GPIO 16`), and secure the
+  WPI469 flat inside the ABS enclosure lid/sidewall with **3M VHB foam tape**
+  away from HALMET's ESP32 antenna.
+* **If Deck Testing Shows Wi-Fi Range Loss (Adding Optional Decoupling):** Use
+  one of three clean, vibration-resistant methods to attach $100\,\text{nF} +
+  10\,\mu\text{F}$:
 
 1. **Method 1 — Mini 2.54 mm Perfboard Carrier (Recommended — Cleanest &
    Serviceable):**
@@ -802,12 +830,12 @@ poor selectivity and RF drift; always use a **superheterodyne** front-end:
 
 | Module / IC | Receiver Class & Wire Data Format | Built-In Wi-Fi ISR Mitigation? | Supply & Sensitivity | Verified Source | Integration Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Whadda WPI469 (ASK/OOK Kit)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | **3.3–5 V native**, $-110\,\text{dBm}$ | [GoTronic France (Ref 40212)](https://www.gotronic.fr/art-module-rf-433mhz-e-r-40212.htm) | **Top pick for France:** Direct 3.3 V wiring to HALMET 2x10 header (2.54 mm pins); includes TX board for clone fobs. |
-| **HopeRF RFM210LCF-433D-A** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | 4.5–5.5 V, $-114\,\text{dBm}$ | [GoTronic France (Ref 36679)](https://www.gotronic.fr/art-recepteur-am-ask-ook-433-92-rfm210lcf-36679.htm) | Very low cost (€2.07 TTC), high sensitivity; needs 5 V + $10\,\text{k}\Omega / 20\,\text{k}\Omega$ divider on DATA. |
-| **M5Stack Unit RF433R (SYN531R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | 5 V Grove, $-109\,\text{dBm}$ | [M5Stack Unit RF433R Docs](https://docs.m5stack.com/en/unit/Unit_RF433R) (Mouser `170-U113`) | Enclosed plastic housing with PCB antenna; clean mounting inside HALMET box. |
-| **RXB6 (SYN470R / SYN480R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT + VCC decoupling) | **3.0–5.5 V native**, $-116\,\text{dBm}$ | Widely stocked on EU maker shops (used in [`AK-Homberger`][ak-evo]) | Community reference superheterodyne board; direct 3.3 V operation; add $17.3\,\text{cm}$ whip. |
-| **DFRobot Gravity TEL0142** | **Class B** — Hardware EV1527 decoder (1 clean HIGH/LOW pin) | **Yes** (onboard MCU decodes pulses; still decouple VCC) | **3.3–5 V native**, 15 m indoor | [GoTronic France (Ref 34382)](https://www.gotronic.fr/art-recepteur-sans-fil-gravity-tel0142-34382.htm) | **1-channel only** (cannot distinguish multiple autopilot buttons; illustrates Class B architecture). |
-| **4-Ch EV1527 Decoder (e.g., RX480E-4)** | **Class B** — Hardware EV1527 decoder (4 clean HIGH/LOW pins `D0–D3`) | **Yes** (onboard MCU decodes pulses; still decouple VCC) | **3.3–5 V native**, $-108\,\text{dBm}$ | Widely stocked generic EV1527 learning receiver boards | Zero ESP32 timing code; uses 4 HALMET GPIOs (or isolated DI1–DI4); limited to 4 channels unless multiplexed. |
+| **Whadda WPI469 (ASK/OOK Kit)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT; optional VCC decoupling) | **3.3–5 V native**, $-110\,\text{dBm}$ | [GoTronic France (Ref 40212)](https://www.gotronic.fr/art-module-rf-433mhz-e-r-40212.htm) | **Top pick for France:** Direct 3.3 V wiring to HALMET 2x10 header (2.54 mm pins); onboard PCB antenna; includes TX board for clone fobs. |
+| **HopeRF RFM210LCF-433D-A** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT; optional VCC decoupling) | 4.5–5.5 V, $-114\,\text{dBm}$ | [GoTronic France (Ref 36679)](https://www.gotronic.fr/art-recepteur-am-ask-ook-433-92-rfm210lcf-36679.htm) | Very low cost (€2.07 TTC), high sensitivity; needs 5 V + $10\,\text{k}\Omega / 20\,\text{k}\Omega$ divider on DATA. |
+| **M5Stack Unit RF433R (SYN531R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT; optional VCC decoupling) | 5 V Grove, $-109\,\text{dBm}$ | [M5Stack Unit RF433R Docs](https://docs.m5stack.com/en/unit/Unit_RF433R) (Mouser `170-U113`) | Enclosed plastic housing with PCB antenna; clean mounting inside HALMET box. |
+| **RXB6 (SYN470R / SYN480R)** | **Class A** — Raw 1-wire OOK pulses + static noise | **No** (use ESP32 Hardware RMT; optional VCC decoupling) | **3.0–5.5 V native**, $-116\,\text{dBm}$ | Widely stocked on EU maker shops (used in [`AK-Homberger`][ak-evo]) | Community reference superheterodyne board; direct 3.3 V operation; add $17.3\,\text{cm}$ whip. |
+| **DFRobot Gravity TEL0142** | **Class B** — Hardware EV1527 decoder (1 clean HIGH/LOW pin) | **Yes** (onboard MCU decodes pulses; optional VCC decoupling) | **3.3–5 V native**, 15 m indoor | [GoTronic France (Ref 34382)](https://www.gotronic.fr/art-recepteur-sans-fil-gravity-tel0142-34382.htm) | **1-channel only** (cannot distinguish multiple autopilot buttons; illustrates Class B architecture). |
+| **4-Ch EV1527 Decoder (e.g., RX480E-4)** | **Class B** — Hardware EV1527 decoder (4 clean HIGH/LOW pins `D0–D3`) | **Yes** (onboard MCU decodes pulses; optional VCC decoupling) | **3.3–5 V native**, $-108\,\text{dBm}$ | Widely stocked generic EV1527 learning receiver boards | Zero ESP32 timing code; uses 4 HALMET GPIOs (or isolated DI1–DI4); limited to 4 channels unless multiplexed. |
 | **TI CC1101 / EV1527-to-UART Bridge** | **Class C** — Structured binary bytes over SPI FIFO or UART RX | **Yes** (hardware SPI/UART FIFO buffers bytes) | **3.3 V native** (CC1101), $-116\,\text{dBm}$ | [TI CC1101 Product Page][ti-cc1101] | Supports arbitrary 4/6/8-button fobs with zero ESP32 pulse timing; higher SPI register setup effort (CC1101). |
 
 #### Verified 433.92 MHz Handheld Remotes
@@ -837,7 +865,7 @@ https://nauti-control.com/product/8-button-433mhz-remote-custom-program-for-st-w
 | **HALMET Hardware Effort** | **Zero external hardware.** Uses onboard ESP32 BLE radio. | **Low.** Wire 3 pins (3.3 V, GND, DATA) + $17.3\,\text{cm}$ wire antenna on HALMET's 2x10 GPIO header (€2–€10). |
 | **RF Propagation & Marine Range** | **Moderate (8–15 m).** $\lambda \approx 12.5\,\text{cm}$; heavily absorbed by water spray, wet sails, bodies, and metal bulkheads. | **Superior (30–50 m).** $\lambda \approx 69\,\text{cm}$; **$14.9\,\text{dB}$ lower free-space path loss** per Friis ($20\log_{10}(2400/433.92)$) and far better mast/bulkhead diffraction. |
 | **First-Click Wake Latency** | **HID:** $200\,\text{ms}\text{–}2+\,\text{s}$ wake/re-bond lag; often drops first click.<br>**BTHome:** Instant ($< 100\,\text{ms}$). | **Instant ($50\text{–}100\,\text{ms}$).** Connectionless burst transmission on every press; zero wake-up lag. |
-| **ESP32 Wi-Fi Coexistence & RAM** | **Shared 2.4 GHz Radio + RAM Cost.** Time-division multiplexing with SensESP Wi-Fi; NimBLE uses ~35–50 KB DRAM. | **Zero 2.4 GHz Radio Conflict & Zero BLE RAM.** Requires hardware **RMT** decoding + VCC decoupling to avoid Wi-Fi ISR jitter/noise. |
+| **ESP32 Wi-Fi Coexistence & RAM** | **Shared 2.4 GHz Radio + RAM Cost.** Time-division multiplexing with SensESP Wi-Fi; NimBLE uses ~35–50 KB DRAM. | **Zero 2.4 GHz Radio Conflict & Zero BLE RAM.** Requires hardware **RMT** decoding (optional VCC decoupling only if Wi-Fi reduces range). |
 | **Waterproof Multi-Button Remotes** | **Scarce.** No generic waterproof 8-button handheld exists; limited to 5-button splash-resistant media fobs or non-waterproof controllers in pouches. | **Abundant.** Off-the-shelf IP65–IP67 4-, 6-, and 8-button EV1527 keyfobs widely available (€8–€35). |
 | **Multi-Function Mapping Reliability** | Short/long press often hijacked by cheap media-fob firmware; BTHome handles multi-click natively; Sequential Shift is safest. | Clean Short/Long Press, Multi-Tap, and Sequential Shift with zero wake-lag; 6/8-button fobs allow 1-to-1 keys with no multiplexing. |
 | **Remote Battery Life** | **6–24 months** (MCU sleeps at $1\text{–}20\,\mu\text{A}$). | **2–5+ years** ($0\,\mu\text{A}$ quiescent draw—switch disconnects battery when idle). |
