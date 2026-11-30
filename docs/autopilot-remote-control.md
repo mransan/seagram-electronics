@@ -272,6 +272,7 @@ Two distinct BLE transport patterns apply depending on the remote selected:
 
 [nimble-guide]:
 https://github.com/h2zero/NimBLE-Arduino/blob/master/docs/New_user_guide.md
+
 [ble-hid-client]: https://github.com/esp32beans/BLE_HID_Client
 
 > [!NOTE] **Important Clarification on SensESP Capabilities:** Stock
@@ -616,14 +617,25 @@ vs. HALMET firmware and physical wiring:
 | **Class C** (SPI / UART, e.g., TI CC1101 / UART Bridge) | **Yes.** Hardware SPI/UART FIFO buffers structured bytes independently of Wi-Fi ISRs. | **Firmware:** Standard hardware `SPI` or `Serial2` reads.<br>**Wiring:** Still add VCC decoupling + separate 433 MHz antenna from ESP32 Wi-Fi trace. |
 
 [ak-evo]: https://github.com/AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000
-[rc-switch]: https://github.com/sui77/rc-switch [esp-rmt]:
+
+[rc-switch]: https://github.com/sui77/rc-switch
+
+[esp-rmt]:
 https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/rmt.html
-[esphome-rmt]: https://esphome.io/components/remote_receiver/ [uparu-rmt]:
-https://github.com/Upartech/RCSwitchRmt [flo90-rmt]:
-https://github.com/flo90/ESP32-RCSWITCH [omg-rf]:
-https://docs.openmqttgateway.com/setitup/rf.html [esp-hw]:
+
+[esphome-rmt]: https://esphome.io/components/remote_receiver/
+
+[uparu-rmt]: https://github.com/Upartech/RCSwitchRmt
+
+[flo90-rmt]: https://github.com/flo90/ESP32-RCSWITCH
+
+[omg-rf]: https://docs.openmqttgateway.com/setitup/rf.html
+
+[esp-hw]:
 https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html
+
 [sfe-cap]: https://learn.sparkfun.com/tutorials/capacitors/application-examples
+
 [ti-scaa048]: https://www.ti.com/lit/an/scaa048/scaa048.pdf
 
 ### 3.4 Wiring Details for the Chosen Solution (Class A + HALMET)
@@ -689,6 +701,74 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
                                          HALMET GND
 ```
 
+#### Physical Integration Example: Whadda WPI469 + Decoupling Capacitors
+
+The **Whadda WPI469** receiver module ($37 \times 25\,\text{mm}$ including its
+3-pin 2.54 mm male header: `VCC`, `DATA`, `GND`) already includes an integrated
+PCB antenna (no separate wire whip required inside an ABS enclosure) and runs
+natively at 3.3 V. To attach the $100\,\text{nF} + 10\,\mu\text{F}$ decoupling
+capacitors cleanly without loose floating leads under marine vibration, use one
+of three practical build methods:
+
+1. **Method 1 — Mini 2.54 mm Perfboard Carrier (Recommended — Cleanest &
+   Serviceable):**
+   - Cut a small piece of standard **2.54 mm perfboard** ($\approx 20 \times
+     30\,\text{mm}$).
+   - Solder a **3-pin 2.54 mm female header socket** onto the perfboard so the
+     Whadda WPI469 plugs in securely and remains field-replaceable.
+   - Immediately adjacent to the socket's `VCC` and `GND` pads (within
+     $5\,\text{mm}$), solder the **$100\,\text{nF}$ ceramic capacitor**
+     (non-polarized) and the **$10\,\mu\text{F}$ radial electrolytic
+     capacitor** (`+` leg to `VCC`, `-` stripe to `GND`) in parallel across the
+     `VCC` and `GND` copper pads.
+   - Solder a 3-conductor wire harness (22–24 AWG stranded) from the perfboard
+     to a single keyed **3-pin female 2.54 mm housing** (rather than 3 loose
+     single-pin Duponts) that plugs onto HALMET's 2x10 header (`3V3`, `GND`,
+     `GPIO 16`).
+   - Fix the perfboard + WPI469 flat against the inside lid or opposite wall of
+     HALMET's ABS enclosure using **3M VHB foam tape** or nylon standoffs,
+     keeping the WPI469's PCB antenna away from HALMET's ESP32 Wi-Fi antenna.
+
+```
+   Whadda WPI469 Perfboard Carrier (Top View, ~20 x 30 mm)
+   =======================================================
+
+   +-------------------------------------------------------+
+   |  [ Whadda WPI469 RX Module (32 x 25 mm PCB + Ant) ]   |
+   +-------------------+---+---+---+-----------------------+
+                       |VCC|DAT|GND|  <-- Plugs into 3-pin
+   +-------------------+---+---+---+--+   female header on
+   |  Perfboard        |   |   |   |  |   perfboard
+   |   3V3 from HALMET *---+   |   |  |
+   |                   |  [100nF]  |  |  <-- Ceramic cap
+   |                   +-------*---+  |      (<= 5 mm away)
+   |                   |  [+ 10uF] |  |  <-- Electrolytic
+   |                   +-------*---+  |      (+ to VCC)
+   |   GND from HALMET *-------+---+  |
+   |  GPIO16 to HALMET *-------+      |
+   +----------------------------------+
+```
+
+2. **Method 2 — Direct Back-Side Solder on the WPI469 Header Pads (Minimal
+   Size, No Perfboard):**
+   - On the underside of the Whadda WPI469 PCB, trim the leads of a small
+     radial $100\,\text{nF}$ ceramic cap and a miniature $10\,\mu\text{F}$
+     electrolytic cap to $\sim 5\,\text{mm}$, fold them flat against the board,
+     and solder both directly onto the exposed `VCC` and `GND` header solder
+     pads (verifying `DATA` is not bridged and `10 µF` polarity is correct).
+   - Strain-relieve both capacitor bodies to the PCB with a small dab of
+     neutral-cure RTV silicone or hot glue, then run a single 3-pin female 2.54
+     mm jumper cable to HALMET's 2x10 header.
+3. **Method 3 — Solderless WAGO 221-415 Tap (Zero Soldering):**
+   - Connect female-to-male 2.54 mm jumper leads from the WPI469's `VCC` and
+     `GND` pins into two **5-port WAGO 221-415** lever nuts snapped into a
+     **WAGO 221-500** mounting carrier inside the box: one lever for HALMET
+     `3V3`/`GND`, one for WPI469 `VCC`/`GND`, one for the $100\,\text{nF}$
+     lead, and one for the $10\,\mu\text{F}$ lead.
+   - *Trade-off:* Zero soldering and mechanically solid on a boat, though the
+     extra $3\text{–}5\,\text{cm}$ of lead length reduces high-frequency MHz
+     filtering effectiveness compared to Methods 1 and 2.
+
 ### 3.5 Single-Button (1-to-1) vs. Multi-Function Multiplexing over RF
 
 * **Dedicated 1-to-1 Mapping (6- or 8-Button Fobs):** With an 8-button RF fob
@@ -744,6 +824,7 @@ suppliers (€8–€35):
 
 [nc-6btn]:
 https://nauti-control.com/product/6-button-waterproof-wireless-remote-custom-program-for-wireless-st/
+
 [nc-8btn]:
 https://nauti-control.com/product/8-button-433mhz-remote-custom-program-for-st-wireless/
 
