@@ -399,15 +399,16 @@ legacy S100/SmartController).
 ### 3.1 RF Technology, Data Format & EV1527 Protocol
 
 Standard low-cost 433.92 MHz handheld keyfobs operate in the license-free
-sub-GHz ISM band ($\lambda \approx 69\,\text{cm}$) using **On-Off Keying (OOK /
-ASK)** modulation—turning the 433.92 MHz carrier ON and OFF to encode digital
-bits—typically framed by an **EV1527** (or compatible **PT2262 / HX2262**)
-encoder chip inside the remote:
+sub-GHz ISM band ($\lambda \approx 69\,\text{cm}$) using [**On-Off Keying (OOK
+/ ASK)**](#ask-and-ook) modulation—turning the 433.92 MHz carrier ON and OFF to
+encode digital bits—typically framed by an [**EV1527**](#ev1527) (or compatible
+**PT2262 / HX2262**) encoder chip inside the remote:
 
 * **What the Remote Sends Over the Air (24-Bit EV1527 Frame):** As documented
   in the [`flo90/ESP32-RCSWITCH`][flo90-rmt] signal specification, each frame
-  consists of a sync preamble followed by 24 pulse-width-modulated (PWM) bits
-  (with base clock tick $T \approx 300\text{–}400\,\mu\text{s}$):
+  consists of a sync preamble followed by 24 [**pulse-width-modulated (PWM)
+  bits**](#pwm-bit) (with base clock tick $T \approx
+  300\text{–}400\,\mu\text{s}$):
   - **Sync Preamble:** Carrier `ON` (`HIGH`) for $1T$, then `OFF` (`LOW`) for
     $31T$ ($\approx 9\text{–}12\,\text{ms}$) to mark frame start.
   - **Bit Encoding:** Logic `0` = `HIGH` $1T$ + `LOW` $3T$; Logic `1` = `HIGH`
@@ -417,48 +418,55 @@ encoder chip inside the remote:
   - **4-Bit Key / Button Code (`D0–D3`):** Encodes up to **15 discrete non-zero
     key or chord codes** (`0x1` through `0xF`)—easily covering 4-, 6-, or
     8-button autopilot remotes.
-* **Connectionless Burst Transmission:** Pressing a button mechanically closes
-  the battery circuit directly to the transmitter IC (**$0\,\mu\text{A}$ idle
-  drain**, yielding 2–5+ years of coin-cell life) and immediately transmits
-  repeated 24-bit frames every $\sim 30\text{–}50\,\text{ms}$ for as long as
-  the button is held. First-press response latency is
-  **$50\text{–}100\,\text{ms}$** with zero pairing handshake or wake-up lag.
-* **First-Time Code Learning & Whitelisting on HALMET:**
-  - Holding HALMET's onboard **Boot button (GPIO 0)** for 3 seconds enters a
-    30-second **RF Learn Mode** (alternatively, the 20-bit ID can be entered
-    into a SensESP `ConfigItem` field).
-  - Pressing any button on the keyfob captures its 20-bit transmitter ID and
-    persists it in ESP32 NVS flash.
-  - In normal operation, HALMET silently ignores all 433 MHz traffic whose
-    20-bit address does not match the whitelisted ID—preventing accidental
-    triggers from neighboring boats, marina gates, or car fobs.
-* **Security Model:** EV1527 frames are **unencrypted fixed codes**. While a
-  1-in-a-million whitelisted address prevents accidental neighbor collisions,
-  it is vulnerable to intentional RF replay capture (unlike BLE's AES-128 CCM
-  encryption) and strong local 433 MHz ISM noise. *(Rolling-code KeeLoq or FSK
-  packet transceivers like CC1101 exist, but off-the-shelf waterproof keyfobs
-  are almost universally EV1527.)*
+* **Connectionless Burst Transmission:** Pressing a button mechanically powers
+  the transmitter [**Integrated Circuit (IC)**](#ic-integrated-circuit) and
+  immediately transmits repeated 24-bit frames every $\sim
+  30\text{–}50\,\text{ms}$ for as long as the button is held. First-press
+  response latency is **$50\text{–}100\,\text{ms}$** with zero pairing
+  handshake or wake-up lag.
+* **Keyfob 20-Bit ID Whitelisting on HALMET:** The goal is to store your
+  keyfob's 20-bit transmitter ID in a SensESP `ConfigItem` (persisted in ESP32
+  NVS flash) so HALMET accepts commands only from your remote and ignores all
+  other 433 MHz traffic. There are **two ways** to populate this `ConfigItem`:
+  1. **Known / Manufacturer-Provided ID:** Enter the 20-bit ID directly via the
+     SensESP configuration web UI if it is printed on the fob or provided by
+     the vendor.
+  2. **Learned ID:** Have HALMET learn and save the 20-bit ID automatically
+     from a received button press.
+  - **External Tools to Detect an Unknown 20-Bit ID:** Standard iOS/Android
+    smartphones **cannot** detect a 433.92 MHz ID on their own because phones
+    do not contain a 433 MHz sub-GHz radio (only Wi-Fi, BLE, NFC, and
+    cellular). If the ID is not printed on the fob and you want to read it
+    externally before pasting it into SensESP, practical options include:
+    - **HALMET Serial / Web Debug Log:** Temporarily log decoded 24-bit codes
+      from the attached 433 MHz receiver over USB serial (or SensESP debug
+      output), press a button, and copy the 20-bit ID into the `ConfigItem`.
+    - **USB RTL-SDR Dongle + `rtl_433`:** Plug an inexpensive (~€25) RTL-SDR
+      dongle into a laptop, Raspberry Pi / OpenPlotter, or an Android phone via
+      USB-OTG to sniff and print the EV1527 20-bit ID.
+    - **Dedicated Sub-GHz Analyzer:** A handheld sub-GHz tool such as a
+      **Flipper Zero** or standalone 433 MHz code reader can display the EV1527
+      code directly on screen.
+* **Security Model:** EV1527 frames are **unencrypted fixed codes**; the
+  probability of an accidental 20-bit address collision with another
+  transmitter is $1 / 2^{20} \approx 1\text{ in }1{,}048{,}576$ ($\approx
+  0.0001\%$).
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant User as Boat Operator
     participant HALMET as HALMET ESP32 (RF Decoder + Whitelist)
-    participant NVS as ESP32 NVS Flash
+    participant NVS as SensESP ConfigItem (NVS Flash)
     participant Fob as 433.92 MHz EV1527 Keyfob
 
-    Note over User,Fob: One-Time Keyfob Learning (GPIO 0 Button)
-    User->>HALMET: Hold Onboard Boot Button (GPIO 0) for 3 s
-    HALMET->>HALMET: Enter 30 s RF Learn Mode
-    User->>Fob: Press Button 1
-    Fob-->>HALMET: 433.92 MHz OOK Burst (20-bit ID + 4-bit Key)
-    HALMET->>NVS: Save Whitelisted 20-bit Fob Address
-    HALMET-->>User: Blink Blue LED (GPIO 2) + Buzzer Beep = Learned
+    Note over User,Fob: One-Time Setup (Enter Known ID or Learn ID)
+    User->>NVS: Store Keyfob 20-Bit ID in SensESP ConfigItem (manual or learned)
 
     Note over HALMET,Fob: Daily Operation (Instant First-Press, Zero Wake Lag)
-    User->>Fob: Press Any Button (0 uA Idle -> Instant TX)
+    User->>Fob: Press Any Button
     Fob-->>HALMET: Repeated 24-bit EV1527 Frames (~30-50 ms cadence)
-    HALMET->>HALMET: Decode 24 Bits -> Verify 20-bit ID in NVS
+    HALMET->>NVS: Decode 24 Bits -> Match 20-Bit ID Against ConfigItem
     HALMET->>HALMET: Dispatch N2K PGN 126208 / 126720 (50-100 ms total)
 ```
 
@@ -490,9 +498,10 @@ flowchart TD
 
 1. **Class A — Raw OOK/ASK Demodulator (RF Front-End Only):**
    - **What the RF receiver does:** Analog RF reception *only*. It tunes to
-     433.92 MHz, filters via a superheterodyne (preferred) or superregenerative
-     (avoid) stage, detects carrier amplitude (OOK/ASK), and feeds a
-     comparator. It has **zero awareness** of EV1527, addresses, or buttons.
+     433.92 MHz, filters via a [superheterodyne](#superheterodyne-receiver)
+     (preferred) or superregenerative (avoid) stage, detects carrier amplitude
+     (OOK/ASK), and feeds a comparator. It has **zero awareness** of EV1527,
+     addresses, or buttons.
    - **Data format on the wire (`1 wire: DATA`):** A continuous raw digital
      baseband square wave (3.3 V or 5 V). When **idle**, Automatic Gain Control
      (AGC) maximizes gain so `DATA` spits out **continuous random static
@@ -530,11 +539,11 @@ flowchart TD
 
 [ti-cc1101]: https://www.ti.com/product/CC1101
 
-### 3.3 Open-Source Survey: Real-World Issues, `rc-switch` vs. RMT
+### 3.3 Open-Source Survey & Software Layer Options (ISR vs. RMT)
 
 Surveying existing open-source ESP32 + 433 MHz projects reveals two well-known
-real-world failure modes—and points directly to the best architecture for
-HALMET.
+real-world failure modes—and points directly to the best software and hardware
+stack for HALMET.
 
 #### 1. Real-World Field Issue: Software `rc-switch` Fails With ESP32 Wi-Fi
 
@@ -545,42 +554,91 @@ HALMET.
   [**`sui77/rc-switch`**][rc-switch] library. Its README explicitly warns that
   integrating the receiver into an ESP32 project with active **Wi-Fi (WLAN)**
   causes missed keystrokes due to two distinct mechanisms:
-  1. **Software CPU Interrupt Jitter:** `rc-switch` calls `attachInterrupt()`
-     on the receiver `DATA` pin so every rising and falling edge interrupts the
-     CPU and calls `micros()`. Because a Class A receiver's idle AGC generates
-     thousands of noise edges/sec, and ESP32's Wi-Fi stack preempts Core 0 with
-     higher-priority ISRs (and briefly stalls flash-cached interrupts during
-     Wi-Fi/NVS tasks), even $100\text{–}200\,\mu\text{s}$ of ISR delay skews
-     `rc-switch` pulse widths outside EV1527's $1T:3T$ tolerance window and
+  1. **Software CPU Interrupt Jitter:** Classic `sui77/rc-switch` calls
+     `attachInterrupt()` on the receiver `DATA` pin so every rising and falling
+     edge interrupts the CPU and calls `micros()`. Because a Class A receiver's
+     idle AGC generates thousands of noise edges/sec, and ESP32's Wi-Fi stack
+     preempts Core 0 with higher-priority ISRs (and briefly stalls flash-cached
+     interrupts during Wi-Fi/NVS tasks), even $100\text{–}200\,\mu\text{s}$ of
+     ISR delay skews pulse widths outside EV1527's $1T:3T$ tolerance window and
      silently drops valid frames.
   2. **2.4 GHz RF & Power-Rail Supply Noise:** ESP32 Wi-Fi transmit bursts draw
      $\sim 250\,\text{mA}$ current spikes, injecting voltage ripple onto the
      3.3 V rail and near-field RF noise into nearby 433 MHz receiver
      front-ends.
 
-#### 2. How Open-Source ESP32 Projects Mitigate ISR Jitter: `rc-switch` vs. RMT
+#### 2. Two Distinct Layers: Pulse Capture vs. Protocol Decoding
 
-Modern ESP32 RF projects eliminate Wi-Fi ISR jitter on Class A receivers by
-replacing software `attachInterrupt()` (`rc-switch`) with the ESP32's built-in
-[**RMT (Remote Control Transceiver)**][esp-rmt] hardware peripheral. RMT uses
-dedicated silicon counters and a hardware glitch filter to timestamp incoming
-pulse durations directly into a hardware RAM ring buffer, waking the CPU only
-once a full burst (or idle gap) finishes:
+A frequent source of confusion in ESP32 433 MHz documentation is treating
+[`rc-switch`](#rc-switch) and [**RMT**](#rmt-remote-control-transceiver) as
+mutually exclusive—even though projects like ESPHome use **both** RMT and an
+`rc_switch` decoder. Reading a Class A receiver actually splits cleanly into
+**two independent layers**:
 
-| Open-Source Project / Reference | Receiver Approach | How It Mitigates ESP32 Wi-Fi & RF Issues |
+1. **Layer 1 — Pulse Capture (How raw microsecond edges are recorded from
+   `DATA`):**
+   - *Software GPIO ISR (`attachInterrupt()` + `micros()`):* Used by the
+     classic [`sui77/rc-switch`][rc-switch] Arduino library; vulnerable to
+     ESP32 Wi-Fi CPU jitter.
+   - *ESP32 Hardware [**RMT**][esp-rmt]:* Uses dedicated silicon counters, a
+     hardware glitch filter, and a RAM ring buffer to timestamp pulse durations
+     independently of the CPU, waking firmware only once a full burst (or idle
+     gap) finishes—completely immune to Wi-Fi ISR jitter.
+2. **Layer 2 — Protocol Decoding (How captured pulse timings become a 24-bit
+   code):**
+   - Matches the recorded pulse-width ratios (e.g., EV1527 $1T/31T$ sync +
+     $1T:3T$ PWM bits, PT2262, HX2262) against timing tables to extract the
+     20-bit ID and 4-bit key.
+   - Because `sui77/rc-switch` popularized these timing tables, frameworks such
+     as **ESPHome (`remote_receiver`)** name their Layer 2 decoder
+     **`rc_switch`**. Thus, ESPHome combines **Hardware RMT** (Layer 1 capture)
+     with an **`rc_switch` protocol decoder** (Layer 2 parsing)—it does *not*
+     use the software-ISR `sui77/rc-switch` library.
+
+| Open-Source Project / Reference | Layer 1 (Capture) + Layer 2 (Decoder) | How It Mitigates ESP32 Wi-Fi & RF Issues |
 | :--- | :--- | :--- |
-| [**`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`**][ak-evo] | Class A (`RXB6`) + `sui77/rc-switch` | Documents Wi-Fi + `rc-switch` missed-key problem; avoids Wi-Fi on the remote node entirely. |
-| [**ESPHome `remote_receiver`**][esphome-rmt] | Class A + ESP32 **RMT** (`rc_switch` decoder) | Runs reliably alongside active ESP32 Wi-Fi using hardware RMT capture + `filter: 250us` hardware glitch rejection. |
-| [**`Upartech/RCSwitchRmt`**][uparu-rmt] | Class A + ESP32 **RMT** (Arduino library) | Drop-in multitasking redesign of `rc-switch` built on ESP32 RMT for non-blocking 433 MHz OOK RX/TX on RX470/RX531/RXB8/WL101 modules. |
-| [**`flo90/ESP32-RCSWITCH`**][flo90-rmt] | Class A + ESP32 **RMT** (ESP-IDF library) | Decodes XX1527 / HX2262 via RMT; explicitly highlights *"No realtime issues due to the use of the RMT Module."* |
+| [**`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`**][ak-evo] | Software GPIO ISR + `sui77/rc-switch` (Class A `RXB6`) | Documents Wi-Fi + software `rc-switch` missed-key problem; avoids Wi-Fi on the remote node entirely. |
+| [**ESPHome `remote_receiver`**][esphome-rmt] | ESP32 Hardware **RMT** + built-in `rc_switch` protocol decoder | Runs reliably alongside active ESP32 Wi-Fi using RMT capture + `filter: 250us` hardware glitch rejection. |
+| [**`Upartech/RCSwitchRmt`**][uparu-rmt] | ESP32 Hardware **RMT** (ESP-IDF v5+ / Arduino-ESP32 ≥ 3.0) + `rc-switch` protocol family | Multitasking FreeRTOS C++ library with 32-frame RX buffer for non-blocking 433 MHz OOK RX/TX on any Class A ASK/OOK receiver. |
+| [**`flo90/ESP32-RCSWITCH`**][flo90-rmt] | ESP32 Hardware **RMT** (legacy ESP-IDF `driver/rmt.h`) + XX1527 / HX2262 decoder | Pure ESP-IDF component (`make menuconfig`); explicitly highlights *"No realtime issues due to the use of the RMT Module."* |
 | [**OpenMQTTGateway RF Guide**][omg-rf] | Superheterodyne (`SRX882` / `CC1101`) | Recommends high-selectivity superheterodyne receivers over cheap superregenerative modules for reliable ESP32 gateways. |
 
-| Decoding Method on Class A Receiver | Timing Mechanism | Idle AGC Noise Load on CPU | Behavior Under Active SensESP Wi-Fi |
-| :--- | :--- | :--- | :--- |
-| **Software `rc-switch` (`sui77/rc-switch`)** | `attachInterrupt()` + `micros()` on every edge | **High** (thousands of CPU ISRs/sec) | **Fragile** — Core 0 Wi-Fi interrupts jitter `micros()` and drop EV1527 frames. |
-| **Hardware ESP32 RMT (`RCSwitchRmt` / ESP-IDF RMT)** | Dedicated silicon timer + RAM ring buffer + glitch filter | **Near-Zero** (hardware filters short spikes; wakes CPU per burst) | **Robust** — hardware pulse capture is completely immune to Wi-Fi CPU load. |
+> [!NOTE] **Whadda WPI469 Compatibility Confirmed:** **Yes—Whadda WPI469 works
+> out of the box** with `Upartech/RCSwitchRmt`, `flo90/ESP32-RCSWITCH`, ESPHome
+> `remote_receiver`, and raw ESP-IDF RMT. WPI469 is a standard Class A 433.92
+> MHz ASK/OOK receiver ($-110\,\text{dBm}$, 3.3–5 V logic `DATA` pin), and
+> Whadda's own official example repository
+> ([`WhaddaMakers/Long-range-433MHz-RF-wireless-module-set`][whadda-git])
+> decodes its `DATA` pin directly with `rc-switch`. All of these RMT/OOK
+> decoders are **receiver-module agnostic**—they simply measure standard 3.3 V
+> OOK HIGH/LOW pulse durations on a GPIO; the module names listed in
+> `RCSwitchRmt`'s README (`RX470`, `RX531`, `RXB8`, `WL101`, *"among others"*)
+> are illustrative examples, not an exclusive allowlist.
 
-#### 3. Power-Rail VCC Decoupling: When Is It Actually Needed?
+#### 3. Software Layer Options for Class A Receivers on ESP32 (HALMET)
+
+Because HALMET runs **SensESP v3.1+** on PlatformIO via `pioarduino`
+(Arduino-ESP32 ≥ 3.0 / ESP-IDF ≥ 5.0), firmware developers have four software
+abstraction tiers for reading a Class A receiver like **Whadda WPI469** on a
+single GPIO:
+
+| Software Layer Option | Layer 1 Capture | Layer 2 EV1527 Decode | Idle AGC CPU Load | Active SensESP Wi-Fi Behavior | Fit for HALMET / SensESP v3 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Software ISR Library** ([`sui77/rc-switch`][rc-switch], no RMT) | `attachInterrupt()` + `micros()` | Built-in (`rc-switch` protocols) | **High** (thousands of CPU ISRs/sec) | **Fragile** — Core 0 Wi-Fi interrupts jitter `micros()` and drop frames. | **Not recommended** when SensESP Wi-Fi is active. |
+| **2. Low-Level ESP-IDF RMT API** (`driver/rmt_rx.h` + custom decoder) | ESP32 Hardware **RMT** silicon + glitch filter | Custom C++ (~40–60 lines for $1T/31T$ + 24 PWM bits) | **Near-Zero** (hardware buffers bursts) | **Robust** — hardware timestamps are immune to Wi-Fi CPU load. | **Strong option** if you want zero third-party RF dependencies and full control. |
+| **3a. High-Level RMT Library (Modern):** [`Upartech/RCSwitchRmt`][uparu-rmt] | ESP32 Hardware **RMT** (IDF v5+ / Arduino 3.x) | Built-in EV1527 / PT2262 / `rc-switch` protocols | **Near-Zero** (FreeRTOS task + 32-frame RX queue) | **Robust** — non-blocking buffered RX survives heavy Wi-Fi traffic. | **Recommended First Choice** — drop-in PlatformIO `lib_deps` for SensESP v3 + WPI469. |
+| **3b. High-Level RMT Library (Legacy IDF):** [`flo90/ESP32-RCSWITCH`][flo90-rmt] | ESP32 Hardware **RMT** (legacy `driver/rmt.h`) | Built-in XX1527 / HX2262 decoder | **Near-Zero** (hardware RMT ring buffer) | **Robust** on older ESP-IDF v3/v4 builds. | **Reference only** — uses legacy `driver/rmt.h` + `menuconfig`; needs porting for IDF v5 / SensESP v3. |
+| **4. Full-Framework Component** ([ESPHome `remote_receiver`][esphome-rmt]) | ESP32 Hardware **RMT** (`filter: 250us`) | Built-in `rc_switch` YAML decoder | **Near-Zero** (hardware filtered) | **Robust** — proven across thousands of Wi-Fi ESP32 nodes. | **Architectural reference** (not directly used inside SensESP / Signal K C++ firmware). |
+
+* **Practical Recommendation for HALMET:** Start with **Option 3a
+  ([`Upartech/RCSwitchRmt`][uparu-rmt])** in `platformio.ini` (`lib_deps`),
+  explicitly configuring EV1527 (protocol 1) and buffered RX mode so Wi-Fi or
+  NMEA 2000 tasks never drop a button press. If you prefer zero external RF
+  library dependencies, **Option 2** (calling ESP-IDF v5's native
+  `driver/rmt_rx.h` with a ~50-line EV1527 decoder) achieves identical hardware
+  immunity with minimal code.
+
+#### 4. Power-Rail VCC Decoupling: When Is It Actually Needed?
 
 ESP32 Wi-Fi transmit bursts do draw sharp current spikes (up to
 $240\,\text{mA}$ during 802.11b TX and $\sim 380\,\text{mA}$ during RF
@@ -610,7 +668,7 @@ decoupling capacitors on chip power rails:
 > 15\text{–}20\,\text{cm}$) or deck testing shows noticeably shorter range when
 > Wi-Fi is actively streaming.
 
-#### 4. Architectural Conclusion & Mitigation Accountability
+#### 5. Architectural Conclusion & Mitigation Accountability
 
 Combining these open-source findings yields a clear first-choice design for
 HALMET: **a Class A superheterodyne receiver wired directly via 3 short wires
@@ -644,6 +702,9 @@ https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/periph
 [flo90-rmt]: https://github.com/flo90/ESP32-RCSWITCH
 
 [omg-rf]: https://docs.openmqttgateway.com/setitup/rf.html
+
+[whadda-git]:
+https://github.com/WhaddaMakers/Long-range-433MHz-RF-wireless-module-set
 
 [esp-hw]:
 https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html
@@ -1007,5 +1068,108 @@ rigorous safety engineering is critical:
   https://esphome.io/components/remote_receiver/)
 * [OpenMQTTGateway 433 MHz RF Receiver Setup Guide](
   https://docs.openmqttgateway.com/setitup/rf.html)
+* [Whadda WPI469 Official Arduino `rc-switch` Example Repository](
+  https://github.com/WhaddaMakers/Long-range-433MHz-RF-wireless-module-set)
 * [AK-Homberger ESP32 Evolution Remote Pilot (433 MHz RXB6 + Wi-Fi Caveats)](
   https://github.com/AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000)
+
+---
+
+## 8. Glossary
+
+### ASK and OOK
+
+* **ASK (Amplitude-Shift Keying):** A digital radio modulation technique that
+  encodes binary data by varying the **amplitude** (signal strength) of a
+  continuous high-frequency carrier wave (here, 433.92 MHz) while keeping its
+  frequency and phase constant.
+* **OOK (On-Off Keying):** The simplest binary special case of ASK, where the
+  carrier wave is switched completely **ON** (full amplitude, representing a
+  `HIGH` baseband pulse) or completely **OFF** (zero amplitude, representing a
+  `LOW` baseband gap)—conceptually identical to Morse code over radio.
+* **Why 433 MHz Keyfobs Use OOK/ASK:** Transmitter hardware is tiny and
+  inexpensive (often a single SAW resonator + transistor stage), and the radio
+  consumes near-zero power during the `OFF` intervals.
+* **Trade-Off:** Because information lives in signal amplitude, OOK/ASK is more
+  sensitive to amplitude interference and broadband static than frequency
+  modulation (FSK). When no transmitter is active, a Class A OOK receiver's
+  Automatic Gain Control (AGC) ramps sensitivity to maximum and outputs random
+  digital static until a real carrier arrives and quiets the channel.
+
+### EV1527
+
+A widely used **One-Time Programmable (OTP) learning-code RF encoder IC** (also
+sold under compatible clones such as **RT1527**, **HS1527**, and **FP1527**)
+found inside most modern 433.92 MHz handheld keyfobs. Each chip is
+factory-burned with a fixed random **20-bit transmitter ID** ($2^{20} =
+1{,}048{,}576$ unique addresses) plus **4 data bits** (`D0–D3`) representing up
+to 15 non-zero button or key-combination codes. It transmits repeated 24-bit
+unencrypted fixed-code frames preceded by a $1T/31T$ sync preamble. EV1527
+largely replaced older **PT2262 / HX2262** encoder chips, which used physical
+DIP switches or solder bridges to set a much smaller tri-state address space.
+
+### IC (Integrated Circuit)
+
+A miniaturized electronic circuit (often called a **chip** or **microchip**)
+fabricated onto a single small piece of semiconductor silicon and housed in a
+plastic package with metal pins. In this document, examples include the
+**EV1527** encoder IC inside a handheld keyfob, the **RF demodulator IC** on a
+433 MHz receiver PCB, and the **TI CC1101** transceiver IC.
+
+### PWM Bit
+
+Short for **Pulse-Width-Modulated Bit**. Instead of relying on an absolute
+clock rate to decide whether a signal is `0` or `1`, each binary bit is encoded
+by the **width (duration) ratio** of a `HIGH` pulse followed by a `LOW` pause
+within a fixed bit window (4 base clock ticks $4T$ in EV1527):
+
+* **Logic `0`:** Short `HIGH` ($1T$, 25% duty cycle) + Long `LOW` ($3T$).
+* **Logic `1`:** Long `HIGH` ($3T$, 75% duty cycle) + Short `LOW` ($1T$).
+
+Because every bit always contains a rising edge and a falling edge, and the
+receiver checks the *ratio* ($1:3$ vs. $3:1$) rather than an exact baud rate,
+EV1527 tolerates inexpensive, slightly drifting RC oscillators inside cheap
+keyfobs—provided the receiver measures each pulse duration accurately to within
+a few tens of microseconds.
+
+### rc-switch
+
+An overloaded term in the 433 MHz ecosystem that refers to **two distinct
+things** depending on context:
+
+1. **The Classic Arduino Library ([`sui77/rc-switch`][rc-switch]):** An
+   open-source Arduino library that captures raw OOK edges in software using
+   `attachInterrupt()` + `micros()` and decodes common fixed-code RF remote
+   protocols. Because it relies on CPU interrupts for every edge, it suffers
+   from timing jitter on an ESP32 when Wi-Fi is active.
+2. **The `rc_switch` Protocol Family (Layer 2 Decoder):** The set of standard
+   OOK pulse-width timing tables (EV1527, PT2262, HX2262, SC5262, etc.)
+   popularized by `sui77/rc-switch`. Modern ESP32 projects such as **ESPHome
+   (`remote_receiver`)** and **`Upartech/RCSwitchRmt`** implement this Layer 2
+   protocol decoder on top of **ESP32 Hardware RMT** capture—avoiding the
+   software-ISR pitfalls of the original Arduino library.
+
+### RMT (Remote Control Transceiver)
+
+A dedicated **hardware peripheral built into ESP32 microcontrollers**
+originally designed to transmit and receive infrared (IR) remote control pulses
+(NEC, RC5, etc.), and equally well suited to 433 MHz OOK/ASK baseband signals.
+In RX mode, RMT uses independent hardware timers, a configurable **hardware
+glitch filter** (to discard sub-threshold AGC static spikes), and a dedicated
+**RAM ring buffer** to record microsecond `HIGH`/`LOW` pulse pairs without CPU
+involvement. The ESP32 CPU is only notified once a complete burst (or idle
+timeout) is captured, making pulse measurement immune to Wi-Fi interrupt
+jitter.
+
+### Superheterodyne Receiver
+
+A radio receiver architecture that mixes the incoming 433.92 MHz RF signal with
+a crystal-stabilized **local oscillator** to shift it down to a fixed, lower
+**Intermediate Frequency (IF)**, where sharp bandpass filters (typically SAW or
+ceramic filters) isolate the exact channel before demodulation. Compared to
+cheap **superregenerative** receivers (which use a single noisy, frequency-
+drifting oscillator), superheterodyne receivers deliver far better
+**selectivity** (rejecting nearby interference such as 2.4 GHz Wi-Fi harmonics
+or marine VHF), **frequency stability** across temperature changes, and higher
+**sensitivity** ($-110\text{ to }-114\,\text{dBm}$)—making them the recommended
+choice for reliable marine 433 MHz reception.
