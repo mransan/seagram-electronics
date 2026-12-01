@@ -577,9 +577,10 @@ mutually exclusive—even though projects like ESPHome use **both** RMT and an
 
 1. **Layer 1 — Pulse Capture (How raw microsecond edges are recorded from
    `DATA`):**
-   - *Software GPIO ISR (`attachInterrupt()` + `micros()`):* Used by the
-     classic [`sui77/rc-switch`][rc-switch] Arduino library; vulnerable to
-     ESP32 Wi-Fi CPU jitter.
+   - *Software GPIO [**ISR**](#isr-interrupt-service-routine)
+     (`attachInterrupt()` + `micros()`):* Used by the classic
+     [`sui77/rc-switch`][rc-switch] Arduino library; vulnerable to ESP32 Wi-Fi
+     CPU jitter.
    - *ESP32 Hardware [**RMT**][esp-rmt]:* Uses dedicated silicon counters, a
      hardware glitch filter, and a RAM ring buffer to timestamp pulse durations
      independently of the CPU, waking firmware only once a full burst (or idle
@@ -599,7 +600,7 @@ mutually exclusive—even though projects like ESPHome use **both** RMT and an
 | :--- | :--- | :--- |
 | [**`AK-Homberger/ESP32-Evo-Remote-Pilot-NMEA2000`**][ak-evo] | Software GPIO ISR + `sui77/rc-switch` (Class A `RXB6`) | Documents Wi-Fi + software `rc-switch` missed-key problem; avoids Wi-Fi on the remote node entirely. |
 | [**ESPHome `remote_receiver`**][esphome-rmt] | ESP32 Hardware **RMT** + built-in `rc_switch` protocol decoder | Runs reliably alongside active ESP32 Wi-Fi using RMT capture + `filter: 250us` hardware glitch rejection. |
-| [**`Upartech/RCSwitchRmt`**][uparu-rmt] | ESP32 Hardware **RMT** (ESP-IDF v5+ / Arduino-ESP32 ≥ 3.0) + `rc-switch` protocol family | Multitasking FreeRTOS C++ library with 32-frame RX buffer for non-blocking 433 MHz OOK RX/TX on any Class A ASK/OOK receiver. |
+| [**`Upartech/RCSwitchRmt`**][uparu-rmt] | ESP32 Hardware **RMT** ([ESP-IDF](#esp-idf-espressif-iot-development-framework) v5+ / Arduino-ESP32 ≥ 3.0) + `rc-switch` protocol family | Multitasking [FreeRTOS](#freertos-free-real-time-operating-system) C++ library with 32-frame RX buffer for non-blocking 433 MHz OOK RX/TX on any Class A ASK/OOK receiver. |
 | [**`flo90/ESP32-RCSWITCH`**][flo90-rmt] | ESP32 Hardware **RMT** (legacy ESP-IDF `driver/rmt.h`) + XX1527 / HX2262 decoder | Pure ESP-IDF component (`make menuconfig`); explicitly highlights *"No realtime issues due to the use of the RMT Module."* |
 | [**OpenMQTTGateway RF Guide**][omg-rf] | Superheterodyne (`SRX882` / `CC1101`) | Recommends high-selectivity superheterodyne receivers over cheap superregenerative modules for reliable ESP32 gateways. |
 
@@ -1096,6 +1097,18 @@ rigorous safety engineering is critical:
   Automatic Gain Control (AGC) ramps sensitivity to maximum and outputs random
   digital static until a real carrier arrives and quiets the channel.
 
+### ESP-IDF (Espressif IoT Development Framework)
+
+**IDF** stands for **IoT Development Framework**—Espressif's official,
+open-source C/C++ software development kit (SDK) and low-level hardware driver
+suite for ESP32 microcontrollers (providing the Wi-Fi, BLE, CAN/TWAI, NVS
+flash, and RMT peripheral drivers). **Arduino-ESP32**—and therefore **SensESP**
+running on HALMET—is built *on top of* ESP-IDF (for example, Arduino-ESP32 v3.x
+wraps ESP-IDF v5.x). That is why HALMET firmware can directly call native
+ESP-IDF APIs such as `driver/rmt_rx.h` alongside standard Arduino and SensESP
+code, and why libraries targeting older ESP-IDF v3/v4 drivers (`driver/rmt.h`)
+differ from modern ESP-IDF v5+ libraries.
+
 ### EV1527
 
 A widely used **One-Time Programmable (OTP) learning-code RF encoder IC** (also
@@ -1108,6 +1121,18 @@ unencrypted fixed-code frames preceded by a $1T/31T$ sync preamble. EV1527
 largely replaced older **PT2262 / HX2262** encoder chips, which used physical
 DIP switches or solder bridges to set a much smaller tri-state address space.
 
+### FreeRTOS (Free Real-Time Operating System)
+
+A lightweight, open-source **real-time operating system (RTOS) kernel** built
+into ESP-IDF and always running underneath Arduino-ESP32 and SensESP on
+HALMET's dual-core ESP32. FreeRTOS lets multiple independent **tasks** run
+concurrently across both CPU cores with deterministic priority scheduling and
+thread-safe queues—for example, running the ESP32 Wi-Fi stack on Core 0 while
+SensESP, NMEA 2000 CAN messaging, and an `RCSwitchRmt` receive task run on Core
+1. Using a dedicated FreeRTOS task plus a buffered queue ensures bursts of
+   Wi-Fi or web-UI activity do not block or drop incoming 433 MHz button
+   presses.
+
 ### IC (Integrated Circuit)
 
 A miniaturized electronic circuit (often called a **chip** or **microchip**)
@@ -1115,6 +1140,19 @@ fabricated onto a single small piece of semiconductor silicon and housed in a
 plastic package with metal pins. In this document, examples include the
 **EV1527** encoder IC inside a handheld keyfob, the **RF demodulator IC** on a
 433 MHz receiver PCB, and the **TI CC1101** transceiver IC.
+
+### ISR (Interrupt Service Routine)
+
+A short, high-priority CPU callback function triggered immediately by a
+hardware event—such as a voltage edge on a GPIO pin (via `attachInterrupt()`),
+a hardware timer tick, or an incoming Wi-Fi radio packet—which temporarily
+pauses normal program execution until the routine finishes. On a Class A 433
+MHz receiver, using a software GPIO ISR (as classic `sui77/rc-switch` does)
+forces the CPU to jump into an ISR thousands of times per second on idle AGC
+static; when higher-priority ESP32 Wi-Fi ISRs preempt or delay those GPIO
+interrupts by even $100\text{–}200\,\mu\text{s}$, measured EV1527 pulse widths
+skew and valid frames are dropped. Hardware **RMT** solves this by recording
+edges in silicon without per-edge CPU ISRs.
 
 ### PWM Bit
 
