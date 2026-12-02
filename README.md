@@ -84,9 +84,10 @@ electronics for the Seagram sailing yacht.
     the helm NavPod (`A06028` T-piece + `eS97`), centralizing 12 V network
     power, and isolating the S2G ST1 Output #2 red wire.
   - [`02-wire-tank-sensors`](tasks/02-wire-tank-sensors.md): Installing port
-    and starboard resistive fresh water tank senders via mounted WAGO `221-412`
-    / `221-502` hubs (`PRT-HUB-WAGO`, `STB-HUB-WAGO`) and routing a 4-core
-    trunk to the nav station for future HALMET (`A1`/`A2`) termination.
+    (`BAT`) and starboard (`NST`) resistive fresh water tank senders via
+    mounted WAGO `221-412` / `221-502` hubs (`BAT-HUB-WAGO`, `NST-HUB-WAGO`)
+    and routing a 4-core trunk to the nav station for future HALMET (`A1`/`A2`)
+    termination.
 - `scripts/`: Development and maintenance helper scripts.
   - `format_markdown.py`: Formatter enforcing line length limits on markdown.
 

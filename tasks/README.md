@@ -14,8 +14,8 @@ device labels, and verification checklists.
 
 | ID | Task | Status | Zones | Depends On | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **T01** | Re-wire N2K / SeaTalkng Backbone | **In Progress** | `NAV`, `POD`, `ENG`, `CKP` | None | [`01-rewire-n2k-backbone.md`](01-rewire-n2k-backbone.md) |
-| **T02** | Install & Wire Fresh Water Tank Sensors | **In Progress** | `PRT`, `STB`, `NAV` | None (final HALMET hookup deferred) | [`02-wire-tank-sensors.md`](02-wire-tank-sensors.md) |
+| **T01** | Re-wire N2K / SeaTalkng Backbone | **In Progress** | `NAV`, `POD`, `CKP` | None | [`01-rewire-n2k-backbone.md`](01-rewire-n2k-backbone.md) |
+| **T02** | Install & Wire Fresh Water Tank Sensors | **In Progress** | `BAT`, `NST`, `NAV` | None (final HALMET hookup deferred) | [`02-wire-tank-sensors.md`](02-wire-tank-sensors.md) |
 
 ### Status Lifecycle
 * **Planned:** Design approved, parts may still be on order.
@@ -37,12 +37,12 @@ labels.
 
 | Code | Physical Area on Seagram |
 | :--- | :--- |
-| `NAV` | Navigation Station (central electronics hub & DC panel) |
+| `NAV` | Navigation Station (central electronics hub, DC panel, S2G course computer) |
+| `NST` | Under Nav Seat — Starboard Storage (starboard water tank aft sensor end) |
+| `BAT` | Battery Area — Port Tank End (batteries & fuses, negative bus bar, battery combiner, house battery switch, bilge pump remote, port water tank sensor end) |
 | `POD` | Helm NavPod (cockpit pedestal chartplotter enclosure) |
 | `CKP` | Cockpit (instrument pods & autopilot control head) |
-| `ENG` | Engine Room / Aft Locker (S2G course computer, engine sensors) |
-| `PRT` | Port Locker / Port Water Tank Bay |
-| `STB` | Starboard Locker / Starboard Water Tank Bay |
+| `ENG` | Engine Room (engine temperature probes, Racor fuel filter, alternator) |
 | `BLG` | Bilge Area |
 
 ### 2.2 Device & Hardware Component IDs
@@ -53,15 +53,15 @@ Format: **`<ZONE>-<TYPE>-<NAME>`**
   * `CVT` — Protocol Converter (e.g. `NAV-CVT-E22158`)
   * `GW` — Gateway / Microcontroller (e.g. `NAV-GW-HALMET`)
   * `HUB` — Distribution Block / WAGO Junction Hub (e.g. `NAV-HUB-ST1`,
-    `PRT-HUB-WAGO`, `STB-HUB-WAGO`)
+    `BAT-HUB-WAGO`, `NST-HUB-WAGO`)
   * `TEE` — Backbone T-Piece (e.g. `POD-TEE-STNG`)
   * `TRM` — Bus Terminator (e.g. `NAV-TRM-STNG`, `POD-TRM-STNG`)
   * `MFD` — Multifunction Display (e.g. `POD-MFD-ES97`)
   * `INS` — Instrument Display (e.g. `CKP-INS-ST60`)
   * `CTL` — Control Head (e.g. `CKP-CTL-ST6001`)
-  * `AP` — Autopilot Course Computer (e.g. `ENG-AP-S2G`)
+  * `AP` — Autopilot Course Computer (e.g. `NAV-AP-S2G`)
   * `GPS` — GNSS / GPS Receiver (e.g. `NAV-GPS-RAY06`)
-  * `SNS` — Sensor / Transducer (e.g. `PRT-SNS-WTR`, `STB-SNS-WTR`)
+  * `SNS` — Sensor / Transducer (e.g. `BAT-SNS-WTR`, `NST-SNS-WTR`)
   * `PWR` — Dedicated Breaker / Fuse Feed (e.g. `NAV-PWR-STNG`)
 
 ### 2.3 Cable IDs
@@ -81,7 +81,7 @@ Format: **`CBL-<SYS>-<FROM>-<TO>`**
   2. Include cable ID and direction where space allows (e.g.,
      `CBL-STNG-NAV-POD`).
   3. On multi-conductor sensor hubs, label individual WAGO carriers with both
-     the hub slot and signal name (e.g., `W1: T1+`, `W2: T1-`).
+     the hub slot and signal name (e.g., `BAT-W1: T1+`, `BAT-W2: T1-`).
   4. Tag any intentionally disconnected/insulated conductor explicitly (e.g.,
      `NO +12V / ISOLATED`).
 
@@ -95,9 +95,9 @@ baseline to the modernized NMEA 2000 / HALMET architecture.
 | Stage | Milestone | Architecture State |
 | :--- | :--- | :--- |
 | **Baseline (Legacy)** | Original 2006 SeaTalk1 + NavPod E22158 | `E22158` sits behind `eS97` in helm NavPod converting ST1 last-mile; ST1 runs to NavPod; dual-power / ground-loop risk present. |
-| **T01 (In Progress)** | Centralized SeaTalkng Backbone | `E22158` moved to `NAV`; 9 m SeaTalkng backbone to `POD`; single 5 A fused power feed at `NAV`; S2G ST1-Out2 red wire isolated. |
-| **T02 (In Progress)** | Water Tank Sensor Pre-Wiring | Port & Starboard resistive tank senders installed via `PRT-HUB-WAGO` and `STB-HUB-WAGO`, routed via 4-core trunk to `NAV` ready for HALMET. |
-| **Next (Planned)** | HALMET Commissioning at `NAV` | Mount `NAV-GW-HALMET` on SeaTalkng spur at `NAV`; terminate `CBL-TNK-STB-NAV` on `A1`/`A2` (10 mA CCS); add engine/bilge/I2C sensors. |
+| **T01 (In Progress)** | Centralized SeaTalkng Backbone | `E22158` moved to `NAV` alongside `NAV-AP-S2G`; 9 m SeaTalkng backbone to `POD`; single 5 A fused power feed at `NAV`; S2G ST1-Out2 red wire isolated. |
+| **T02 (In Progress)** | Water Tank Sensor Pre-Wiring | Port (`BAT`) & Starboard (`NST`) resistive tank senders installed via `BAT-HUB-WAGO` and `NST-HUB-WAGO`, routed via 4-core trunk to `NAV` ready for HALMET. |
+| **Next (Planned)** | HALMET Commissioning at `NAV` | Mount `NAV-GW-HALMET` on SeaTalkng spur at `NAV`; terminate `CBL-TNK-NST-NAV` on `A1`/`A2` (10 mA CCS); add engine/bilge/I2C sensors. |
 
 ---
 

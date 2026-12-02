@@ -2,8 +2,7 @@
 
 * **Task ID:** `T01`
 * **Status:** `In Progress`
-* **Zones:** `NAV` (Nav Station), `POD` (Helm NavPod), `ENG` (Aft / S2G), `CKP`
-  (Cockpit)
+* **Zones:** `NAV` (Nav Station & S2G), `POD` (Helm NavPod), `CKP` (Cockpit)
 * **Dependencies:** None
 * **References:**
   * [Raymarine E22158 Converter Kit](../parts/E22158.md)
@@ -51,27 +50,28 @@ two major drawbacks:
 
 ```mermaid
 flowchart LR
-    subgraph ENG["ENG: Autopilot"]
-        S2G["S2G Course Computer\n(ST1 Out1 + Out2 Powered)"]
-    end
-
     subgraph NAV["NAV: Nav Station"]
+        S2G["S2G Course Computer\n(ST1 Out1 + Out2 Powered)"]
         ST1_HUB["SeaTalk1 Dist. Block"]
         GPS["Raymarine GPS (2006)"]
+        S2G -->|"ST1 Out2 (Red/Yel/Blk - Dual Power Risk)"| ST1_HUB
+        GPS -->|"ST1"| ST1_HUB
+    end
+
+    subgraph CKP["CKP: Cockpit"]
         ST60["ST60 Depth/Wind/Speed\n(Daisy-Chained)"]
+        ST6001_OLD["ST6001+ Control Head"]
     end
 
     subgraph POD["POD: Helm NavPod"]
         E22158_OLD["E22158 Converter\n(2x Terminators + Power)"]
         ES97_OLD["Raymarine eS97 MFD"]
+        E22158_OLD -->|"STng Spur"| ES97_OLD
     end
 
-    S2G -->|"ST1 Out1 (Red/Yel/Blk)"| ST6001_OLD["ST6001+ Control Head"]
-    S2G -->|"ST1 Out2 (Red/Yel/Blk - Dual Power Risk)"| ST1_HUB
+    S2G -->|"ST1 Out1 (Red/Yel/Blk)"| ST6001_OLD
     ST60 -->|"ST1"| ST1_HUB
-    GPS -->|"ST1"| ST1_HUB
     ST1_HUB -->|"Long Legacy ST1 Run"| E22158_OLD
-    E22158_OLD -->|"STng Spur"| ES97_OLD
 ```
 
 ### 2.2 After (Target Re-Wired Architecture with Labels)
@@ -93,11 +93,13 @@ flowchart TD
         NAV_PWR["NAV-PWR-STNG\n12V DC Panel (5A Fuse)\nSingle Network Power Source"]
         NAV_HUB["NAV-HUB-ST1\nSeaTalk1 Distribution Block"]
         NAV_GPS["NAV-GPS-RAY06\nRaymarine GPS (2006)"]
+        NAV_AP["NAV-AP-S2G\nRaymarine SmartPilot S2G\n(ST1 Out1 & Out2)"]
 
         NAV_TRM ---|"Blue Backbone"| NAV_CVT
         NAV_PWR -->|"CBL-STNG-PWR-NAV\n(White Spur W1)"| NAV_CVT
         NAV_CVT <-->|"CBL-ST1-NAV-E22158\n(Yellow Spur: Red/Yel/Blk)"| NAV_HUB
         NAV_HUB <-->|"CBL-ST1-NAV-GPS\n(Red/Yel/Blk)"| NAV_GPS
+        NAV_AP <-->|"CBL-ST1-S2G2-HUB\nST1 Out2: Yel + Blk ONLY\n(RED +12V DISCONNECTED)"| NAV_HUB
     end
 
     subgraph CKP["CKP: Cockpit"]
@@ -105,14 +107,9 @@ flowchart TD
         CKP_CTL["CKP-CTL-ST6001\nST6001+ Autopilot Head"]
     end
 
-    subgraph ENG["ENG: Aft / Autopilot"]
-        ENG_AP["ENG-AP-S2G\nRaymarine SmartPilot S2G\n(ST1 Out1 & Out2)"]
-    end
-
     NAV_CVT ===|"CBL-STNG-NAV-POD\n9m STng Backbone (A06068)"| POD_TEE
     NAV_HUB <-->|"CBL-ST1-NAV-ST60\n(Red/Yel/Blk)"| CKP_INS
-    ENG_AP <-->|"CBL-ST1-S2G2-NAV\nST1 Out2: Yel + Blk ONLY\n(RED +12V DISCONNECTED)"| NAV_HUB
-    ENG_AP <-->|"CBL-ST1-S2G1-ST6001\nST1 Out1: Red + Yel + Blk\n(Powered by S2G)"| CKP_CTL
+    NAV_AP <-->|"CBL-ST1-S2G1-ST6001\nST1 Out1: Red + Yel + Blk\n(Powered by S2G)"| CKP_CTL
 ```
 
 ---
@@ -126,14 +123,14 @@ Print and affix the **Label ID** to each device/connector block:
 | `NAV-CVT-E22158` | Raymarine E22158 Converter | `NAV` | Relocated from `POD`. Ports: B1=`NAV-TRM-STNG`, B2=`CBL-STNG-NAV-POD`, W1=`CBL-STNG-PWR-NAV`, W2=Spare (blanking plug), Y1=`CBL-ST1-NAV-E22158`. |
 | `NAV-TRM-STNG` | Raymarine SeaTalkng Terminator (Blue) | `NAV` | 120 Ω termination at Nav Station end of backbone (E22158 Port B1). |
 | `NAV-PWR-STNG` | DC Panel Breaker + 5 A Fuse | `NAV` | Single 12 V power source for SeaTalkng + Nav Station SeaTalk1 bus. |
-| `NAV-HUB-ST1` | Existing SeaTalk1 Distribution Block | `NAV` | Aggregates `CBL-ST1-NAV-E22158`, `CBL-ST1-NAV-ST60`, `CBL-ST1-NAV-GPS`, and `CBL-ST1-S2G2-NAV`. |
+| `NAV-HUB-ST1` | Existing SeaTalk1 Distribution Block | `NAV` | Aggregates `CBL-ST1-NAV-E22158`, `CBL-ST1-NAV-ST60`, `CBL-ST1-NAV-GPS`, and `CBL-ST1-S2G2-HUB`. |
 | `NAV-GPS-RAY06` | Raymarine GPS (2006) | `NAV` | Original boat GPS receiver wired into `NAV-HUB-ST1`. |
+| `NAV-AP-S2G` | Raymarine SmartPilot S2G | `NAV` | Course computer located at Nav Station. ST1 Out1 keeps Red/Yel/Blk; ST1 Out2 disconnects Red (+12V). |
 | `POD-TEE-STNG` | Raymarine `A06028` SeaTalkng T-Piece | `POD` | New T-connector in helm NavPod linking backbone, `eS97` spur, and terminator #2. |
 | `POD-TRM-STNG` | Raymarine SeaTalkng Terminator (Blue) | `POD` | Relocated from E22158 to NavPod end of backbone (`POD-TEE-STNG`). |
 | `POD-MFD-ES97` | Raymarine eS97 Chartplotter | `POD` | Connected via white SeaTalkng spur to `POD-TEE-STNG` (has its own separate MFD power feed). |
 | `CKP-INS-ST60` | Raymarine ST60 Depth / Wind / Speed | `CKP` | Three daisy-chained displays returning a single ST1 lead to `NAV-HUB-ST1`. |
 | `CKP-CTL-ST6001` | Raymarine ST6001+ Control Head | `CKP` | Dedicated autopilot head on S2G ST1 Output #1; keeps Red (+12V) from S2G. |
-| `ENG-AP-S2G` | Raymarine SmartPilot S2G | `ENG` | Course computer. ST1 Out1 keeps Red/Yel/Blk; ST1 Out2 disconnects Red (+12V). |
 
 ---
 
@@ -149,20 +146,20 @@ Label **both ends** of every cable with its `Cable ID`:
 | `CBL-ST1-NAV-E22158` | E22158 Yellow ST1 Spur (400 mm `A06047`) | `NAV-CVT-E22158` (Y1) -> `NAV-HUB-ST1` | All 3 wires connected (Red supplies +12V to `NAV-HUB-ST1`). |
 | `CBL-ST1-NAV-ST60` | Legacy 3-core SeaTalk1 Cable | `NAV-HUB-ST1` -> `CKP-INS-ST60` | All 3 wires connected (powered from `NAV-CVT-E22158`). |
 | `CBL-ST1-NAV-GPS` | Legacy 3-core SeaTalk1 Cable | `NAV-HUB-ST1` -> `NAV-GPS-RAY06` | All 3 wires connected (powered from `NAV-CVT-E22158`). |
-| `CBL-ST1-S2G2-NAV` | Legacy 3-core SeaTalk1 Cable | `ENG-AP-S2G` (ST1 Out2) -> `NAV-HUB-ST1` | **RED (+12V) DISCONNECTED & INSULATED** at `ENG-AP-S2G` Out2 terminal. Keep **Yellow (Data)** & **Screen/Black (0V)** connected. Tag wire `NO +12V / ISOLATED`. |
-| `CBL-ST1-S2G1-ST6001` | Legacy 3-core SeaTalk1 Cable | `ENG-AP-S2G` (ST1 Out1) -> `CKP-CTL-ST6001` | Unchanged: all 3 wires connected (ST6001+ remains powered by S2G). |
+| `CBL-ST1-S2G2-HUB` | Legacy 3-core SeaTalk1 Cable | `NAV-AP-S2G` (ST1 Out2) -> `NAV-HUB-ST1` | **RED (+12V) DISCONNECTED & INSULATED** at `NAV-AP-S2G` Out2 terminal. Keep **Yellow (Data)** & **Screen/Black (0V)** connected. Tag wire `NO +12V / ISOLATED`. |
+| `CBL-ST1-S2G1-ST6001` | Legacy 3-core SeaTalk1 Cable | `NAV-AP-S2G` (ST1 Out1) -> `CKP-CTL-ST6001` | Unchanged: all 3 wires connected (ST6001+ remains powered by S2G). |
 
 ---
 
 ## 5. Electrical Safety & Power Budget Checks
 
 > [!IMPORTANT] **Single Power Source & S2G Red-Wire Isolation:** Disconnecting
-> the Red (+12V) conductor on `CBL-ST1-S2G2-NAV` at the S2G ST1 Output #2
+> the Red (+12V) conductor on `CBL-ST1-S2G2-HUB` at the S2G ST1 Output #2
 > terminal ensures `NAV-PWR-STNG` is the sole +12V power source for the
 > SeaTalkng backbone and `NAV-HUB-ST1` devices (`ST60` displays + `2006 GPS`),
 > while `CKP-CTL-ST6001` on S2G ST1 Output #1 stays independently powered by
 > the S2G. Keep Yellow (Data) and Black/Screen (Ground) connected on
-> `CBL-ST1-S2G2-NAV` so heading, rudder, and autopilot datagrams bridge cleanly
+> `CBL-ST1-S2G2-HUB` so heading, rudder, and autopilot datagrams bridge cleanly
 > across `NAV-CVT-E22158`.
 
 ### E22158 Yellow Spur Current Pass-Through Budget
@@ -196,7 +193,7 @@ rated for a **maximum of 950 mA** pass-through current:
   at the Nav Station DC panel and plug into `NAV-CVT-E22158` (Port W1).
 - [ ] Plug `CBL-ST1-NAV-E22158` into `NAV-CVT-E22158` (Port Y1) and terminate
   at `NAV-HUB-ST1`.
-- [ ] At `ENG-AP-S2G` SeaTalk1 Output #2 (`CBL-ST1-S2G2-NAV`), remove the **Red
+- [ ] At `NAV-AP-S2G` SeaTalk1 Output #2 (`CBL-ST1-S2G2-HUB`), remove the **Red
   (+12V)** wire from the screw terminal, insulate with adhesive heat-shrink,
   label `NO +12V / ISOLATED`, and verify Yellow + Screen remain tight.
 - [ ] Confirm `CBL-ST1-S2G1-ST6001` on S2G ST1 Output #1 retains Red, Yellow,
@@ -220,6 +217,6 @@ rated for a **maximum of 950 mA** pass-through current:
   `eS97`). Verify on `POD-MFD-ES97`:
   - [ ] Depth, Wind, and Speed readings from `CKP-INS-ST60`
   - [ ] GPS fix from `NAV-GPS-RAY06`
-  - [ ] Heading / Rudder / Autopilot status from `ENG-AP-S2G`
+  - [ ] Heading / Rudder / Autopilot status from `NAV-AP-S2G`
   - [ ] No `STLINK FAIL` or `NO DATA` alarms on `ST60` or `ST6001+`
 - [ ] Update status in [`tasks/README.md`](README.md) to `Completed`.

@@ -2,8 +2,8 @@
 
 * **Task ID:** `T02`
 * **Status:** `In Progress`
-* **Zones:** `PRT` (Port Tank Bay), `STB` (Starboard Tank Bay), `NAV` (Nav
-  Station)
+* **Zones:** `BAT` (Battery Area / Port Tank End), `NST` (Under Nav Seat /
+  Starboard Tank Aft End), `NAV` (Nav Station)
 * **Dependencies:** None for sensor installation and cabling; final analog
   termination depends on `NAV-GW-HALMET` installation at `NAV`.
 * **References:**
@@ -19,20 +19,23 @@
 ## 1. Objective & Context
 
 Install the two purchased resistive water level senders on Seagram's **Port
-(`T1`)** and **Starboard (`T2`)** molded polyethylene fresh water tanks, and
-pre-wire both sensors cleanly back to the Nav Station (`NAV`) via two mounted
-WAGO junction hubs.
+(`T1`, accessed in the Battery Area `BAT`)** and **Starboard (`T2`, accessed
+under the Nav Seat `NST`)** molded polyethylene fresh water tanks, and pre-wire
+both sensors cleanly up to the Nav Station (`NAV`) via two mounted WAGO
+junction hubs.
 
 Instead of pulling two separate long cables from both sides of the yacht to the
-Nav Station, the wiring consolidates at the starboard tank bay:
+Nav Station, the wiring consolidates under the nav seat (`NST`):
 
-1. **Port Tank (`PRT`):** Sensor pigtail terminates at a compact **Port WAGO
-   Hub** (`2x WAGO 221-412` in `2x WAGO 221-502` mounting carriers) to bridge
-   onto a 2-conductor extension cable running across to the starboard tank bay.
-2. **Starboard Tank (`STB`):** Both the port extension pair (`T1`) and the
-   starboard sensor pigtail (`T2`) terminate at the **Starboard WAGO Hub** (`4x
-   WAGO 221-412` in `4x WAGO 221-502` mounting carriers), transitioning cleanly
-   into a single **4-conductor trunk cable** routed to the Nav Station.
+1. **Battery Area / Port Tank End (`BAT`):** Sensor pigtail terminates at the
+   **Battery-Area WAGO Hub** (`2x WAGO 221-412` in `2x WAGO 221-502` mounting
+   carriers) to bridge onto a 2-conductor extension cable running across to the
+   under-nav-seat storage locker (`NST`).
+2. **Under Nav Seat / Starboard Tank Aft End (`NST`):** Both the port extension
+   pair (`T1`) and the starboard sensor pigtail (`T2`) terminate at the
+   **Under-Nav-Seat WAGO Hub** (`4x WAGO 221-412` in `4x WAGO 221-502` mounting
+   carriers), transitioning cleanly into a single **4-conductor trunk cable**
+   routed up to the Nav Station (`NAV`).
 3. **Nav Station (`NAV`):** The 4-conductor trunk terminates (or coils neatly
    with labels until commissioning) at `NAV-GW-HALMET` analog inputs **`A1`**
    (Port Tank `T1`) and **`A2`** (Starboard Tank `T2`), configured with
@@ -44,39 +47,39 @@ Nav Station, the wiring consolidates at the starboard tank bay:
 
 ```mermaid
 flowchart LR
-    subgraph PRT["PRT: Port Tank Bay"]
-        PRT_SNS["PRT-SNS-WTR\nPort Tank Sender (T1)\n(2-Wire Pigtail)"]
-        subgraph PRT_HUB["PRT-HUB-WAGO (2x 221-412 in 221-502)"]
-            PW1["PRT-W1: T1+"]
-            PW2["PRT-W2: T1-"]
+    subgraph BAT["BAT: Battery Area (Port Tank End)"]
+        BAT_SNS["BAT-SNS-WTR\nPort Tank Sender (T1)\n(2-Wire Pigtail)"]
+        subgraph BAT_HUB["BAT-HUB-WAGO (2x 221-412 in 221-502)"]
+            BW1["BAT-W1: T1+"]
+            BW2["BAT-W2: T1-"]
         end
-        PRT_SNS -->|"CBL-TNK-PRT-WAGO\n(Lead 1)"| PW1
-        PRT_SNS -->|"CBL-TNK-PRT-WAGO\n(Lead 2)"| PW2
+        BAT_SNS -->|"CBL-TNK-BAT-WAGO\n(Lead 1)"| BW1
+        BAT_SNS -->|"CBL-TNK-BAT-WAGO\n(Lead 2)"| BW2
     end
 
-    subgraph STB["STB: Starboard Tank Bay"]
-        STB_SNS["STB-SNS-WTR\nStarboard Tank Sender (T2)\n(2-Wire Pigtail)"]
-        subgraph STB_HUB["STB-HUB-WAGO (4x 221-412 in 221-502)"]
-            SW1["STB-W1: T1+"]
-            SW2["STB-W2: T1-"]
-            SW3["STB-W3: T2+"]
-            SW4["STB-W4: T2-"]
+    subgraph NST["NST: Under Nav Seat (Stbd Tank Aft End)"]
+        NST_SNS["NST-SNS-WTR\nStarboard Tank Sender (T2)\n(2-Wire Pigtail)"]
+        subgraph NST_HUB["NST-HUB-WAGO (4x 221-412 in 221-502)"]
+            NW1["NST-W1: T1+"]
+            NW2["NST-W2: T1-"]
+            NW3["NST-W3: T2+"]
+            NW4["NST-W4: T2-"]
         end
-        STB_SNS -->|"CBL-TNK-STB-WAGO\n(Lead 1)"| SW3
-        STB_SNS -->|"CBL-TNK-STB-WAGO\n(Lead 2)"| SW4
+        NST_SNS -->|"CBL-TNK-NST-WAGO\n(Lead 1)"| NW3
+        NST_SNS -->|"CBL-TNK-NST-WAGO\n(Lead 2)"| NW4
     end
 
     subgraph NAV["NAV: Nav Station (Future HALMET)"]
         HALMET["NAV-GW-HALMET\nA1+/A1- (Port T1, CCS ON)\nA2+/A2- (Stbd T2, CCS ON)"]
     end
 
-    PW1 -->|"CBL-TNK-PRT-STB\n2-Core Ext (T1+)"| SW1
-    PW2 -->|"CBL-TNK-PRT-STB\n2-Core Ext (T1-)"| SW2
+    BW1 -->|"CBL-TNK-BAT-NST\n2-Core Ext (T1+)"| NW1
+    BW2 -->|"CBL-TNK-BAT-NST\n2-Core Ext (T1-)"| NW2
 
-    SW1 -.->|"CBL-TNK-STB-NAV\n4-Core Trunk (T1+ -> A1+)"| HALMET
-    SW2 -.->|"CBL-TNK-STB-NAV\n4-Core Trunk (T1- -> A1-)"| HALMET
-    SW3 -.->|"CBL-TNK-STB-NAV\n4-Core Trunk (T2+ -> A2+)"| HALMET
-    SW4 -.->|"CBL-TNK-STB-NAV\n4-Core Trunk (T2- -> A2-)"| HALMET
+    NW1 -.->|"CBL-TNK-NST-NAV\n4-Core Trunk (T1+ -> A1+)"| HALMET
+    NW2 -.->|"CBL-TNK-NST-NAV\n4-Core Trunk (T1- -> A1-)"| HALMET
+    NW3 -.->|"CBL-TNK-NST-NAV\n4-Core Trunk (T2+ -> A2+)"| HALMET
+    NW4 -.->|"CBL-TNK-NST-NAV\n4-Core Trunk (T2- -> A2-)"| HALMET
 ```
 
 *(Dashed lines to `NAV-GW-HALMET` indicate future termination once HALMET is
@@ -90,10 +93,10 @@ mounted at `NAV`; during T02, cap and label the 4 trunk conductors at `NAV`.)*
 
 | Label ID | Component / Part | Qty | Location | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `PRT-SNS-WTR` | Resistive Tank Level Sensor (AliExpress) | 1 | `PRT` | Port fresh water tank (`T1`). 1.5" NPT bung or SAE 5-hole flange mount. |
-| `PRT-HUB-WAGO` | WAGO `221-412` (2-port) in `221-502` carrier | 2 | `PRT` | Screw-mounted on dry bulkhead near port tank. Slots `PRT-W1`..`PRT-W2`. |
-| `STB-SNS-WTR` | Resistive Tank Level Sensor (AliExpress) | 1 | `STB` | Starboard fresh water tank (`T2`). 1.5" NPT bung or SAE 5-hole flange mount. |
-| `STB-HUB-WAGO` | WAGO `221-412` (2-port) in `221-502` carrier | 4 | `STB` | Screw-mounted on dry bulkhead near starboard tank. Slots `STB-W1`..`STB-W4`. |
+| `BAT-SNS-WTR` | Resistive Tank Level Sensor (AliExpress) | 1 | `BAT` | Port fresh water tank (`T1`), sensor end in battery area. 1.5" NPT bung or SAE 5-hole flange mount. |
+| `BAT-HUB-WAGO` | WAGO `221-412` (2-port) in `221-502` carrier | 2 | `BAT` | Screw-mounted in battery area away from high-current bus bars. Slots `BAT-W1`..`BAT-W2`. |
+| `NST-SNS-WTR` | Resistive Tank Level Sensor (AliExpress) | 1 | `NST` | Starboard fresh water tank (`T2`), aft end under nav seat. 1.5" NPT bung or SAE 5-hole flange mount. |
+| `NST-HUB-WAGO` | WAGO `221-412` (2-port) in `221-502` carrier | 4 | `NST` | Screw-mounted inside under-nav-seat storage locker. Slots `NST-W1`..`NST-W4`. |
 | `NAV-GW-HALMET` | Hat Labs HALMET (Future Destination) | 1 | `NAV` | Target channels `A1` (`T1` Port) & `A2` (`T2` Stbd) with CCS jumpers ON. |
 
 ### 3.2 WAGO Carrier Slot & Signal Pinout Map
@@ -104,15 +107,15 @@ keeps troubleshooting and future HALMET hookup unambiguous:
 
 | Hub & Carrier Label | Signal ID | Input Side (Sensor / Ext) | Output Side (Cable -> Destination) | Future HALMET Pin |
 | :--- | :--- | :--- | :--- | :--- |
-| `PRT-W1` | `T1+` | `PRT-SNS-WTR` Lead 1 (e.g. Blue/Red) | `CBL-TNK-PRT-STB` Wire 1 -> `STB-W1` | `A1+` (10 mA CCS) |
-| `PRT-W2` | `T1-` | `PRT-SNS-WTR` Lead 2 (e.g. Black) | `CBL-TNK-PRT-STB` Wire 2 -> `STB-W2` | `A1-` (Iso GND) |
-| `STB-W1` | `T1+` | `CBL-TNK-PRT-STB` Wire 1 (from `PRT-W1`) | `CBL-TNK-STB-NAV` Cond 1 -> `NAV` | `A1+` (10 mA CCS) |
-| `STB-W2` | `T1-` | `CBL-TNK-PRT-STB` Wire 2 (from `PRT-W2`) | `CBL-TNK-STB-NAV` Cond 2 -> `NAV` | `A1-` (Iso GND) |
-| `STB-W3` | `T2+` | `STB-SNS-WTR` Lead 1 (e.g. Blue/Red) | `CBL-TNK-STB-NAV` Cond 3 -> `NAV` | `A2+` (10 mA CCS) |
-| `STB-W4` | `T2-` | `STB-SNS-WTR` Lead 2 (e.g. Black) | `CBL-TNK-STB-NAV` Cond 4 -> `NAV` | `A2-` (Iso GND) |
+| `BAT-W1` | `T1+` | `BAT-SNS-WTR` Lead 1 (e.g. Blue/Red) | `CBL-TNK-BAT-NST` Wire 1 -> `NST-W1` | `A1+` (10 mA CCS) |
+| `BAT-W2` | `T1-` | `BAT-SNS-WTR` Lead 2 (e.g. Black) | `CBL-TNK-BAT-NST` Wire 2 -> `NST-W2` | `A1-` (Iso GND) |
+| `NST-W1` | `T1+` | `CBL-TNK-BAT-NST` Wire 1 (from `BAT-W1`) | `CBL-TNK-NST-NAV` Cond 1 -> `NAV` | `A1+` (10 mA CCS) |
+| `NST-W2` | `T1-` | `CBL-TNK-BAT-NST` Wire 2 (from `BAT-W2`) | `CBL-TNK-NST-NAV` Cond 2 -> `NAV` | `A1-` (Iso GND) |
+| `NST-W3` | `T2+` | `NST-SNS-WTR` Lead 1 (e.g. Blue/Red) | `CBL-TNK-NST-NAV` Cond 3 -> `NAV` | `A2+` (10 mA CCS) |
+| `NST-W4` | `T2-` | `NST-SNS-WTR` Lead 2 (e.g. Black) | `CBL-TNK-NST-NAV` Cond 4 -> `NAV` | `A2-` (Iso GND) |
 
-> [!TIP] **Record Actual Conductor Colors:** Once `CBL-TNK-PRT-STB` and
-> `CBL-TNK-STB-NAV` are cut and stripped, update the table above with the exact
+> [!TIP] **Record Actual Conductor Colors:** Once `CBL-TNK-BAT-NST` and
+> `CBL-TNK-NST-NAV` are cut and stripped, update the table above with the exact
 > wire colors used for `Cond 1`–`Cond 4` (e.g., Red/Black for `T1` and
 > White/Green or Brown/Blue for `T2`).
 
@@ -124,10 +127,10 @@ Label **both ends** of each cable with its `Cable ID`:
 
 | Cable ID | Conductors & Recommended Spec | Route (From -> To) | Notes |
 | :--- | :--- | :--- | :--- |
-| `CBL-TNK-PRT-WAGO` | 2-wire factory sensor pigtail | `PRT-SNS-WTR` -> `PRT-HUB-WAGO` | Keep slack for sensor removal; secure with P-clip strain relief. |
-| `CBL-TNK-PRT-STB` | 2-core sheathed marine tinned cable (22–18 AWG) | `PRT-HUB-WAGO` -> `STB-HUB-WAGO` | Carries `T1+` and `T1-` across to starboard junction hub. |
-| `CBL-TNK-STB-WAGO` | 2-wire factory sensor pigtail | `STB-SNS-WTR` -> `STB-HUB-WAGO` | Keep slack for sensor removal; secure with P-clip strain relief. |
-| `CBL-TNK-STB-NAV` | 4-core sheathed marine tinned cable (22–18 AWG, shielded preferred) | `STB-HUB-WAGO` -> `NAV` | Carries `T1+`/`T1-` and `T2+`/`T2-` to Nav Station. Leave 30–50 cm service loop at `NAV`. |
+| `CBL-TNK-BAT-WAGO` | 2-wire factory sensor pigtail | `BAT-SNS-WTR` -> `BAT-HUB-WAGO` | Keep slack for sensor removal; secure with P-clip strain relief. |
+| `CBL-TNK-BAT-NST` | 2-core sheathed marine tinned cable (22–18 AWG) | `BAT-HUB-WAGO` -> `NST-HUB-WAGO` | Carries `T1+` and `T1-` from battery area to under-nav-seat hub. |
+| `CBL-TNK-NST-WAGO` | 2-wire factory sensor pigtail | `NST-SNS-WTR` -> `NST-HUB-WAGO` | Keep slack for sensor removal; secure with P-clip strain relief. |
+| `CBL-TNK-NST-NAV` | 4-core sheathed marine tinned cable (22–18 AWG, shielded preferred) | `NST-HUB-WAGO` -> `NAV` | Carries `T1+`/`T1-` and `T2+`/`T2-` up to Nav Station. Leave 30–50 cm service loop at `NAV`. |
 
 *(Per the [tank sensor integration guide](
 ../docs/HALMET-integration/resistive-tank-level-sensors.md), even 22 AWG over a
@@ -142,13 +145,14 @@ pull durability.)*
 * **Strip Length:** Strip conductors to **11 mm** (`0.43 in`) using the gauge
   molded on the side of the WAGO `221-412` housing. Never tin stranded ends
   with solder before inserting into spring-clamp levers.
-* **Carrier Mounting:** Fasten the `221-502` mounting carriers to a dry
-  vertical surface above tank-top level (or inside a small IP65 junction box)
-  and add cable clamps / zip-tie anchors within 10 cm of each hub for strain
-  relief.
+* **Carrier Mounting & Clearance:** Fasten the `221-502` mounting carriers to a
+  dry vertical surface above tank-top level (or inside a small IP65 junction
+  box). In `BAT`, keep `BAT-HUB-WAGO` and sensor leads well separated from
+  high-current battery cables, fuses, combiner, and negative bus bar to avoid
+  chafing or EMI. Add cable clamps within 10 cm of each hub for strain relief.
 * **Built-In Test Slots:** The `221-502` carrier keeps the WAGO `221-412` test
-  slots accessible so you can probe tank resistance directly at `PRT-HUB-WAGO`
-  or `STB-HUB-WAGO` with multimeter needles without opening levers.
+  slots accessible so you can probe tank resistance directly at `BAT-HUB-WAGO`
+  or `NST-HUB-WAGO` with multimeter needles without opening levers.
 * **Tank-Side Moisture & Gasket Seal:** Verify sender float stem clearance (at
   least 15–25 mm above tank bottom to prevent binding) and test gasket / thread
   seal against leaks when tanks are filled.
@@ -158,36 +162,36 @@ pull durability.)*
 ## 6. Execution & Verification Checklist
 
 ### Bench & Mechanical Installation
-- [ ] Bench-test both `PRT-SNS-WTR` and `STB-SNS-WTR` with a multimeter across
+- [ ] Bench-test both `BAT-SNS-WTR` and `NST-SNS-WTR` with a multimeter across
   full float travel; record sensor standard (`0–190 Ω` EU or `240–33 Ω` US) and
   actual Empty / Mid / Full ohm readings:
-  - [ ] `PRT-SNS-WTR` (`T1`): Empty = `___ Ω`, Full = `___ Ω`
-  - [ ] `STB-SNS-WTR` (`T2`): Empty = `___ Ω`, Full = `___ Ω`
-- [ ] Install `PRT-SNS-WTR` into port fresh water tank and verify leak-free
-  seal.
-- [ ] Install `STB-SNS-WTR` into starboard fresh water tank and verify
+  - [ ] `BAT-SNS-WTR` (`T1` Port): Empty = `___ Ω`, Full = `___ Ω`
+  - [ ] `NST-SNS-WTR` (`T2` Stbd): Empty = `___ Ω`, Full = `___ Ω`
+- [ ] Install `BAT-SNS-WTR` into port fresh water tank (`BAT`) and verify
+  leak-free seal.
+- [ ] Install `NST-SNS-WTR` into starboard fresh water tank (`NST`) and verify
   leak-free seal.
 
 ### WAGO Hubs & Cabling
-- [ ] Mount `PRT-HUB-WAGO` (`2x 221-502` + `2x 221-412`), label `PRT-W1: T1+`
-  and `PRT-W2: T1-`, and terminate `CBL-TNK-PRT-WAGO`.
-- [ ] Pull and secure `CBL-TNK-PRT-STB` (2-core) from `PRT-HUB-WAGO` to
-  `STB-HUB-WAGO`; label both ends.
-- [ ] Mount `STB-HUB-WAGO` (`4x 221-502` + `4x 221-412`), label `STB-W1: T1+`,
-  `STB-W2: T1-`, `STB-W3: T2+`, `STB-W4: T2-`.
-- [ ] Terminate `CBL-TNK-PRT-STB` (`STB-W1`/`STB-W2`) and `CBL-TNK-STB-WAGO`
-  (`STB-W3`/`STB-W4`).
-- [ ] Pull and secure `CBL-TNK-STB-NAV` (4-core trunk) from `STB-HUB-WAGO` to
-  `NAV`; label both ends and tag individual conductors (`T1+`, `T1-`, `T2+`,
+- [ ] Mount `BAT-HUB-WAGO` (`2x 221-502` + `2x 221-412`), label `BAT-W1: T1+`
+  and `BAT-W2: T1-`, and terminate `CBL-TNK-BAT-WAGO`.
+- [ ] Pull and secure `CBL-TNK-BAT-NST` (2-core) from `BAT-HUB-WAGO` to
+  `NST-HUB-WAGO`; label both ends.
+- [ ] Mount `NST-HUB-WAGO` (`4x 221-502` + `4x 221-412`), label `NST-W1: T1+`,
+  `NST-W2: T1-`, `NST-W3: T2+`, `NST-W4: T2-`.
+- [ ] Terminate `CBL-TNK-BAT-NST` (`NST-W1`/`NST-W2`) and `CBL-TNK-NST-WAGO`
+  (`NST-W3`/`NST-W4`).
+- [ ] Pull and secure `CBL-TNK-NST-NAV` (4-core trunk) from `NST-HUB-WAGO` up
+  to `NAV`; label both ends and tag individual conductors (`T1+`, `T1-`, `T2+`,
   `T2-`) at `NAV`.
 - [ ] Record actual wire colors in Section 3.2 above.
 
 ### Electrical Verification at Nav Station (`NAV`)
 - [ ] Measure resistance across `T1+` / `T1-` at the `NAV` end of
-  `CBL-TNK-STB-NAV`; confirm it matches `PRT-SNS-WTR` bench reading (+ < 1 Ω
+  `CBL-TNK-NST-NAV`; confirm it matches `BAT-SNS-WTR` bench reading (+ < 1 Ω
   cable loop resistance).
 - [ ] Measure resistance across `T2+` / `T2-` at the `NAV` end of
-  `CBL-TNK-STB-NAV`; confirm it matches `STB-SNS-WTR` bench reading (+ < 1 Ω
+  `CBL-TNK-NST-NAV`; confirm it matches `NST-SNS-WTR` bench reading (+ < 1 Ω
   cable loop resistance).
 - [ ] Verify open circuit (`OL` / infinite Ω) between `T1` conductors and `T2`
   conductors, and between all conductors and vessel DC ground.
