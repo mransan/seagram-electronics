@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>T02 Printable Labels — Install &amp; Wire Fresh Water Tank Sensors</title>
+  <style>
+    @page {
+      size: auto;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 8mm;
+      color: #111;
+      background: #fff;
+      font-family: "DejaVu Sans Mono", "SFMono-Regular", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #bbb;
+      background: #f5f5f5;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 1px solid #111;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sheet-title {
+      font-size: 11pt;
+      font-weight: 700;
+      margin: 0 0 2mm 0;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.4mm solid #111;
+    }
+
+    .section {
+      margin-top: 5mm;
+      break-inside: auto;
+    }
+
+    .section-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 0 0 2.5mm 0;
+      break-after: avoid;
+    }
+
+    .section-note {
+      font-size: 7pt;
+      color: #444;
+      margin: -1.5mm 0 2.5mm 0;
+      break-after: avoid;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      align-items: flex-start;
+    }
+
+    .row-group {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-bottom: 1.5mm;
+      break-inside: avoid;
+    }
+
+    /* Device / Hub Labels */
+    .lbl-device {
+      width: 44mm;
+      min-height: 11mm;
+      padding: 1.5mm 2mm;
+      border: 0.35mm solid #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .lbl-device .id {
+      font-size: 9pt;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .lbl-device .sub {
+      font-size: 6pt;
+      line-height: 1.2;
+      color: #333;
+      margin-top: 0.6mm;
+      white-space: nowrap;
+    }
+
+    /* Compact WAGO 221-502 Carrier Slot & Conductor Tags */
+    .lbl-slot {
+      width: 22mm;
+      height: 7mm;
+      padding: 0.8mm 1.5mm;
+      border: 0.35mm solid #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      break-inside: avoid;
+    }
+
+    /* Cable Version A: Inline Along-Cable (Small Font) */
+    .lbl-cbl-inline {
+      min-width: 29mm;
+      height: 5.5mm;
+      padding: 0.6mm 2mm;
+      border: 0.35mm solid #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6.5pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      break-inside: avoid;
+    }
+
+    /* Cable Version B: Perpendicular Wrap / Flag (Larger Font) */
+    .lbl-cbl-wrap {
+      width: 92mm;
+      height: 12.5mm;
+      border: 0.35mm solid #111;
+      display: grid;
+      grid-template-columns: 1fr 8mm 1fr;
+      align-items: stretch;
+      break-inside: avoid;
+    }
+
+    .lbl-cbl-wrap .face {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0.8mm 1.5mm;
+    }
+
+    .lbl-cbl-wrap .face .id {
+      font-size: 9.5pt;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .lbl-cbl-wrap .face .route {
+      font-size: 5.8pt;
+      line-height: 1.15;
+      color: #333;
+      margin-top: 0.5mm;
+      white-space: nowrap;
+    }
+
+    .lbl-cbl-wrap .fold {
+      border-left: 0.25mm dashed #777;
+      border-right: 0.25mm dashed #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5pt;
+      color: #777;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <strong>Seagram T02 Printable Label Sheet</strong> —
+      Print at <strong>100% / Actual Size</strong> on A4 or US Letter.
+    </div>
+    <button type="button" onclick="window.print()">Print Labels</button>
+  </div>
+
+  <h1 class="sheet-title">
+    SEAGRAM T02 — FRESH WATER TANK SENSORS — LABEL SHEET
+  </h1>
+
+  <!-- SECTION 1: DEVICE & HUB LABELS -->
+  <div class="section">
+    <h2 class="section-title">
+      1. Sensor, WAGO Hub &amp; Gateway Labels (4x each)
+    </h2>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-device"><span class="id">BAT-SNS-WTR</span><span class="sub">Port Tank Sender T1 (BAT)</span></div>
+        <div class="lbl-device"><span class="id">BAT-SNS-WTR</span><span class="sub">Port Tank Sender T1 (BAT)</span></div>
+        <div class="lbl-device"><span class="id">BAT-SNS-WTR</span><span class="sub">Port Tank Sender T1 (BAT)</span></div>
+        <div class="lbl-device"><span class="id">BAT-SNS-WTR</span><span class="sub">Port Tank Sender T1 (BAT)</span></div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device"><span class="id">BAT-HUB-WAGO</span><span class="sub">BAT WAGO Hub (2x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">BAT-HUB-WAGO</span><span class="sub">BAT WAGO Hub (2x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">BAT-HUB-WAGO</span><span class="sub">BAT WAGO Hub (2x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">BAT-HUB-WAGO</span><span class="sub">BAT WAGO Hub (2x 221-412)</span></div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device"><span class="id">NST-SNS-WTR</span><span class="sub">Stbd Tank Sender T2 (NST)</span></div>
+        <div class="lbl-device"><span class="id">NST-SNS-WTR</span><span class="sub">Stbd Tank Sender T2 (NST)</span></div>
+        <div class="lbl-device"><span class="id">NST-SNS-WTR</span><span class="sub">Stbd Tank Sender T2 (NST)</span></div>
+        <div class="lbl-device"><span class="id">NST-SNS-WTR</span><span class="sub">Stbd Tank Sender T2 (NST)</span></div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device"><span class="id">NST-HUB-WAGO</span><span class="sub">NST WAGO Hub (4x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">NST-HUB-WAGO</span><span class="sub">NST WAGO Hub (4x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">NST-HUB-WAGO</span><span class="sub">NST WAGO Hub (4x 221-412)</span></div>
+        <div class="lbl-device"><span class="id">NST-HUB-WAGO</span><span class="sub">NST WAGO Hub (4x 221-412)</span></div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device"><span class="id">NAV-GW-HALMET</span><span class="sub">HALMET A1:T1 / A2:T2 (CCS)</span></div>
+        <div class="lbl-device"><span class="id">NAV-GW-HALMET</span><span class="sub">HALMET A1:T1 / A2:T2 (CCS)</span></div>
+        <div class="lbl-device"><span class="id">NAV-GW-HALMET</span><span class="sub">HALMET A1:T1 / A2:T2 (CCS)</span></div>
+        <div class="lbl-device"><span class="id">NAV-GW-HALMET</span><span class="sub">HALMET A1:T1 / A2:T2 (CCS)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WAGO 221-502 SLOT & CONDUCTOR END TAGS -->
+  <div class="section">
+    <h2 class="section-title">
+      2. WAGO 221-502 Carrier Slot &amp; NAV Conductor Tags (6x each)
+    </h2>
+    <p class="section-note">
+      Compact tags for WAGO 221-502 mounting carriers and the four stripped
+      conductor ends at the Nav Station (future HALMET A1/A2).
+    </p>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-slot">BAT-W1: T1+</div>
+        <div class="lbl-slot">BAT-W1: T1+</div>
+        <div class="lbl-slot">BAT-W1: T1+</div>
+        <div class="lbl-slot">BAT-W1: T1+</div>
+        <div class="lbl-slot">BAT-W1: T1+</div>
+        <div class="lbl-slot">BAT-W1: T1+</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">BAT-W2: T1-</div>
+        <div class="lbl-slot">BAT-W2: T1-</div>
+        <div class="lbl-slot">BAT-W2: T1-</div>
+        <div class="lbl-slot">BAT-W2: T1-</div>
+        <div class="lbl-slot">BAT-W2: T1-</div>
+        <div class="lbl-slot">BAT-W2: T1-</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">NST-W1: T1+</div>
+        <div class="lbl-slot">NST-W1: T1+</div>
+        <div class="lbl-slot">NST-W1: T1+</div>
+        <div class="lbl-slot">NST-W1: T1+</div>
+        <div class="lbl-slot">NST-W1: T1+</div>
+        <div class="lbl-slot">NST-W1: T1+</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">NST-W2: T1-</div>
+        <div class="lbl-slot">NST-W2: T1-</div>
+        <div class="lbl-slot">NST-W2: T1-</div>
+        <div class="lbl-slot">NST-W2: T1-</div>
+        <div class="lbl-slot">NST-W2: T1-</div>
+        <div class="lbl-slot">NST-W2: T1-</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">NST-W3: T2+</div>
+        <div class="lbl-slot">NST-W3: T2+</div>
+        <div class="lbl-slot">NST-W3: T2+</div>
+        <div class="lbl-slot">NST-W3: T2+</div>
+        <div class="lbl-slot">NST-W3: T2+</div>
+        <div class="lbl-slot">NST-W3: T2+</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">NST-W4: T2-</div>
+        <div class="lbl-slot">NST-W4: T2-</div>
+        <div class="lbl-slot">NST-W4: T2-</div>
+        <div class="lbl-slot">NST-W4: T2-</div>
+        <div class="lbl-slot">NST-W4: T2-</div>
+        <div class="lbl-slot">NST-W4: T2-</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">T1+ (A1+)</div>
+        <div class="lbl-slot">T1+ (A1+)</div>
+        <div class="lbl-slot">T1+ (A1+)</div>
+        <div class="lbl-slot">T1+ (A1+)</div>
+        <div class="lbl-slot">T1+ (A1+)</div>
+        <div class="lbl-slot">T1+ (A1+)</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">T1- (A1-)</div>
+        <div class="lbl-slot">T1- (A1-)</div>
+        <div class="lbl-slot">T1- (A1-)</div>
+        <div class="lbl-slot">T1- (A1-)</div>
+        <div class="lbl-slot">T1- (A1-)</div>
+        <div class="lbl-slot">T1- (A1-)</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">T2+ (A2+)</div>
+        <div class="lbl-slot">T2+ (A2+)</div>
+        <div class="lbl-slot">T2+ (A2+)</div>
+        <div class="lbl-slot">T2+ (A2+)</div>
+        <div class="lbl-slot">T2+ (A2+)</div>
+        <div class="lbl-slot">T2+ (A2+)</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-slot">T2- (A2-)</div>
+        <div class="lbl-slot">T2- (A2-)</div>
+        <div class="lbl-slot">T2- (A2-)</div>
+        <div class="lbl-slot">T2- (A2-)</div>
+        <div class="lbl-slot">T2- (A2-)</div>
+        <div class="lbl-slot">T2- (A2-)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CABLE LABELS — VERSION A (INLINE SMALL FONT) -->
+  <div class="section page-break">
+    <h2 class="section-title">
+      3. Cable Labels — Version A: Inline Along Cable (Small Font, 6x each)
+    </h2>
+    <p class="section-note">
+      Narrow strips sized to lay inline along the cable jacket under clear
+      tape or clear heat-shrink tubing (label both cable ends + spares).
+    </p>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-WAGO</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+        <div class="lbl-cbl-inline">CBL-TNK-BAT-NST</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-WAGO</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+        <div class="lbl-cbl-inline">CBL-TNK-NST-NAV</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CABLE LABELS — VERSION B (PERPENDICULAR WRAP / FLAG) -->
+  <div class="section">
+    <h2 class="section-title">
+      4. Cable Labels — Version B: Perpendicular Wrap / Flag (Larger Font, 4x each)
+    </h2>
+    <p class="section-note">
+      Wrap the center dashed zone perpendicularly around the cable and fold the
+      two halves back-to-back as a double-sided flag (or wrap as a full ring).
+    </p>
+    <div class="grid">
+      <!-- CBL-TNK-BAT-WAGO -->
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-WAGO</span><span class="route">BAT Sensor T1 &rarr; BAT WAGO</span></div>
+        </div>
+      </div>
+
+      <!-- CBL-TNK-BAT-NST -->
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-BAT-NST</span><span class="route">BAT WAGO &rarr; NST WAGO (2c T1)</span></div>
+        </div>
+      </div>
+
+      <!-- CBL-TNK-NST-WAGO -->
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-WAGO</span><span class="route">NST Sensor T2 &rarr; NST WAGO</span></div>
+        </div>
+      </div>
+
+      <!-- CBL-TNK-NST-NAV -->
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+          <div class="fold">WRAP</div>
+          <div class="face"><span class="id">CBL-TNK-NST-NAV</span><span class="route">NST WAGO &rarr; NAV (4c T1+T2)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -6,6 +6,8 @@
   Starboard Tank Aft End), `NAV` (Nav Station)
 * **Dependencies:** None for sensor installation and cabling; final analog
   termination depends on `NAV-GW-HALMET` installation at `NAV`.
+* **Printable Labels:** [`02-wire-tank-sensors-labels.html`](
+  02-wire-tank-sensors-labels.html)
 * **References:**
   * [Resistive Tank Level Sensors — HALMET Integration Guide](
     ../docs/HALMET-integration/resistive-tank-level-sensors.md)
@@ -123,7 +125,9 @@ keeps troubleshooting and future HALMET hookup unambiguous:
 
 ## 4. Cable & Label Schedule
 
-Label **both ends** of each cable with its `Cable ID`:
+Print labels from [`02-wire-tank-sensors-labels.html`](
+02-wire-tank-sensors-labels.html) (inline small font or perpendicular wrap/flag
+larger font) and label **both ends** of each cable with its `Cable ID`:
 
 | Cable ID | Conductors & Recommended Spec | Route (From -> To) | Notes |
 | :--- | :--- | :--- | :--- |

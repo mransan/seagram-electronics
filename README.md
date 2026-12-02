@@ -75,19 +75,21 @@ electronics for the Seagram sailing yacht.
   - [`YDNU-02`](parts/YDNU-02.md): Yacht Devices NMEA 2000 to USB Gateway.
   - [`YDWG-02`](parts/YDWG-02.md): Yacht Devices NMEA 2000 to Wi-Fi Gateway.
 - `tasks/`: Concrete vessel upgrade execution tracker, as-built evolution log,
-  vessel labeling/naming convention, and per-task wiring guides.
+  vessel labeling/naming convention, per-task wiring guides, and printable HTML
+  label sheets (`*-labels.html`).
   - [`README`](tasks/README.md): Master task status table, standardized boat
     zone/device/cable labeling convention (`<ZONE>-<TYPE>-<NAME>` and
     `CBL-<SYS>-<FROM>-<TO>`), and electronics evolution timeline.
-  - [`01-rewire-n2k-backbone`](tasks/01-rewire-n2k-backbone.md): Relocating
-    `E22158` to the nav station, pulling a 9 m SeaTalkng backbone (`A06068`) to
-    the helm NavPod (`A06028` T-piece + `eS97`), centralizing 12 V network
-    power, and isolating the S2G ST1 Output #2 red wire.
-  - [`02-wire-tank-sensors`](tasks/02-wire-tank-sensors.md): Installing port
-    (`BAT`) and starboard (`NST`) resistive fresh water tank senders via
-    mounted WAGO `221-412` / `221-502` hubs (`BAT-HUB-WAGO`, `NST-HUB-WAGO`)
-    and routing a 4-core trunk to the nav station for future HALMET (`A1`/`A2`)
-    termination.
+  - [`01-rewire-n2k-backbone`](tasks/01-rewire-n2k-backbone.md) ([labels](
+    tasks/01-rewire-n2k-backbone-labels.html)): Relocating `E22158` to the nav
+    station, pulling a 9 m SeaTalkng backbone (`A06068`) to the helm NavPod
+    (`A06028` T-piece + `eS97`), centralizing 12 V network power, and isolating
+    the S2G ST1 Output #2 red wire.
+  - [`02-wire-tank-sensors`](tasks/02-wire-tank-sensors.md) ([labels](
+    tasks/02-wire-tank-sensors-labels.html)): Installing port (`BAT`) and
+    starboard (`NST`) resistive fresh water tank senders via mounted WAGO
+    `221-412` / `221-502` hubs (`BAT-HUB-WAGO`, `NST-HUB-WAGO`) and routing a
+    4-core trunk to the nav station for future HALMET (`A1`/`A2`) termination.
 - `scripts/`: Development and maintenance helper scripts.
   - `format_markdown.py`: Formatter enforcing line length limits on markdown.
 
