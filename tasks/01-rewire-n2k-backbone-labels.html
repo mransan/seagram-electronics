@@ -82,63 +82,49 @@
       align-items: flex-start;
     }
 
-    /* Device / Component Labels */
+    .row-group {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-bottom: 1.5mm;
+      break-inside: avoid;
+    }
+
+    /* Device / Component Labels (ID only) */
     .lbl-device {
       width: 44mm;
-      min-height: 11mm;
-      padding: 1.5mm 2mm;
+      height: 8.5mm;
+      padding: 1mm 2mm;
       border: 0.35mm solid #111;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
       text-align: center;
+      font-size: 9.5pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
       break-inside: avoid;
     }
 
-    .lbl-device .id {
-      font-size: 9pt;
-      font-weight: 700;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .lbl-device .sub {
-      font-size: 6pt;
-      line-height: 1.2;
-      color: #333;
-      margin-top: 0.6mm;
-      white-space: nowrap;
-    }
-
-    /* High-Contrast Isolation / Warning Tags */
+    /* Monochrome Warning Tags (B&W printer friendly, warning symbol) */
     .lbl-warn {
-      width: 44mm;
-      min-height: 10mm;
-      padding: 1.2mm 2mm;
-      border: 0.5mm solid #b00020;
-      background: #fff4f4;
-      color: #b00020;
-      display: flex;
-      flex-direction: column;
+      width: 46mm;
+      height: 8.5mm;
+      padding: 1mm 2mm;
+      border: 0.6mm solid #111;
+      background: #fff;
+      color: #111;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
       text-align: center;
-      break-inside: avoid;
-    }
-
-    .lbl-warn .id {
-      font-size: 8pt;
+      font-size: 8.5pt;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1;
       white-space: nowrap;
-    }
-
-    .lbl-warn .sub {
-      font-size: 6pt;
-      line-height: 1.15;
-      margin-top: 0.5mm;
-      white-space: nowrap;
+      break-inside: avoid;
     }
 
     /* Cable Version A: Inline Along-Cable (Small Font) */
@@ -160,7 +146,7 @@
     /* Cable Version B: Perpendicular Wrap / Flag (Larger Font) */
     .lbl-cbl-wrap {
       width: 92mm;
-      height: 12.5mm;
+      height: 10mm;
       border: 0.35mm solid #111;
       display: grid;
       grid-template-columns: 1fr 8mm 1fr;
@@ -170,25 +156,13 @@
 
     .lbl-cbl-wrap .face {
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 0.8mm 1.5mm;
-    }
-
-    .lbl-cbl-wrap .face .id {
-      font-size: 9.5pt;
+      font-size: 10pt;
       font-weight: 700;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .lbl-cbl-wrap .face .route {
-      font-size: 5.8pt;
-      line-height: 1.15;
-      color: #333;
-      margin-top: 0.5mm;
+      line-height: 1;
       white-space: nowrap;
     }
 
@@ -200,15 +174,6 @@
       justify-content: center;
       font-size: 5pt;
       color: #777;
-    }
-
-    .row-group {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2mm;
-      margin-bottom: 1.5mm;
-      break-inside: avoid;
     }
 
     @media print {
@@ -230,7 +195,7 @@
     <div>
       <strong>Seagram T01 Printable Label Sheet</strong> —
       Print at <strong>100% / Actual Size</strong> on A4 or US Letter
-      (enable Background Graphics for red isolation tags).
+      (black &amp; white).
     </div>
     <button type="button" onclick="window.print()">Print Labels</button>
   </div>
@@ -245,82 +210,71 @@
       1. Device, Hub &amp; Connector Labels (4x each)
     </h2>
     <div class="grid">
-      <!-- NAV-CVT-E22158 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-CVT-E22158</span><span class="sub">E22158 Converter (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-CVT-E22158</span><span class="sub">E22158 Converter (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-CVT-E22158</span><span class="sub">E22158 Converter (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-CVT-E22158</span><span class="sub">E22158 Converter (NAV)</span></div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
       </div>
-      <!-- NAV-TRM-STNG -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-TRM-STNG</span><span class="sub">STng Terminator #1 (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-TRM-STNG</span><span class="sub">STng Terminator #1 (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-TRM-STNG</span><span class="sub">STng Terminator #1 (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-TRM-STNG</span><span class="sub">STng Terminator #1 (NAV)</span></div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
       </div>
-      <!-- NAV-PWR-STNG -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-PWR-STNG</span><span class="sub">STng 12V Power 5A (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-PWR-STNG</span><span class="sub">STng 12V Power 5A (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-PWR-STNG</span><span class="sub">STng 12V Power 5A (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-PWR-STNG</span><span class="sub">STng 12V Power 5A (NAV)</span></div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
       </div>
-      <!-- NAV-HUB-ST1 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-HUB-ST1</span><span class="sub">SeaTalk1 Dist. Block</span></div>
-        <div class="lbl-device"><span class="id">NAV-HUB-ST1</span><span class="sub">SeaTalk1 Dist. Block</span></div>
-        <div class="lbl-device"><span class="id">NAV-HUB-ST1</span><span class="sub">SeaTalk1 Dist. Block</span></div>
-        <div class="lbl-device"><span class="id">NAV-HUB-ST1</span><span class="sub">SeaTalk1 Dist. Block</span></div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
       </div>
-      <!-- NAV-GPS-RAY06 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-GPS-RAY06</span><span class="sub">Raymarine GPS 2006</span></div>
-        <div class="lbl-device"><span class="id">NAV-GPS-RAY06</span><span class="sub">Raymarine GPS 2006</span></div>
-        <div class="lbl-device"><span class="id">NAV-GPS-RAY06</span><span class="sub">Raymarine GPS 2006</span></div>
-        <div class="lbl-device"><span class="id">NAV-GPS-RAY06</span><span class="sub">Raymarine GPS 2006</span></div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
       </div>
-      <!-- NAV-AP-S2G -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">NAV-AP-S2G</span><span class="sub">SmartPilot S2G (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-AP-S2G</span><span class="sub">SmartPilot S2G (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-AP-S2G</span><span class="sub">SmartPilot S2G (NAV)</span></div>
-        <div class="lbl-device"><span class="id">NAV-AP-S2G</span><span class="sub">SmartPilot S2G (NAV)</span></div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
       </div>
-      <!-- POD-TEE-STNG -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">POD-TEE-STNG</span><span class="sub">STng T-Piece A06028</span></div>
-        <div class="lbl-device"><span class="id">POD-TEE-STNG</span><span class="sub">STng T-Piece A06028</span></div>
-        <div class="lbl-device"><span class="id">POD-TEE-STNG</span><span class="sub">STng T-Piece A06028</span></div>
-        <div class="lbl-device"><span class="id">POD-TEE-STNG</span><span class="sub">STng T-Piece A06028</span></div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
       </div>
-      <!-- POD-TRM-STNG -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">POD-TRM-STNG</span><span class="sub">STng Terminator #2 (POD)</span></div>
-        <div class="lbl-device"><span class="id">POD-TRM-STNG</span><span class="sub">STng Terminator #2 (POD)</span></div>
-        <div class="lbl-device"><span class="id">POD-TRM-STNG</span><span class="sub">STng Terminator #2 (POD)</span></div>
-        <div class="lbl-device"><span class="id">POD-TRM-STNG</span><span class="sub">STng Terminator #2 (POD)</span></div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
       </div>
-      <!-- POD-MFD-ES97 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">POD-MFD-ES97</span><span class="sub">Raymarine eS97 MFD</span></div>
-        <div class="lbl-device"><span class="id">POD-MFD-ES97</span><span class="sub">Raymarine eS97 MFD</span></div>
-        <div class="lbl-device"><span class="id">POD-MFD-ES97</span><span class="sub">Raymarine eS97 MFD</span></div>
-        <div class="lbl-device"><span class="id">POD-MFD-ES97</span><span class="sub">Raymarine eS97 MFD</span></div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
       </div>
-      <!-- CMP-INS-ST60 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">CMP-INS-ST60</span><span class="sub">ST60 Pod (Depth/Wnd/Spd)</span></div>
-        <div class="lbl-device"><span class="id">CMP-INS-ST60</span><span class="sub">ST60 Pod (Depth/Wnd/Spd)</span></div>
-        <div class="lbl-device"><span class="id">CMP-INS-ST60</span><span class="sub">ST60 Pod (Depth/Wnd/Spd)</span></div>
-        <div class="lbl-device"><span class="id">CMP-INS-ST60</span><span class="sub">ST60 Pod (Depth/Wnd/Spd)</span></div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
       </div>
-      <!-- HLM-CTL-ST6001 -->
       <div class="row-group">
-        <div class="lbl-device"><span class="id">HLM-CTL-ST6001</span><span class="sub">ST6001+ Helm Coaming</span></div>
-        <div class="lbl-device"><span class="id">HLM-CTL-ST6001</span><span class="sub">ST6001+ Helm Coaming</span></div>
-        <div class="lbl-device"><span class="id">HLM-CTL-ST6001</span><span class="sub">ST6001+ Helm Coaming</span></div>
-        <div class="lbl-device"><span class="id">HLM-CTL-ST6001</span><span class="sub">ST6001+ Helm Coaming</span></div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
       </div>
     </div>
   </div>
@@ -332,10 +286,10 @@
     </h2>
     <div class="grid">
       <div class="row-group">
-        <div class="lbl-warn"><span class="id">NO +12V / ISOLATED</span><span class="sub">S2G ST1 Out2 RED Wire</span></div>
-        <div class="lbl-warn"><span class="id">NO +12V / ISOLATED</span><span class="sub">S2G ST1 Out2 RED Wire</span></div>
-        <div class="lbl-warn"><span class="id">NO +12V / ISOLATED</span><span class="sub">S2G ST1 Out2 RED Wire</span></div>
-        <div class="lbl-warn"><span class="id">NO +12V / ISOLATED</span><span class="sub">S2G ST1 Out2 RED Wire</span></div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
       </div>
     </div>
   </div>
@@ -427,211 +381,203 @@
       two halves back-to-back as a double-sided flag (or wrap as a full ring).
     </p>
     <div class="grid">
-      <!-- CBL-STNG-NAV-POD -->
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
         </div>
       </div>
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-NAV-POD</span><span class="route">NAV E22158 &rarr; POD Tee (9m)</span></div>
-        </div>
-      </div>
-
-      <!-- CBL-STNG-PWR-NAV -->
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-        </div>
-      </div>
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-PWR-NAV</span><span class="route">NAV 5A &rarr; E22158 W1</span></div>
+          <div class="face">CBL-STNG-NAV-POD</div>
         </div>
       </div>
 
-      <!-- CBL-STNG-POD-ES97 -->
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
         </div>
       </div>
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-STNG-POD-ES97</span><span class="route">POD Tee &rarr; eS97 MFD</span></div>
-        </div>
-      </div>
-
-      <!-- CBL-ST1-NAV-E22158 -->
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-        </div>
-      </div>
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-E22158</span><span class="route">E22158 Y1 &rarr; NAV ST1 Hub</span></div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
         </div>
       </div>
 
-      <!-- CBL-ST1-NAV-CMP -->
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
         </div>
       </div>
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-CMP</span><span class="route">NAV ST1 Hub &rarr; CMP ST60</span></div>
-        </div>
-      </div>
-
-      <!-- CBL-ST1-NAV-GPS -->
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-        </div>
-      </div>
-      <div class="row-group">
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-        </div>
-        <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
-          <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-NAV-GPS</span><span class="route">NAV ST1 Hub &rarr; GPS 2006</span></div>
+          <div class="face">CBL-STNG-POD-ES97</div>
         </div>
       </div>
 
-      <!-- CBL-ST1-S2G2-HUB -->
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
         </div>
       </div>
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G2-HUB</span><span class="route">S2G Out2 &rarr; ST1 Hub (NO+12V)</span></div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
         </div>
       </div>
 
-      <!-- CBL-ST1-S2G1-HLM -->
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
         </div>
       </div>
       <div class="row-group">
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
         </div>
         <div class="lbl-cbl-wrap">
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
           <div class="fold">WRAP</div>
-          <div class="face"><span class="id">CBL-ST1-S2G1-HLM</span><span class="route">S2G Out1 &rarr; HLM ST6001+</span></div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
         </div>
       </div>
     </div>

@@ -118,7 +118,10 @@ To add a new upgrade task (`tasks/NN-short-name.md`):
    * Execution & Verification Checklist (`- [ ]` checkboxes)
 3. For any task that adds wiring or hardware components, generate a matching
    printable label sheet (`tasks/NN-short-name-labels.html`) with:
-   * Consistent monospace font and rectangular cut frames for all labels
+   * Consistent monospace font, monochrome B&W styling (use `⚠` instead of
+     color for warning tags), and rectangular cut frames
+   * IDs/names only on every label (no descriptions — refer to the `.md` task
+     file for full details)
    * Multiple instances of each component, hub/slot, warning, and cable label
    * Two cable label formats: small-font inline (along cable) and large-font
      perpendicular wrap/flag stickers
