@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>T01 Printable Labels — Re-wire N2K / SeaTalkng Backbone</title>
+  <style>
+    @page {
+      size: auto;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 8mm;
+      color: #111;
+      background: #fff;
+      font-family: "DejaVu Sans Mono", "SFMono-Regular", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #bbb;
+      background: #f5f5f5;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 1px solid #111;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sheet-title {
+      font-size: 11pt;
+      font-weight: 700;
+      margin: 0 0 2mm 0;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.4mm solid #111;
+    }
+
+    .section {
+      margin-top: 5mm;
+      break-inside: auto;
+    }
+
+    .section-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 0 0 2.5mm 0;
+      break-after: avoid;
+    }
+
+    .section-note {
+      font-size: 7pt;
+      color: #444;
+      margin: -1.5mm 0 2.5mm 0;
+      break-after: avoid;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      align-items: flex-start;
+    }
+
+    .row-group {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-bottom: 1.5mm;
+      break-inside: avoid;
+    }
+
+    /* Device / Component Labels (ID only) */
+    .lbl-device {
+      width: 44mm;
+      height: 8.5mm;
+      padding: 1mm 2mm;
+      border: 0.35mm solid #111;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 9.5pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      break-inside: avoid;
+    }
+
+    /* Monochrome Warning Tags (B&W printer friendly, warning symbol) */
+    .lbl-warn {
+      width: 46mm;
+      height: 8.5mm;
+      padding: 1mm 2mm;
+      border: 0.6mm solid #111;
+      background: #fff;
+      color: #111;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      break-inside: avoid;
+    }
+
+    /* Cable Version A: Inline Along-Cable (Small Font) */
+    .lbl-cbl-inline {
+      min-width: 29mm;
+      height: 5.5mm;
+      padding: 0.6mm 2mm;
+      border: 0.35mm solid #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6.5pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      break-inside: avoid;
+    }
+
+    /* Cable Version B: Perpendicular Wrap / Flag (Larger Font) */
+    .lbl-cbl-wrap {
+      width: 92mm;
+      height: 10mm;
+      border: 0.35mm solid #111;
+      display: grid;
+      grid-template-columns: 1fr 8mm 1fr;
+      align-items: stretch;
+      break-inside: avoid;
+    }
+
+    .lbl-cbl-wrap .face {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0.8mm 1.5mm;
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lbl-cbl-wrap .fold {
+      border-left: 0.25mm dashed #777;
+      border-right: 0.25mm dashed #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5pt;
+      color: #777;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <strong>Seagram T01 Printable Label Sheet</strong> —
+      Print at <strong>100% / Actual Size</strong> on A4 or US Letter
+      (black &amp; white).
+    </div>
+    <button type="button" onclick="window.print()">Print Labels</button>
+  </div>
+
+  <h1 class="sheet-title">
+    SEAGRAM T01 — RE-WIRE N2K / SEATALKNG BACKBONE — LABEL SHEET
+  </h1>
+
+  <!-- SECTION 1: DEVICE & COMPONENT LABELS -->
+  <div class="section">
+    <h2 class="section-title">
+      1. Device, Hub &amp; Connector Labels (4x each)
+    </h2>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+        <div class="lbl-device">NAV-CVT-E22158</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+        <div class="lbl-device">NAV-TRM-STNG</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+        <div class="lbl-device">NAV-PWR-STNG</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+        <div class="lbl-device">NAV-HUB-ST1</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+        <div class="lbl-device">NAV-GPS-RAY06</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+        <div class="lbl-device">NAV-AP-S2G</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+        <div class="lbl-device">POD-TEE-STNG</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+        <div class="lbl-device">POD-TRM-STNG</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+        <div class="lbl-device">POD-MFD-ES97</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+        <div class="lbl-device">CMP-INS-ST60</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+        <div class="lbl-device">HLM-CTL-ST6001</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SPECIAL ISOLATION TAGS -->
+  <div class="section">
+    <h2 class="section-title">
+      2. Conductor Isolation / Warning Tags (4x)
+    </h2>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+        <div class="lbl-warn">&#x26A0;&#xFE0E; NO +12V / ISOLATED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CABLE LABELS — VERSION A (INLINE SMALL FONT) -->
+  <div class="section page-break">
+    <h2 class="section-title">
+      3. Cable Labels — Version A: Inline Along Cable (Small Font, 6x each)
+    </h2>
+    <p class="section-note">
+      Narrow strips sized to lay inline along the cable jacket under clear
+      tape or clear heat-shrink tubing (label both cable ends + spares).
+    </p>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+        <div class="lbl-cbl-inline">CBL-STNG-NAV-POD</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+        <div class="lbl-cbl-inline">CBL-STNG-PWR-NAV</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+        <div class="lbl-cbl-inline">CBL-STNG-POD-ES97</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-E22158</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-CMP</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+        <div class="lbl-cbl-inline">CBL-ST1-NAV-GPS</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G2-HUB</div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+        <div class="lbl-cbl-inline">CBL-ST1-S2G1-HLM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CABLE LABELS — VERSION B (PERPENDICULAR WRAP / FLAG) -->
+  <div class="section">
+    <h2 class="section-title">
+      4. Cable Labels — Version B: Perpendicular Wrap / Flag (Larger Font, 4x each)
+    </h2>
+    <p class="section-note">
+      Wrap the center dashed zone perpendicularly around the cable and fold the
+      two halves back-to-back as a double-sided flag (or wrap as a full ring).
+    </p>
+    <div class="grid">
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-NAV-POD</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-NAV-POD</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-NAV-POD</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-NAV-POD</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-NAV-POD</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-NAV-POD</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-NAV-POD</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-NAV-POD</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-PWR-NAV</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-PWR-NAV</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-PWR-NAV</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-PWR-NAV</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-PWR-NAV</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-POD-ES97</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-POD-ES97</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-POD-ES97</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-POD-ES97</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-POD-ES97</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-POD-ES97</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-STNG-POD-ES97</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-STNG-POD-ES97</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-E22158</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-E22158</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-E22158</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-E22158</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-E22158</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-CMP</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-CMP</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-CMP</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-CMP</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-CMP</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-NAV-GPS</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-NAV-GPS</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G2-HUB</div>
+        </div>
+      </div>
+
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+      </div>
+      <div class="row-group">
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+        <div class="lbl-cbl-wrap">
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+          <div class="fold">WRAP</div>
+          <div class="face">CBL-ST1-S2G1-HLM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
