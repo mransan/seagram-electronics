@@ -74,6 +74,19 @@ electronics for the Seagram sailing yacht.
     S2G integration, SeaTalk1 datagrams, and EV-1 replacement).
   - [`YDNU-02`](parts/YDNU-02.md): Yacht Devices NMEA 2000 to USB Gateway.
   - [`YDWG-02`](parts/YDWG-02.md): Yacht Devices NMEA 2000 to Wi-Fi Gateway.
+- `tasks/`: Concrete vessel upgrade execution tracker, as-built evolution log,
+  vessel labeling/naming convention, and per-task wiring guides.
+  - [`README`](tasks/README.md): Master task status table, standardized boat
+    zone/device/cable labeling convention (`<ZONE>-<TYPE>-<NAME>` and
+    `CBL-<SYS>-<FROM>-<TO>`), and electronics evolution timeline.
+  - [`01-rewire-n2k-backbone`](tasks/01-rewire-n2k-backbone.md): Relocating
+    `E22158` to the nav station, pulling a 9 m SeaTalkng backbone (`A06068`) to
+    the helm NavPod (`A06028` T-piece + `eS97`), centralizing 12 V network
+    power, and isolating the S2G ST1 Output #2 red wire.
+  - [`02-wire-tank-sensors`](tasks/02-wire-tank-sensors.md): Installing port
+    and starboard resistive fresh water tank senders via mounted WAGO `221-412`
+    / `221-502` hubs (`PRT-HUB-WAGO`, `STB-HUB-WAGO`) and routing a 4-core
+    trunk to the nav station for future HALMET (`A1`/`A2`) termination.
 - `scripts/`: Development and maintenance helper scripts.
   - `format_markdown.py`: Formatter enforcing line length limits on markdown.
 
@@ -90,5 +103,5 @@ Run `scripts/format_markdown.py` to make markdown files compliant:
 ./scripts/format_markdown.py parts/
 
 # Verify compliance without modifying files:
-./scripts/format_markdown.py --check parts/ docs/ README.md
+./scripts/format_markdown.py --check parts/ docs/ tasks/ README.md
 ```
