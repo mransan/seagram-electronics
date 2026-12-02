@@ -77,7 +77,7 @@ flowchart TD
   navigation network is active.
 * **Isolation & Pinout Reference:** For complete terminal block pinout
   mappings, reverse-polarity protection, and internal galvanic isolation
-  specifications, refer to [`parts/HALMET.md`](../parts/HALMET.md).
+  specifications, refer to [`parts/HALMET.md`](../../parts/HALMET.md).
 * **Enclosure & Mounting Rules:** Install HALMET in an ABS or polycarbonate
   enclosure (such as Hat Labs' standard 100 x 68 x 50 mm IP67 box) mounted high
   behind the companionway or nav-station bulkhead. Never enclose HALMET inside
@@ -122,10 +122,10 @@ flowchart LR
 
 For vessels with a legacy SeaTalk1 autopilot (such as Seagram's Raymarine S2
 SmartPilot):
-* The [Raymarine E22158 Converter Kit](../parts/E22158.md) listens on SeaTalkng
-  for PGN 126208 / PGN 126720 commands and transparently converts them into
-  4800-baud **SeaTalk1 9-bit serial keystroke datagrams (Command `0x86`)** on
-  the yellow SeaTalk1 wire.
+* The [Raymarine E22158 Converter Kit](../../parts/E22158.md) listens on
+  SeaTalkng for PGN 126208 / PGN 126720 commands and transparently converts
+  them into 4800-baud **SeaTalk1 9-bit serial keystroke datagrams (Command
+  `0x86`)** on the yellow SeaTalk1 wire.
 * For example, an N2K AutoTack Starboard command is bridged by the E22158 into
   `0x86 0x11 0x22 0xDD`, which the S2 course computer executes identically to
   pressing `+1` and `+10` simultaneously on a physical ST6002 control head.
@@ -1060,7 +1060,7 @@ rigorous safety engineering is critical:
 | **BLE 16-Button Pocket Keyboard** | Remappable BLE HID `K-mode` controller (needs pouch) | [8BitDo Micro Official](https://www.8bitdo.com/micro/) / [8BitDo Store](https://shop.8bitdo.com/products/8bitdo-micro-bluetooth-gamepad) |
 | **BLE 5-Button Splash-Resistant Remote** | Glove-friendly 5-button BLE HID media remote | [Chubby Buttons 2](https://www.chubbybuttons.io/products/chubbybuttons) |
 | **Turn-Key Commercial Alternative** | All-in-one N2K RF + Watch/Phone gateway | [Nauti-Control N2K Wireless Controller](https://nauti-control.com/product/n2k-wireless-controller/) |
-| **SeaTalk1 Converter** | Bridges legacy Raymarine S1/S2/S3 course computers | [Raymarine E22158 Converter Kit](../parts/E22158.md) |
+| **SeaTalk1 Converter** | Bridges legacy Raymarine S1/S2/S3 course computers | [Raymarine E22158 Converter Kit](../../parts/E22158.md) |
 
 ### Technical Documentation References (Verified)
 
