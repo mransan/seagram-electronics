@@ -719,13 +719,17 @@ https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp
 Per the official [Hat Labs HALMET Hardware & GPIO
 Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
 
-* **Expansion Header:** HALMET breaks out 13 unused ESP32 GPIOs plus core 3.3 V
-  and GND onto its **2x10 pin 2.54 mm GPIO header**.
+* **Expansion Header (Ships Unpopulated):** HALMET breaks out 13 unused ESP32
+  GPIOs plus core `3V3` and `GND` onto an **unpopulated 2x10 pin 2.54 mm
+  through-hole footprint** (bare plated holes on the PCB—no male header pins
+  are soldered at the factory). On this footprint, **`3V3`, `GND`, and `GPIO
+  17` sit directly adjacent to each other**, making `GPIO 17` the cleanest
+  default RMT RX pin.
 * **Recommended Free GPIOs:** Connect the Class A receiver `DATA` output to a
-  clean, non-strapping, RMT-capable pin such as **GPIO 16, GPIO 17, GPIO 32, or
-  GPIO 33** (or input-only **GPIO 34, 35, 36, 39**). Avoid strapping pins (GPIO
-  0, 2, 12, 15) and allocated peripherals (CAN 18/19, I2C 21/22, 1-Wire 4,
-  DI1–DI4 on 23/25/26/27).
+  clean, non-strapping, RMT-capable pin—preferably **GPIO 17** (adjacent to
+  `3V3` and `GND`), or **GPIO 16, GPIO 32, or GPIO 33** (or input-only **GPIO
+  34, 35, 36, 39**). Avoid strapping pins (GPIO 0, 2, 12, 15) and allocated
+  peripherals (CAN 18/19, I2C 21/22, 1-Wire 4, DI1–DI4 on 23/25/26/27).
 * **NMEA 2000 Isolation Compliance:** Because the RF receiver sits inside
   HALMET's enclosure and communicates over an RF air gap (sharing **no** wired
   ground with any external boat circuit), powering it from HALMET's core 3.3 V
@@ -738,12 +742,28 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
   Solder a **$17.3\,\text{cm}$ quarter-wave whip antenna** ($\lambda / 4$ at
   433.92 MHz, straight 22 AWG insulated wire) or external SMA pigtail routed
   away from HALMET's ESP32 PCB trace antenna.
-* **Recommended Day-1 Baseline (Direct 3-Wire Hookup — Zero Soldering):**
-  Connect a 3.3 V-native module (such as **Whadda WPI469**) directly to
-  HALMET's 2x10 header (`3V3`, `GND`, `GPIO 16`) using a short ($<
-  10\,\text{cm}$) keyed 3-pin female-to-female 2.54 mm cable, keep the module
-  separated from HALMET's ESP32 PCB trace antenna, and deck-test with SensESP
-  Wi-Fi actively streaming.
+* **Recommended Day-1 Baseline (Direct 3-Wire Hookup, No External Caps):**
+  Because HALMET's 2x10 GPIO header consists of bare plated through-holes, a
+  female-to-female jumper cable **cannot** plug directly into HALMET by itself
+  (and pushing bare male pins loosely into unsoldered holes is unreliable under
+  marine vibration). Terminate the HALMET side in one of two ways (keeping
+  total wire length $< 10\,\text{cm}$):
+  1. **Solder a 2.54 mm Male Pin Header onto HALMET (Most Serviceable):**
+     Solder a standard 2.54 mm male pin header (either a full 2x10 strip or
+     just a small 3-pin/2x2 header across the adjacent `3V3`, `GND`, and `GPIO
+     17` holes), then connect to the receiver's male pins with a short keyed
+     **3-pin female-to-female 2.54 mm jumper cable**.
+  2. **Solder a 3-Wire Female Pigtail Directly into HALMET's Through-Holes
+     (Lowest Profile):** Cut one end off a 3-pin female 2.54 mm jumper cable,
+     solder the 3 stripped leads directly into HALMET's `3V3`, `GND`, and `GPIO
+     17` through-holes, and plug the intact 3-pin female housing onto the
+     receiver's male header.
+  - **Pin-Order Check:** On **Whadda WPI469**, the male header pins are ordered
+    `VCC | DATA | GND`, whereas HALMET's adjacent holes are `3V3` / `GND` /
+    `GPIO 17`—verify and swap the `DATA` and `GND` leads in the connector
+    housing rather than using a straight-through ribbon. Keep the receiver away
+    from HALMET's ESP32 PCB trace antenna and deck-test with SensESP Wi-Fi
+    actively streaming.
 * **Optional VCC Decoupling ($100\,\text{nF} + 10\,\mu\text{F}$):** Only needed
   if your jumper leads exceed $15\text{–}20\,\text{cm}$ or deck testing reveals
   shorter range while Wi-Fi is active. When added, wire both capacitors **in
@@ -759,7 +779,8 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
    Option A: 3.3 V-Native Class A Receiver (e.g., Whadda WPI469 / RXB6)
    ====================================================================
 
-   HALMET 2x10 GPIO Header                         433.92 MHz RX Module
+   HALMET 2x10 GPIO Pads                           433.92 MHz RX Module
+   (Solder header or pigtail)                      (3-pin male header)
    +----------------------+                        +-------------------+
    |                  3V3 +-------+--------+------>+ VCC               |
    |                      |       :        :       |                   |
@@ -768,7 +789,7 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
    |                      |       :        :       |   if needed)      |
    |                  GND +-------+--------+------>+ GND               |
    |                      |                        |                   |
-   |     GPIO 16 (RMT RX) +<-----------------------+ DATA              |
+   |     GPIO 17 (RMT RX) +<-----------------------+ DATA              |
    |                      |                        |                   |
    |    GPIO 32 (Optional)+--->[ Piezo Buzzer ]    | ANT o~~~ 17.3 cm  |
    +----------------------+          |             +-------------------+
@@ -777,7 +798,7 @@ Reference](https://docs.hatlabs.fi/halmet/hardware/#gpio-reference):
    Option B: 5 V-Only Class A Receiver DATA Level Shifter (e.g., RFM210LCF)
    ========================================================================
 
-   RF Module DATA (0-5 V) ----[ 10 kOhm ]----+----> HALMET GPIO 16 (0-3.33 V)
+   RF Module DATA (0-5 V) ----[ 10 kOhm ]----+----> HALMET GPIO 17 (0-3.33 V)
                                              |
                                         [ 20 kOhm ]
                                              |
@@ -791,11 +812,14 @@ The **Whadda WPI469** receiver module ($37 \times 25\,\text{mm}$ including its
 PCB antenna (no separate wire whip required inside an ABS enclosure), onboard
 SMD bypass capacitors, and native 3.3 V operation.
 
-* **Default (No External Capacitors):** Plug a single keyed **3-pin female-to-
-  female 2.54 mm jumper cable** ($< 10\,\text{cm}$) directly between the WPI469
-  header and HALMET's 2x10 header (`3V3`, `GND`, `GPIO 16`), and secure the
-  WPI469 flat inside the ABS enclosure lid/sidewall with **3M VHB foam tape**
-  away from HALMET's ESP32 antenna.
+* **Default (No External Capacitors):** Either solder a **2.54 mm male pin
+  header** into HALMET's adjacent `3V3`, `GND`, and `GPIO 17` through-holes and
+  connect a short ($< 10\,\text{cm}$) **3-pin female-to-female 2.54 mm jumper
+  cable** (matching `VCC`/`DATA`/`GND` pin order), **or** solder a 3-wire
+  female pigtail directly into those three HALMET holes and plug its female
+  housing onto the WPI469's male header. Secure the WPI469 flat inside the ABS
+  enclosure lid/sidewall with **3M VHB foam tape** away from HALMET's ESP32
+  antenna.
 * **If Deck Testing Shows Wi-Fi Range Loss (Adding Optional Decoupling):** Use
   one of three clean, vibration-resistant methods to attach $100\,\text{nF} +
   10\,\mu\text{F}$:
@@ -811,10 +835,10 @@ SMD bypass capacitors, and native 3.3 V operation.
      (non-polarized) and the **$10\,\mu\text{F}$ radial electrolytic
      capacitor** (`+` leg to `VCC`, `-` stripe to `GND`) in parallel across the
      `VCC` and `GND` copper pads.
-   - Solder a 3-conductor wire harness (22–24 AWG stranded) from the perfboard
-     to a single keyed **3-pin female 2.54 mm housing** (rather than 3 loose
-     single-pin Duponts) that plugs onto HALMET's 2x10 header (`3V3`, `GND`,
-     `GPIO 16`).
+   - Run a 3-conductor wire harness (22–24 AWG stranded) from the perfboard to
+     HALMET's `3V3`, `GND`, and `GPIO 17`—either soldered directly into
+     HALMET's through-holes or terminated in a keyed **3-pin female 2.54 mm
+     housing** plugged onto a soldered male header on HALMET.
    - Fix the perfboard + WPI469 flat against the inside lid or opposite wall of
      HALMET's ABS enclosure using **3M VHB foam tape** or nylon standoffs,
      keeping the WPI469's PCB antenna away from HALMET's ESP32 Wi-Fi antenna.
@@ -835,7 +859,7 @@ SMD bypass capacitors, and native 3.3 V operation.
    |                   |  [+ 10uF] |  |  <-- Electrolytic
    |                   +-------*---+  |      (+ to VCC)
    |   GND from HALMET *-------+---+  |
-   |  GPIO16 to HALMET *-------+      |
+   |  GPIO17 to HALMET *-------+      |
    +----------------------------------+
 ```
 
@@ -847,17 +871,20 @@ SMD bypass capacitors, and native 3.3 V operation.
      and solder both directly onto the exposed `VCC` and `GND` header solder
      pads (verifying `DATA` is not bridged and `10 µF` polarity is correct).
    - Strain-relieve both capacitor bodies to the PCB with a small dab of
-     neutral-cure RTV silicone or hot glue, then run a single 3-pin female 2.54
-     mm jumper cable to HALMET's 2x10 header.
-3. **Method 3 — Solderless WAGO 221-415 Tap (Zero Soldering):**
-   - Connect female-to-male 2.54 mm jumper leads from the WPI469's `VCC` and
-     `GND` pins into two **5-port WAGO 221-415** lever nuts snapped into a
+     neutral-cure RTV silicone or hot glue, then connect to HALMET's `3V3`,
+     `GND`, and `GPIO 17` via a soldered male header + 3-pin female jumper or a
+     soldered 3-wire female pigtail.
+3. **Method 3 — Solderless WAGO 221-415 Tap (No Soldering on Receiver/Caps):**
+   - Connect leads from HALMET's soldered `3V3`/`GND` header pins (or soldered
+     pigtail leads) and female-to-stripped jumper leads from the WPI469's `VCC`
+     and `GND` pins into two **5-port WAGO 221-415** lever nuts snapped into a
      **WAGO 221-500** mounting carrier inside the box: one lever for HALMET
      `3V3`/`GND`, one for WPI469 `VCC`/`GND`, one for the $100\,\text{nF}$
      lead, and one for the $10\,\mu\text{F}$ lead.
-   - *Trade-off:* Zero soldering and mechanically solid on a boat, though the
-     extra $3\text{–}5\,\text{cm}$ of lead length reduces high-frequency MHz
-     filtering effectiveness compared to Methods 1 and 2.
+   - *Trade-off:* No soldering on the receiver or capacitors and mechanically
+     solid on a boat, though the extra $3\text{–}5\,\text{cm}$ of lead length
+     reduces high-frequency MHz filtering effectiveness compared to Methods 1
+     and 2.
 
 ### 3.5 Single-Button (1-to-1) vs. Multi-Function Multiplexing over RF
 
