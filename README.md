@@ -10,6 +10,11 @@ electronics for the Seagram sailing yacht.
     docs/1-wire-engine-temperature-probes.md): Architecture, wiring topology,
     cable gauges, and Signal K / N2K integration for marine engine 1-Wire
     temperature probes (coolant, exhaust, alternator) with HALMET.
+  - [`autopilot-remote-control`](docs/autopilot-remote-control.md): Wireless
+    autopilot remote architecture (+1/-1, +10/-10, tacking, auto/standby) on
+    HALMET over a common NMEA 2000 / SeaTalk1 layer, symmetrically comparing
+    Option 1 (Bluetooth Low Energy HID/BTHome) vs. Option 2 (433.92 MHz RF
+    superheterodyne receiver on HALMET GPIO) and Nauti-Control N2K.
   - [`bilge-pump-monitoring`](docs/bilge-pump-monitoring.md): Direct-wire
     sensing architecture for Rule bilge pump systems (pump, float switch, 3-way
     panel switch) with HALMET isolated digital inputs, cycle counts, runtime
