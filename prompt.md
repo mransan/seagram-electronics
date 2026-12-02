@@ -1,11 +1,13 @@
 # Goal 
 
-I would like to make a similar doc as the @docs/bilge-pump-monitoring.md  but
-this time I woud like to architect the integration of a bluetooth remote
-control with the HAMLET board (which will be connected to N2K) so that it can
-control the auto pilot. In particular I would like the remote control to
-provide the classic +1/-1 +10/-10 and tack  (equivalent to the +1 combined with
-+10 or -1 combined with -10 command for raymarine control head).
+Let's make a project refactor to better organize the information:
+- Let's move the 'integration with resistive tank sensor' section from the 
+  @parts/HALMET.md part file to a standalone file similar to 
+  @docs/1-wire-engine-temperature-probes.md. This way we cleanly separate
+  the HALMET part description from the its various integrations with sensor
+- Let's create a subfolder in @docs/HALMET-integration/ where the 1-wire, 
+  autopilot, bilge pump, i2c-barometric, i2c-imu-heading, racor, and the file
+  created in the previous point.  
 
 # Contribution guideline
 

@@ -140,246 +140,28 @@ monitor is its power architecture and adherence to NMEA 2000 isolation rules.
      connected to a different AC or DC ground) are connected simultaneously,
      which would introduce a ground loop bypassing the N2K single-point ground.
 
-# Integration with Resistive Tank Sensors (KUS Water Level)
-
-Resistive float senders are the marine standard for monitoring water, waste,
-and fuel levels. HALMET supports direct interfacing with these sensors using
-its analog inputs (A1–A4) configured with the onboard Constant-Current Source
-(CCS).
-
-## Boat Physical Installation & Sourcing Analysis (Seagram Tanks)
-
-### Vessel Tank Context
-* **Tanks:** Two onboard fresh water tanks.
-* **Tank Material:** Molded polyethylene / plastic construction, allowing
-  direct drilling and self-tapping / machine screw fastening on flat top
-  surfaces if needed.
-* **Inspection / Sensor Port:** Each tank is fitted with a female **1.5" NPT
-  (National Pipe Taper)** threaded bung intended for fluid level senders.
-* **Mounting Approaches:**
-  1. **Threaded Direct Mount:** Screw a 1.5" NPT threaded sender directly into
-     the existing female bung (no drilling or tank cutting).
-  2. **SAE 5-Hole Flange Surface Mount:** On a plastic tank, an SAE 5-hole
-     flange can either be installed over a 1.5" NPT-to-flange adapter, or
-     screwed directly into the plastic tank surface (using a flat area, a hole
-     saw cutout for the float stem, the 5-hole gasket, and 5 stainless screws).
-
-### Evaluation of Sensor Sourcing Options
-
-#### Option 1: USA (KUS S5U Series via Amazon)
-* **Candidate Links:**
-  * [KUS USA SSS / S5U Fuel & Water Level Sensor (Amazon B00Y831WPM)](
-    https://www.amazon.com/KUS-USA-Water-Level-Sensor/dp/B00Y831WPM)
-  * [KUS S5U Threaded Water Level Sensor (Amazon B0CHK2M85K)](
-    https://www.amazon.com/dp/B0CHK2M85K)
-* **Mechanical Fit:** **Direct Fit (Recommended)**. The KUS S5U series features
-  a male 1.5" NPT threaded body that screws directly into the tank's 1.5" NPT
-  bung without requiring any adapter flange, drilling, or screws.
-* **Electrical Compatibility:** Typically supplied in the American standard
-  (240–33 Ω). Fully compatible with HALMET's 10 mA CCS input (operating range
-  0.33 V to 2.40 V, well below HALMET's 300 Ω / 3.00 V ceiling).
-* **Verdict:** **Works directly into the existing bung without extra work.**
-
-#### Option 2: France (SVB Marine KUS Sensor + Mounting Flange)
-* **Candidate Links:**
-  * [SVB Marine KUS Capteur Eau/Carburant](
-    https://www.svb-marine.fr/fr/kus-capteurs-eau-carburant.html)
-  * [SVB Marine KUS Bride de Montage](
-    https://www.svb-marine.fr/fr/kus-bride-de-montage-pour-jauge-de-reservoir-a-eau-ou-carburant.html)
-* **Mechanical Fit:** **Works via Surface Mount onto Plastic Tank**.
-  * European SVB KUS sensors use **1-1/4" BSP (British Standard Pipe)** male
-    threads.
-  * The SVB mounting flange is a 5-hole collar with internal 1-1/4" BSP
-    threads. Because the tank is plastic, this 5-hole flange can be fastened
-    directly onto a flat section of the plastic tank top using the supplied
-    gasket and 5 stainless self-tapping or machine screws (after drilling a
-    center hole for the sender stem). The 1-1/4" BSP sender then screws cleanly
-    into the flange.
-  * Alternatively, if installing strictly into the existing 1.5" NPT bung
-    without drilling the tank, a **1.5" NPT male to 1-1/4" BSP female bushing
-    adapter** is required.
-* **Electrical Compatibility:** Standard European 0–190 Ω curve (0.00 V to 1.90
-  V @ 10 mA). Fully compatible with HALMET.
-* **Verdict:** **Works directly by screwing the 5-hole flange into the plastic
-  tank, or into the bung with a 1.5" NPT to 1-1/4" BSP bushing.**
-
-#### Option 3: China (AliExpress 1.5" NPT or SAE 5-Hole Senders)
-* **Candidate Links:**
-  * [AliExpress Marine Fuel / Water Level Sender](
-    https://fr.aliexpress.com/item/1005012387264252.html)
-* **Mechanical Fit:** **Works via Bung or Direct Plastic Screw Mount**.
-  * If ordered with the **1.5" NPT threaded mount**, it screws directly into
-    the existing tank bung (identical to Option 1).
-  * If ordered with the **SAE 5-hole flange**, it can be screwed directly into
-    the plastic tank top with 5 self-tapping screws and the supplied rubber
-    gasket.
-* **Electrical Compatibility:** Available in both 0–190 Ω (EU) and 240–33 Ω
-  (US). Both work natively with HALMET's CCS jumper enabled.
-* **Verdict:** **Works directly either by threading into the 1.5" NPT bung or
-  by screwing the SAE 5-hole pattern into the plastic tank.**
-
-### Comparison Summary for Seagram Installation
-
-| Option | Vendor / Source | Mechanical Mounting Method | Extra Adapters Needed? | HALMET Electrical Fit |
-| :--- | :--- | :--- | :--- | :--- |
-| **Option 1 (USA)** | Amazon (KUS S5U) | 1.5" NPT thread into existing bung | **None** (direct screw-in) | **100% (240–33 Ω)** |
-| **Option 2 (France)** | SVB Marine | Flange screwed into plastic tank | **None** (if screwed to tank) | **100% (0–190 Ω)** |
-| **Option 3 (China)** | AliExpress | 1.5" NPT bung OR SAE 5-hole flange | **None** | **100% (EU or US)** |
-
-```
-                      HALMET Resistive Measurement Circuit
-             +----------------------------------------------------+
-             | HALMET Isolated Domain                             |
-             |                                                    |
-             |   +---------------+                                |
-             |   | 10 mA Current |  (CCS Jumper Installed)        |
-             |   | Source (CCS)  |                                |
-             |   +-------+-------+                                |
-             |           |                                        |
-             |           +-------------------+                    |
-             |           |                   |                    |
-             |           v                   v                    |
-             |   [ Terminal An+ ]    [ ADS1115 ADC Input ]        |
-             +-----------+-------------------+--------------------+
-                         |                   |
-                         | (Wire Lead 1)     |
-                         v                   |
-               +-------------------+         |
-               |  KUS Tank Sender  |         |
-               |  (e.g., S3 / SSS) |         |
-               | Variable R(tank)  |         |
-               +---------+---------+         |
-                         |                   |
-                         | (Wire Lead 2)     |
-                         v                   |
-             +-----------+-------------------+--------------------+
-             |   [ Terminal An- ]                                 |
-             |   (Sensor Isolated GND)                            |
-             | HALMET Isolated Domain                             |
-             +----------------------------------------------------+
-```
-
-## How the 10 mA Constant-Current Source Works
-1. When the CCS jumper for a channel (A1, A2, A3, or A4) is bridged, HALMET
-   routes an internal precision 10 mA (0.010 A) constant-current source through
-   the positive input terminal `An+`.
-2. The current flows down the wire lead, passes through the sender's internal
-   resistor ladder, and returns via `An-` to the isolated analog ground.
-3. According to Ohm's Law ($V = I \times R$), the voltage drop across the
-   sensor is directly proportional to its resistance:
-   * $R = 33\,\Omega \implies V = 0.010\,\text{A} \times 33\,\Omega =
-     0.33\,\text{V}$
-   * $R = 190\,\Omega \implies V = 0.010\,\text{A} \times 190\,\Omega =
-     1.90\,\text{V}$
-   * $R = 240\,\Omega \implies V = 0.010\,\text{A} \times 240\,\Omega =
-     2.40\,\text{V}$
-4. The 16-bit ADS1115 ADC samples this voltage drop with high precision and
-   filters electrical noise with an onboard 160 Hz low-pass filter.
-
-## Resistance Standard Comparison: US vs. European (EU) Standard
-
-A common integration question is whether the sensor's resistance standard
-matters when connecting to HALMET.
-
-| Specification | US (American) Standard | European (EU) Standard |
-| :--- | :--- | :--- |
-| **Nominal Resistance Range** | 240 Ω (Empty) to 33 Ω (Full) | 0 Ω (Empty) to 190 Ω (Full) |
-| **Resistance Direction** | Inverse (High R = Empty, Low R = Full) | Direct (Low R = Empty, High R = Full) |
-| **Voltage at 10 mA** | 2.40 V (Empty) down to 0.33 V (Full) | 0.00 V (Empty) up to 1.90 V (Full) |
-| **Max Resistance** | 240 Ω (well within HALMET's 300 Ω ceiling) | 190 Ω (well within HALMET's 300 Ω ceiling) |
-| **HALMET Compatibility** | **Fully Compatible** | **Fully Compatible** |
-
-### Does the Standard Matter?
-* **Hardware Compatibility:** Both standards operate well within HALMET's
-  maximum measurable resistance limit of **300 Ω** (which corresponds to 3.00 V
-  at 10 mA). Neither standard exceeds the ADC dynamic range.
-* **Firmware Configuration:** The only place where the standard matters is the
-  software calibration curve (in SensESP or custom firmware):
-  * For **EU senders (0–190 Ω)**, software maps lower voltages to empty and
-    higher voltages to full using a linear interpolation (`CurveInterpolator`).
-  * For **US senders (240–33 Ω)**, software maps higher voltages to empty and
-    lower voltages to full. Note that KUS US senders often have a slightly
-    non-linear step progression (25% = ~142 Ω, 50% = ~105 Ω, 75% = ~68 Ω),
-    which is easily linearized using a multi-point SensESP calibration table.
-* **Stand-Alone vs. Dual-Gauge Integration:**
-  * If the KUS sender connects *only* to HALMET (no analog dashboard gauge),
-    install the CCS jumper and either US or EU sensor can be selected.
-  * If the KUS sender is *also shared* with an existing analog dashboard gauge,
-    **do not install the CCS jumper**. The existing gauge already excites the
-    sensor; HALMET measures the resulting voltage passively in parallel. In
-    this shared scenario, the sensor standard must match the analog gauge.
-
-## Wire Length, Resistance, and Potential Voltage Drop
-
-Another critical installation factor is whether the length of the wire run
-between the water tank sender and HALMET introduces significant measurement
-error.
-
-### Analysis of Constant-Current vs. Constant-Voltage Drive
-In traditional constant-voltage circuits (like automotive 12V gauge circuits),
-current varies with resistance, and wire resistance adds directly to the
-circuit load. With HALMET's **10 mA constant-current drive**, the electrical
-dynamics are as follows:
-
-1. **Constant Current Through Series Loop:** Because HALMET forces a constant
-   10 mA through the entire current loop, exactly 10 mA flows through the lead
-   wires and the tank sender in series: $$V_{\text{measured}} = I \times
-   (R_{\text{wire,out}} + R_{\text{sensor}} + R_{\text{wire,return}})$$
-   $$V_{\text{measured}} = 0.010\,\text{A} \times (R_{\text{sensor}} + 2 \times
-   R_{\text{wire}})$$
-2. **Target Scenario Analysis (4 m One-Way Run / 22 AWG):**
-   * **Wire Gauge & Physical Characteristics:** 22 AWG tinned copper marine
-     wire (approx 0.33 mm² conductor cross-section) has a typical resistance of
-     ~53.0 mΩ/m (~0.053 Ω/m / 16.14 Ω per 1,000 ft at 20°C).
-   * **Round-Trip Length:** A 4 m one-way run produces an 8 m total loop
-     length: $$R_{\text{loop}} = 8\,\text{m} \times 0.053\,\Omega/\text{m}
-     \approx 0.424\,\Omega$$
-   * **Induced Voltage Drop:** At a constant current of 10 mA: $$\Delta
-     V_{\text{wire}} = 0.010\,\text{A} \times 0.424\,\Omega = 4.24\,\text{mV}$$
-3. **Impact on Tank Level Accuracy:**
-   * **European (EU) Sensor Standard (0–190 Ω, 190 Ω span / 1.90 V span):**
-     * An additional $0.424\,\Omega$ loop resistance creates an offset error
-       of: $$\text{Error} = \frac{0.424\,\Omega}{190\,\Omega} \times 100\%
-       \approx 0.22\%$$
-   * **American (US) Sensor Standard (240–33 Ω, 207 Ω span / 2.07 V span):**
-     * An additional $0.424\,\Omega$ loop resistance creates an offset error
-       of: $$\text{Error} = \frac{0.424\,\Omega}{207\,\Omega} \times 100\%
-       \approx 0.20\%$$
-   * **Comparison with Sensor Physical Resolution:**
-     * Marine float level senders using magnetic reed switches (such as KUS S3
-       or SSS series) have discrete float reed positions typically spaced
-       between 10 mm and 21 mm apart.
-     * On a standard tank sender, each discrete step corresponds to roughly 3%
-       to 5% of tank volume.
-     * The induced electrical error from the 22 AWG wire run ($\approx 0.21\%$)
-       is approximately 15 to 25 times smaller than the sensor's physical step
-       resolution.
-4. **General Wire Gauge Comparison Table (for 4 m One-Way / 8 m Loop):**
-
-| Wire Gauge | Conductor Area | Loop Resistance (8 m) | Voltage Drop (10 mA) | Error (EU 0–190 Ω) | Error (US 240–33 Ω) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **22 AWG** | 0.33 mm² | ~0.42 Ω | 4.2 mV | ~0.22% | ~0.20% |
-| **20 AWG** | 0.52 mm² | ~0.26 Ω | 2.6 mV | ~0.14% | ~0.13% |
-| **18 AWG** | 0.82 mm² | ~0.17 Ω | 1.7 mV | ~0.09% | ~0.08% |
-| **16 AWG** | 1.31 mm² | ~0.11 Ω | 1.1 mV | ~0.06% | ~0.05% |
-
-5. **Conclusion & Recommendations for 22 AWG:**
-   * **Electrical Suitability:** 22 AWG is electrically excellent for this
-     application. The voltage drop ($\approx 4.2\,\text{mV}$) and resistance
-     offset ($0.42\,\Omega$) are negligible and well within acceptable
-     measurement tolerances.
-   * **Mechanical Considerations:** In marine environments, ABYC standards
-     generally suggest 16 or 18 AWG for unsheathed wiring due to mechanical
-     pull strength and vibration resistance. When using 22 AWG to reduce weight
-     and cost, use a multi-conductor shielded or sheathed cable (e.g.,
-     marine-rated shielded paired cable) with proper strain relief and secure
-     clipping to prevent mechanical fatigue or snagging.
-6. **Zero-Offset Calibration in Software:** If absolute precision is desired,
-   the constant $0.42\,\Omega$ wire offset can be completely eliminated in
-   software by performing a 2-point calibration (empty and full) inside SensESP
-   or custom gateway firmware.
-
 # Integration with External Systems
+
+## Sensor & Peripheral Integration Guides
+
+Detailed wiring, sourcing, and firmware integration guides for sensors and
+peripherals connected to HALMET are maintained in
+[`docs/HALMET-integration/`](../docs/HALMET-integration/):
+
+* [Resistive Tank Level Sensors (KUS Water Level)](
+  ../docs/HALMET-integration/resistive-tank-level-sensors.md)
+* [1-Wire Marine Engine Temperature Probes](
+  ../docs/HALMET-integration/1-wire-engine-temperature-probes.md)
+* [Autopilot Remote Control](
+  ../docs/HALMET-integration/autopilot-remote-control.md)
+* [Marine Bilge Pump Monitoring](
+  ../docs/HALMET-integration/bilge-pump-monitoring.md)
+* [I2C Barometric Pressure Sensors](
+  ../docs/HALMET-integration/i2c-barometric-pressure-sensors.md)
+* [I2C IMU Heading & Heel Sensors](
+  ../docs/HALMET-integration/i2c-imu-heading-heel-sensors.md)
+* [Racor 230R Water-in-Fuel Sensor](
+  ../docs/HALMET-integration/racor-water-in-fuel-sensor.md)
 
 ## I2C Sensor Bus Expansion and Daisy-Chaining
 
@@ -497,8 +279,6 @@ necessary under two specific circumstances**:
   ($R_{\text{pullup}}$) below $1\,\text{k}\Omega$. If you experience
   intermittent I2C communication errors with multiple chained modules, cut the
   I2C pull-up solder jumpers on all but one peripheral module.
-
-# Integration with External Systems
 
 ## Tablet / Phones (Navionics, Aqua Map, OpenCPN)
 * **Connectivity:** 2.4 GHz Wi-Fi link. The ESP32 acts as a SoftAP or connects
