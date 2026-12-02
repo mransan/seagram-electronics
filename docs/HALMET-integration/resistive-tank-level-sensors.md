@@ -96,37 +96,23 @@ Constant-Current Source (CCS).
 
 ## 2. Electrical Circuit & 10 mA Constant-Current Source
 
-```
-                      HALMET Resistive Measurement Circuit
-             +----------------------------------------------------+
-             | HALMET Isolated Domain                             |
-             |                                                    |
-             |   +---------------+                                |
-             |   | 10 mA Current |  (CCS Jumper Installed)        |
-             |   | Source (CCS)  |                                |
-             |   +-------+-------+                                |
-             |           |                                        |
-             |           +-------------------+                    |
-             |           |                   |                    |
-             |           v                   v                    |
-             |   [ Terminal An+ ]    [ ADS1115 ADC Input ]        |
-             +-----------+-------------------+--------------------+
-                         |                   |
-                         | (Wire Lead 1)     |
-                         v                   |
-               +-------------------+         |
-               |  KUS Tank Sender  |         |
-               |  (e.g., S3 / SSS) |         |
-               | Variable R(tank)  |         |
-               +---------+---------+         |
-                         |                   |
-                         | (Wire Lead 2)     |
-                         v                   |
-             +-----------+-------------------+--------------------+
-             |   [ Terminal An- ]                                 |
-             |   (Sensor Isolated GND)                            |
-             | HALMET Isolated Domain                             |
-             +----------------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph HALMET["HALMET Isolated Domain"]
+        CCS["10 mA Current Source (CCS)\n(CCS Jumper Installed)"]
+        AN_POS["Terminal An+"]
+        ADC["ADS1115 16-bit ADC Input\n(160 Hz Low-Pass Filter)"]
+        AN_NEG["Terminal An-\n(Sensor Isolated GND)"]
+
+        CCS -->|"10 mA excitation"| AN_POS
+        AN_POS -.->|"Voltage sense (V = I x R)"| ADC
+        AN_NEG -.->|"Isolated GND ref"| ADC
+    end
+
+    SENDER["KUS Tank Sender (S5U / S3 / SSS)\nVariable Resistance R(tank)"]
+
+    AN_POS -->|"Wire Lead 1"| SENDER
+    SENDER -->|"Wire Lead 2"| AN_NEG
 ```
 
 ### How the 10 mA Constant-Current Source Works
