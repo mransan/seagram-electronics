@@ -15,7 +15,7 @@ All technical acronyms and abbreviations used below are defined in the
 | **Shore Connection (Line 1)** | 1× 30A Marinco inlet | 1× 16A 220V Marinco inlet | **Done** |
 | **Shore Connection (Line 2)** | 1× 30A Marinco inlet | 1× 16A 220V Marinco inlet | **Pending** |
 | **Breaker Panel [LEDs](#led)** | 110V-dimensioned [LEDs](#led) + series resistors | Blue Sea Systems 230V [AC](#ac-and-dc) [LEDs](#led) | **Purchased (to install)** |
-| **Wall Plugs** | 125V Leviton [GFCI](#gfci) + parallel outlets in US boxes | 250V Leviton [NEMA](#nema) 6-15R/6-20R or French [2P+T](#2pt) (Legrand Arteor) | **Options evaluated** |
+| **Wall Plugs** | 125V Leviton [GFCI](#gfci) + parallel outlets in US blue boxes | BTicino Livinglight in US box (Opt. 3), 2-gang FR box (Opt. 1), bezel + 1-gang FR box (Opt. 2), Leviton 250V (Opt. 4), or Arteor (Opt. 5) | **Options evaluated** |
 | **Overcurrent & Leakage Breakers** | 30A panel main breakers + outlet-level 120V [GFCIs](#gfci) | SVB Marine [IP65](#ip65-and-ip68) box (`52910`) + 2× Siemens `5SV1` 16A 30mA [Type A](#type-a) [RCBOs](#rcbo) | **Selected (to install)** |
 
 ---
@@ -87,9 +87,11 @@ and causing the resistors to overheat and smoke.
 
 ### Current Setup (110V US-Wired Boat)
 
-* Seagram uses rectangular US electrical wall boxes fitted with standard 125V
-  Leviton outlets wired in parallel, including a [GFCI](#gfci) receptacle with
-  **Test/Reset** buttons.
+* Seagram uses standard rectangular US single-gang blue PVC electrical wall
+  boxes (~57 × 95 mm cutout, 83.34 mm screw spacing; **exact box depth still to
+  be measured on board**, as US blue boxes range from ~32 mm shallow boxes to
+  ~70–92 mm standard boxes) fitted with standard 125V Leviton outlets wired in
+  parallel, including [GFCI](#gfci) receptacles with **Test/Reset** buttons.
 * When downstream outlets are wired to the [GFCI](#gfci)'s `LOAD` terminals,
   they share its ground-fault protection; when wired in true parallel via the
   `LINE` terminals, they operate independently.
@@ -101,35 +103,155 @@ and causing the resistors to overheat and smoke.
   US manufacturers produce a 220V–240V wall-mounted [GFCI](#gfci) receptacle
   (240V [GFCI](#gfci) protection in North America is always provided at the
   breaker/panel level).
-* **Immediate Electronics Failure:** Feeding European 230V shore power into a
-  125V [GFCI](#gfci) immediately burns out its internal sensing electronics,
-  triggering its safety lockout so the Test and Reset buttons become completely
-  dead and will not latch.
-* **Appliance Safety Hazard:** Keeping vertical-blade 125V outlets energized at
-  230V creates a severe risk of someone plugging in a 110V-only appliance,
-  resulting in equipment destruction or fire.
+* **[GFCI](#gfci) Failure & Hidden Overheating Hazard:** Feeding European 230V
+  shore power into a 125V [GFCI](#gfci) causes one of two failure modes
+  depending on its internal design:
+  * **Immediate lockout (newer units):** Tight ~130–150V surge absorbers and
+    self-test lockout circuits burn out immediately, leaving the Test and Reset
+    buttons completely dead.
+  * **Silent continuous overheating (older / different-generation units):**
+    Some 125V [GFCIs](#gfci) still latch and even trip when `TEST` is pressed
+    on 230V, because their internal sensing chip stays powered via a series
+    dropping resistor + Zener clamp. However, that dropping resistor then
+    dissipates **~4×–4.7×** its rated power **continuously** whenever the
+    `LINE` side is live (even with nothing plugged in or when tripped),
+    creating a fire hazard inside an enclosed wooden bulkhead box. Keep branch
+    breakers OFF until every 125V [GFCI](#gfci) is replaced.
+* **Appliance Safety & 250V Rating Hazard:** Keeping vertical-blade 125V
+  outlets energized at 230V risks someone plugging in a 110V-only appliance
+  (equipment destruction or fire). Passive 125V outlets are also only qualified
+  for 125V arc interruption when unplugged under load and 125V long-term
+  surface tracking in humid marine air.
 
-### Solutions (Keeping the Existing US Wall Box)
+### Why a Standard 1-Gang French Box Does Not Directly Fit
 
-Both options reuse the existing rectangular US wall boxes without cutting the
-interior woodwork, and both rely on the upstream **30mA [RCBO](#rcbo)** at the
+Replacing a US single-gang blue box directly with a standard **1-gang** French
+round flush-mounting box (*boîte d'encastrement cloison sèche*, Ø 67 mm) runs
+into a cutout geometry mismatch:
+
+| Dimension | Existing US Blue Box | 1-Gang French Box (Ø 67 mm) | Result |
+| :--- | :--- | :--- | :--- |
+| **Cutout width** | **~57–58 mm** | **67 mm** | Must **enlarge** width (+5 mm per side) |
+| **Cutout height** | **~92–95 mm** | **67 mm** | Old hole is **25–28 mm too tall** |
+| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **~82–85 × 85–90 mm** (Dooxie/Céliane) | **Plate will not cover the US cutout** (~5 mm open gap top & bottom) |
+
+A 1-gang French flush box therefore requires both widening the cutout and
+patching the leftover top/bottom height unless paired with a backing bezel
+(Option 2 below).
+
+### Solutions
+
+All options below rely on the upstream **30mA [RCBO](#rcbo)** at the
 shore-power inlet box for ground-fault protection:
 
-| Feature | Option 1: US 250V Non-[GFCI](#gfci) (Leviton Decora) | Option 2: French [2P+T](#2pt) (Legrand Arteor) |
-| :--- | :--- | :--- |
-| **Plug Standard** | [NEMA](#nema) 6-15R or [NEMA](#nema) 6-20R (horizontal blades) | French Type E ([2P+T](#2pt), 16A, 230V) |
-| **Box & Plate Fit** | Fits existing US box and Decora faceplate directly | Fits existing US box (83.5 mm screw spacing) via Arteor frame |
-| **110V Plug Prevention** | Horizontal blade slots block standard 125V vertical blades | Incompatible with US 125V plugs |
-| **EU Appliance Use** | Requires travel adapters for European Schuko/Type E plugs | Direct native plug-in for European appliances |
-| **EU Sourcing** | Not stocked in FR/EU (US import required) | `576040` + `572021` stocked in FR; `575230` plate is special-order |
-| **Ground-Fault Protection** | Upstream 30mA [RCBO](#rcbo) | Upstream 30mA [RCBO](#rcbo) |
+| Option | Box Work Needed | Plug Standard | Outlets / Box | EU Sourcing |
+| :--- | :--- | :--- | :--- | :--- |
+| **Option 1: Vertical 2-Gang French Box** | Enlarge cutout only (67 × 138 mm; zero patching) | French [2P+T](#2pt) (Type E) | 2 (or 1 + USB) | Off-the-shelf at every FR DIY store (Leroy Merlin / Castorama) |
+| **Option 2: Trim Bezel + 1-Gang French Box** | Backing plate (~95 × 125 mm) + widen center to 67 mm | French [2P+T](#2pt) (Type E) | 1 | Off-the-shelf at every FR DIY store + custom wood/Starboard bezel |
+| **Option 3: Keep US Blue Box — BTicino Livinglight** *(Zero-woodwork EU)* | **None** (bolts onto existing 83.5 mm screws; needs ≥ 41 mm box depth) | [Schuko (Type F)](#schuko-type-f) (`N4140`) or French [2P+T](#2pt) (`N4142`) | 1 (+ 1-mod blank or switch) | **All 4 parts verified in stock** in one cart (~€29/outlet, Elettronew.com/fr) |
+| **Option 4: Keep US Blue Box — Leviton 250V** *(Shallowest drop-in)* | **None** (reuses US box & Decora plate; ~21.4 mm recessed depth) | [NEMA](#nema) 6-15R / 6-20R | 2 | Not stocked in FR/EU (US import + EU adapters needed) |
+| **Option 5: Keep US Blue Box — Legrand Arteor** | **None** (bolts onto existing 83.5 mm screws; 48 mm box depth rec.) | French [2P+T](#2pt) (Type E) | 1 | `576040` + `572021` stocked in FR; `575230` plate is B2B special-order |
 
-#### Option 1 — Drop-In US 250V Non-GFCI Receptacles
+#### Option 1 — Enlarge to a Vertical 2-Gang French Box (Off-the-Shelf FR)
+
+Instead of shrinking the US cutout, enlarge it cleanly into a **vertical 2-gang
+(*2 postes*, 71 mm center-to-center) French flush-mounting box** (e.g., Legrand
+Batibox or Schneider Multifix *cloison sèche*):
+
+* **Cutout change (enlarge only, zero woodwork patching):**
+  * Width: **57 mm → 67 mm** (+5 mm on each side).
+  * Height: **95 mm → 138 mm** (+21 mm top and bottom).
+* **Cover plate & mechanisms:** Standard vertical 2-gang **Legrand Dooxie**
+  (`87 × 158 mm`), **Legrand Céliane** (`82 × 161 mm`), or **Schneider Odace**
+  — completely swallows the old US cutout and is stocked off the shelf at every
+  French hardware store (Leroy Merlin, Castorama, Bricoman).
+* **Benefit:** Matches the original US duplex outlet capacity by providing
+  **two** sockets (2× French [2P+T](#2pt), or 1× [2P+T](#2pt) + 1× USB-A/C
+  charger).
+* **Check first:** Requires ~30–35 mm of unobstructed bulkhead height above and
+  below the current US box and ≥ 40–50 mm depth behind it.
+
+#### Option 2 — Trim Bezel + Standard 1-Gang French Box
+
+When cabinet trim or a bulkhead edge prevents enlarging vertically for a 2-gang
+box:
+
+* Fabricate a rectangular backing bezel (**~95 × 125 mm** in varnished
+  teak/plywood, white Starboard/HDPE, or brushed stainless) that cleanly covers
+  the entire 57 × 95 mm US cutout.
+* Cut a **Ø 67 mm** hole through the bezel, slightly widen the middle of the
+  existing bulkhead cutout (57 → 67 mm), and mount any off-the-shelf 1-gang
+  French box + Legrand Dooxie/Céliane or Schneider Odace socket.
+
+#### Option 3 — Keep the US Blue Box with BTicino Livinglight (Zero Woodwork)
+
+Italian **503** boxes share the exact **83.5 mm** mounting-screw spacing of US
+single-gang blue boxes, and **BTicino Livinglight** (owned by Legrand) is far
+more widely stocked across Europe than Legrand Arteor. It replaces the 2-outlet
+US duplex receptacle with **one** clean European 16A 250V socket with **zero
+woodwork**.
+
+**Mechanical Fit Against a Standard US Blue Box (Exact Depth to Be Verified on
+Board):**
+
+| Dimension | US Single-Gang Blue Box | BTicino Livinglight (`LN4703` + `N4140` / `N4142`) | Fit Verdict |
+| :--- | :--- | :--- | :--- |
+| **Screw spacing** | **83.34 mm** (3.281", 6-32 screws) | **83.5 mm** (Italian 503 standard) | **Exact bolt-on** (0.16 mm delta; reuse 6-32 screws) |
+| **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** socket body | **Fits cleanly** (~7 mm clearance; tighter on Matix 47 mm or Vimar 49 mm) |
+| **Length between bosses** | ~70–74 mm internal | **66 mm** (3 × 22 mm modules) | **Fits cleanly** |
+| **Box depth** | **To verify on board** (~32 mm shallow to ~70–92 mm standard) | **30.5 mm** recessed (**40.5 mm** min box depth) | **Verify first:** fits standard boxes; **too deep** for shallow ~32 mm boxes |
+| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **120 × 86 mm** (`LNA4803BI`) | **Fully hides** cutout & old Decora outline (+6 mm tall, +16 mm wide) |
+
+**Socket Choice — [Schuko (Type F)](#schuko-type-f) vs. French Earth-Pin (Type
+E):**
+
+Both Livinglight sockets occupy **2 modules (44 × 44 mm)**, sit **30–30.5 mm**
+deep, and feature **screw terminals** rated for flexible/stranded wire up to
+**2.5 mm²** *(avoid push-in automatic-terminal `AF` / `A` variants with
+stranded marine cable)*:
+
+* **BTicino `N4140` ([Schuko Type F](#schuko-type-f), 16A 250V + Italian 10A) —
+  Recommended:** Accepts 100% of modern French/EU grounded [CEE 7/7](#cee-77)
+  hybrid plugs plus all 2-pin Europlugs, and is widely stocked across Europe.
+  *(For universal Italian 16A plug compatibility too, use **`N4140/16`** or the
+  flush-retracting **`N4140/16F`**.)*
+* **BTicino `N4142` (French [2P+T](#2pt) Type E earth-pin, 16A 250V, screw
+  terminals):** Only required if using vintage pre-1990s French-only plugs
+  without side earth clips; less commonly stocked online.
+
+**Complete 4-Part Kit (1 EU Outlet per US Blue Box — Single Cart, ~€29.03
+[TTC](#ht-and-ttc)):**
+
+| Part | BTicino Ref | Role | Verified Stock & Price | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
+| **Cover Plate (White)** | `LNA4803BI` | 3-module square plate (120 × 86 mm) | **In stock** — €5.28 / €5.24 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Liberotech.fr](https://www.liberotech.fr/fr/plaque-rectangulaire-3-modules-blanc-lna4803bi.html) |
+| **230V Socket (2 mod)** | `N4140` | [Schuko](#schuko-type-f) 16A 250V, **screw terminals** | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-livinglight-prise-schuko-n4140-1381.html) |
+| **Flat 230V Socket (2 mod, alt)** | `N4140/16F` | Flush-retracting [Schuko](#schuko-type-f) + IT 16A | **In stock** — €21.49 [TTC](#ht-and-ttc) | [Liberotech.fr](https://www.liberotech.fr/fr/bticino-n4140-16f-prise-flat-standard-allemand-italien-schuko-livino-light-blanc.html) |
+| **Blank Filler (1 mod)** | `N4950` | Fills the 3rd module slot (white) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) |
+
+* **3rd-Module Options:** Instead of the `N4950` blank filler, the 3rd slot can
+  hold a 1-module 16A switch (e.g., `N4001`), or you can use the **centered
+  2-module** frame (`LN4719`) + centered cover plate (`LNA4819BI`) with no
+  blank module (less commonly stocked than `LN4703` + `LNA4803BI` + `N4950`).
+
+> [!TIP] **Pre-Order & Marine Wiring Checks for Option 3:** 1. **Test-fit one
+> box first:** Pull one Leviton outlet and confirm the blue box inner narrow
+> width is ≥ 46 mm, depth is ≥ 42 mm, and a `120 × 86 mm` vertical plate will
+> not interfere with adjacent teak trim/molding. 2. **Stranded wire gauge (`2.5
+> mm²` screw-terminal limit):** Seagram's 14 [AWG](#awg) (2.08 mm²) tinned
+> marine wire fits directly using insulated ferrules. Where a branch uses **12
+> [AWG](#awg) (3.31 mm²)** or daisy-chained parallel pass-through wires, splice
+> inside the blue box with **WAGO `221-413`** lever connectors and run short
+> 2.5 mm² ferruled pigtails to the socket.
+
+#### Option 4 — Drop-In US 250V Non-GFCI Receptacles (Leviton Decora)
 
 Replace the dead 125V [GFCI](#gfci) and its parallel outlet with 250V-rated
 Leviton Decora Plus duplex receptacles:
 
-* **[NEMA](#nema) 6-15R:** Leviton `16662-W` (15A, 250V, White, Decora Plus).
+* **[NEMA](#nema) 6-15R:** Leviton `16662-W` (15A, 250V, White, Decora Plus;
+  **~21.4 mm** recessed depth / 29 mm overall thickness).
 * **[NEMA](#nema) 6-20R:** Leviton `16462-W` (20A, 250V, White, Decora Plus).
 
 > [!CAUTION] Do **not** use Leviton `5842` / `5842-W`. That part is a
@@ -138,11 +260,14 @@ Leviton Decora Plus duplex receptacles:
 > outlet), which would still allow a 110V vertical-blade plug to be inserted
 > into a 230V circuit.
 
-They mount directly into the existing rectangular US wall box and reuse the
-existing Decora faceplate, physically reject 110V vertical-blade plugs, and
-rely on the panel/inlet 30mA breaker for leakage protection.
+They mount directly into the existing rectangular US wall box (including
+shallow marine boxes where 30.5 mm European socket bodies may be too deep),
+reuse the existing Decora faceplate, keep **2 outlets per box**, physically
+reject 110V vertical-blade plugs, and rely on the panel/inlet 30mA breaker for
+leakage protection (trade-off: requires US import and plug adapters for EU
+appliances).
 
-#### Option 2 — French 2P+T Outlet in US Box (Legrand Arteor)
+#### Option 5 — French 2P+T Outlet in US Box (Legrand Arteor)
 
 Keep the existing US wall box and install Legrand's US-box modular **Arteor**
 assembly:
@@ -156,10 +281,10 @@ assembly:
 
 > [!NOTE] **Box Depth & Cover-Plate Sourcing Check:** Legrand recommends a **48
 > mm deep** US box (35 mm minimum) to clear the body and wiring of the 16A
-> `572021` socket comfortably. Measure Seagram's existing wall box depth before
-> ordering. Also note that `575230` is an international Arteor [SKU](#sku) not
-> stocked on mainstream French retail websites and typically requires special
-> ordering through a Legrand distributor (e.g., Rexel or Sonepar).
+> `572021` socket comfortably. Also note that `575230` is an international
+> Arteor [SKU](#sku) not stocked on mainstream French retail websites and
+> typically requires special ordering through a Legrand distributor (e.g.,
+> Rexel or Sonepar).
 
 ---
 
@@ -339,10 +464,17 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 
 | Component | Part / Reference | Supplier (Country) | Verified Availability & Price | Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **Legrand Arteor US Support Frame** *(Opt. 2)* | `576040` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€3.40 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€2.80 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664429-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/frame-3-modules-fixation-a-vis-2-x4-us-italie-n-f-b-674654) |
-| **Legrand Arteor French [2P+T](#2pt) 16A Socket** *(Opt. 2)* | `572021` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€8.22 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€8.20 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664216-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/prise-de-courant-2p-t-10-16a-a-eclipses-arteor-carre-blanc-674442) |
-| **Legrand Arteor 2-Mod US Cover Plate** *(Opt. 2)* | `575230` ([EAN](#ean) `3245065752304`) | B2B Wholesalers (Rexel / Sonepar FR) | **Not stocked** on public FR retail shops checked; special order required (~€2–€6 [HT](#ht-and-ttc) indicative) | Order via local Rexel / Sonepar counter |
-| **Leviton Decora 250V [NEMA](#nema) 6-15R / 6-20R** *(Opt. 1)* | `16662-W` / `16462-W` | US Electrical Suppliers | **Not stocked** on mainstream FR/EU retail sites; requires US import | US import only |
+| **BTicino Livinglight 3-Mod 83.5 mm Frame** *(Opt. 3)* | `LN4703` | Elettronew (IT/FR) / Confort-Electrique (FR) | **In stock** — €1.86 [TTC](#ht-and-ttc) (Elettronew) / €5.49 [TTC](#ht-and-ttc) (FR) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) / [Confort-Electrique](https://www.confort-electrique.fr/support-vis-modules-bticino-living-light-p-13036.html) |
+| **BTicino Livinglight 3-Mod White Plate** *(Opt. 3)* | `LNA4803BI` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €5.28 [TTC](#ht-and-ttc) (Elettronew) / €5.24 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Liberotech](https://www.liberotech.fr/fr/plaque-rectangulaire-3-modules-blanc-lna4803bi.html) |
+| **BTicino Livinglight [Schuko](#schuko-type-f) 16A Socket (Screw)** *(Opt. 3)* | `N4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-light/bticino-livinglight-prise-schuko-n4140-1381.html) |
+| **BTicino Livinglight Flat [Schuko](#schuko-type-f)+IT 16A Socket** *(Opt. 3 alt)* | `N4140/16F` | Liberotech (FR) | **In stock** — €21.49 [TTC](#ht-and-ttc) | [Liberotech](https://www.liberotech.fr/fr/bticino-n4140-16f-prise-flat-standard-allemand-italien-schuko-livino-light-blanc.html) |
+| **BTicino Livinglight 1-Mod White Blank** *(Opt. 3)* | `N4950` | Elettronew (IT/FR) / TeamElek (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.13 [TTC](#ht-and-ttc) (TeamElek) | [Elettronew](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) / [TeamElek](https://www.teamelek.com/obturateur-simple-livinglight-blanc-1-module-n4950-8012199050973-bticino.html) |
+| **BTicino Livinglight French [2P+T](#2pt) Socket (Screw)** *(Opt. 3 alt)* | `N4142` | MaterielElectrique (FR) | **Sold out** (€6.12 [TTC](#ht-and-ttc) when in stock) — check Rexel / Yesss / Cebeo | [MaterielElectrique](https://www.materielelectrique.com/prise-250v-connexion-livinglight-blanc-p-207092.html) |
+| **Legrand Batibox + Dooxie / Céliane** *(Opt. 1 & 2)* | 1- or 2-gang French boxes & sockets | Leroy Merlin / Castorama / Bricoman (FR) | Widely stocked off the shelf across France | Local French DIY stores |
+| **Legrand Arteor US Support Frame** *(Opt. 5)* | `576040` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€3.40 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€2.80 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664429-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/frame-3-modules-fixation-a-vis-2-x4-us-italie-n-f-b-674654) |
+| **Legrand Arteor French [2P+T](#2pt) 16A Socket** *(Opt. 5)* | `572021` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€8.22 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€8.20 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664216-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/prise-de-courant-2p-t-10-16a-a-eclipses-arteor-carre-blanc-674442) |
+| **Legrand Arteor 2-Mod US Cover Plate** *(Opt. 5)* | `575230` ([EAN](#ean) `3245065752304`) | B2B Wholesalers (Rexel / Sonepar FR) | **Not stocked** on public FR retail shops checked; special order required (~€2–€6 [HT](#ht-and-ttc) indicative) | Order via local Rexel / Sonepar counter |
+| **Leviton Decora 250V [NEMA](#nema) 6-15R / 6-20R** *(Opt. 4)* | `16662-W` / `16462-W` | US Electrical Suppliers | **Not stocked** on mainstream FR/EU retail sites; requires US import | US import only |
 
 ### Alternative True 2-Pole Breaker Components
 
@@ -380,10 +512,11 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
   [AC](#ac-and-dc) models (`8134` / `8166` / `8167`), install them on the
   [AC](#ac-and-dc) panel, and replace the 120V reverse-polarity lamp with a
   230V-rated equivalent.
-* [ ] Measure existing US wall box depth (48 mm recommended for Legrand Arteor
-  `572021`) and replace all 125V Leviton outlets / dead [GFCIs](#gfci) with
-  either 250V Leviton [NEMA](#nema) 6-15R (`16662-W`) / 6-20R (`16462-W`) or
-  Legrand Arteor French [2P+T](#2pt) outlets.
+* [ ] Measure actual US blue box depth and inner width on board (≥ 42 mm depth
+  and ≥ 46 mm inner width required for BTicino Livinglight Option 3; use
+  Leviton 250V Option 4 if boxes are shallow) and replace all 125V Leviton
+  outlets / [GFCIs](#gfci) (pigtailing 12 [AWG](#awg) / parallel branches via
+  WAGO `221-413` + 2.5 mm² ferrules where needed).
 * [ ] Energize each line individually (after verifying shore polarity) and
   press the **Test** button on both Siemens `5SV1` [RCBOs](#rcbo) to confirm
   immediate 30mA trip operation.
@@ -426,6 +559,13 @@ ft (3 m) of the shore-power inlet and UL 489 branch-circuit breakers.
 * **DC (Direct Current):** Unidirectional battery-bank power used for onboard
   yacht systems (typically 12V or 24V DC).
 
+### AWG
+
+**American Wire Gauge** — North American conductor cross-section standard used
+in US-wired boats: **14 AWG ≈ 2.08 mm²** (fits 2.5 mm² European socket screw
+terminals directly with ferrules) and **12 AWG ≈ 3.31 mm²** (exceeds 2.5 mm²
+socket terminals; pigtail via WAGO `221` lever connectors).
+
 ### B-Curve and C-Curve
 
 Miniature circuit breaker magnetic instantaneous tripping curves defined by IEC
@@ -437,6 +577,13 @@ Miniature circuit breaker magnetic instantaneous tripping curves defined by IEC
 * **C-Curve (e.g., `C16`):** Trips magnetically at **5–10×** rated current
   ($I_n$, i.e., 80–160 A for a 16A breaker). Better tolerates startup inrush
   from battery chargers, water heaters, compressors, and motors.
+
+### CEE 7/7
+
+The standard modern European grounded **hybrid plug** fitted to virtually all
+French and EU grounded appliances. It incorporates both a female receptacle for
+the French Type E earth pin and side grounding clips for German/European Schuko
+(Type F) sockets, so it mates safely with both socket standards.
 
 ### DIN Rail
 
@@ -547,6 +694,14 @@ Breaker; French: *interrupteur différentiel*; German: *FI-Schalter*). Detects
 earth-leakage current imbalances (e.g., 30mA) between Live and Neutral to
 prevent electrocution, but provides **no** overcurrent or short-circuit
 protection on its own.
+
+### Schuko (Type F)
+
+German *Schutzkontakt* 230V / 16A grounded wall socket standard (**Type F**)
+using top-and-bottom side grounding clips instead of a protruding earth pin.
+Widely used across Europe (Germany, Italy, Spain, Netherlands, Greece) and
+fully compatible with modern French/EU [CEE 7/7](#cee-77) grounded plugs and
+2-pin Europlugs.
 
 ### SKU
 
