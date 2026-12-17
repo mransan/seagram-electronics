@@ -219,19 +219,21 @@ stranded marine cable)*:
   terminals):** Only required if using vintage pre-1990s French-only plugs
   without side earth clips; less commonly stocked online.
 
-**Complete 4-Part Kit (1 EU Outlet per US Blue Box, ~€29 TTC on
-Elettronew.com/fr):**
+**Complete 4-Part Kit (1 EU Outlet per US Blue Box — Single Cart, ~€29.03
+[TTC](#ht-and-ttc)):**
 
-* **Support Frame (83.5 mm, 3 modules):** BTicino `LN4703`.
-* **Cover Plate (White, 3 modules, 120 × 86 mm):** BTicino `LNA4803BI`.
-* **230V Socket (2 modules, screw terminals):** BTicino `N4140` (or `N4140/16F`
-  flat-retracting Schuko+Italian 16A, or `N4142` French earth-pin).
-* **Blank Filler (1 module, White):** BTicino `N4950` *(fills the 3rd slot; can
-  alternatively hold a 1-module 16A switch such as `N4001`)*.
-* **Centered 2-Module Alternative (no blank module):** BTicino `LN4719`
-  (centered 2-module 83.5 mm frame) + `LNA4819BI` (white cover plate with a
-  single centered 2-module window) — symmetrical single-socket look, though
-  less commonly stocked than `LN4703` + `LNA4803BI` + `N4950`.
+| Part | BTicino Ref | Role | Verified Stock & Price | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
+| **Cover Plate (White)** | `LNA4803BI` | 3-module square plate (120 × 86 mm) | **In stock** — €5.28 / €5.24 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Liberotech.fr](https://www.liberotech.fr/fr/plaque-rectangulaire-3-modules-blanc-lna4803bi.html) |
+| **230V Socket (2 mod)** | `N4140` | [Schuko](#schuko-type-f) 16A 250V, **screw terminals** | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-livinglight-prise-schuko-n4140-1381.html) |
+| **Flat 230V Socket (2 mod, alt)** | `N4140/16F` | Flush-retracting [Schuko](#schuko-type-f) + IT 16A | **In stock** — €21.49 [TTC](#ht-and-ttc) | [Liberotech.fr](https://www.liberotech.fr/fr/bticino-n4140-16f-prise-flat-standard-allemand-italien-schuko-livino-light-blanc.html) |
+| **Blank Filler (1 mod)** | `N4950` | Fills the 3rd module slot (white) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) |
+
+* **3rd-Module Options:** Instead of the `N4950` blank filler, the 3rd slot can
+  hold a 1-module 16A switch (e.g., `N4001`), or you can use the **centered
+  2-module** frame (`LN4719`) + centered cover plate (`LNA4819BI`) with no
+  blank module (less commonly stocked than `LN4703` + `LNA4803BI` + `N4950`).
 
 > [!TIP] **Pre-Order & Marine Wiring Checks for Option 3:** 1. **Test-fit one
 > box first:** Pull one Leviton outlet and confirm the blue box inner narrow
