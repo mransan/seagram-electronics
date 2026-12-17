@@ -47,6 +47,12 @@ electronics for the Seagram sailing yacht.
       water tank level sender integration with HALMET's 10 mA constant-current
       source (CCS), Seagram 1.5" NPT tank sourcing/mounting options, US vs. EU
       resistance standards, and wire-run voltage drop analysis.
+  - [`ac-110v-to-220v-conversion`](docs/ac-110v-to-220v-conversion.md): Seagram
+    AC shore-power conversion from US 110V (2× 30A) to European 220V–230V (2×
+    16A Marinco, no transformer), covering Blue Sea Systems 230V panel LEDs,
+    wall outlet options (Leviton 250V vs. Legrand Arteor French 2P+T), the SVB
+    Marine IP65 box (`52910`) with dual Siemens `5SV1` 16A 30mA Type A RCBOs,
+    and verified French/EU supplier sourcing.
   - [`esp32-n2k-wifi-gateway`](docs/esp32-n2k-wifi-gateway.md): DIY ESP32 NMEA
     2000 to Wi-Fi/Ethernet gateway specification (alternative to YDWG-02), with
     I2C environmental/motion and 1-Wire engine monitoring sensors across
