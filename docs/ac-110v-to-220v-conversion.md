@@ -134,11 +134,12 @@ and causing the resistors to overheat and smoke.
 
 ### Current Setup (110V US-Wired Boat)
 
-* Seagram uses standard rectangular US single-gang blue PVC electrical wall
-  boxes (~57 × 95 mm cutout, 83.34 mm screw spacing; **exact box depth still to
-  be measured on board**, as US blue boxes range from ~32 mm shallow boxes to
-  ~70–92 mm standard boxes) fitted with standard 125V Leviton outlets wired in
-  parallel, including [GFCI](#gfci) receptacles with **Test/Reset** buttons.
+* Seagram uses **Carlon `B114R-UPC`** rectangular US single-gang old-work blue
+  PVC electrical wall boxes (`14 cu. in.`, `57 × 92 mm` cutout, `83.34 mm`
+  screw spacing, measured **`69.5 mm` depth in the center** tapering to **`40
+  mm` at the corners** due to diagonal internal tabs) fitted with standard 125V
+  Leviton outlets wired in parallel, including [GFCI](#gfci) receptacles with
+  **Test/Reset** buttons.
 * When downstream outlets are wired to the [GFCI](#gfci)'s `LOAD` terminals,
   they share its ground-fault protection; when wired in true parallel via the
   `LINE` terminals, they operate independently.
