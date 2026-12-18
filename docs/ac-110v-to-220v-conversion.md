@@ -457,13 +457,13 @@ lines:
 **Complete Part List — Option 3 / Selected Setup (2 Lines, Verified EU Stock
 2026-12-18):**
 
-* *Estimated expansion cost (excl. SVB `52910` box & shipping):* **~€56–€64
-  [TTC](#ht-and-ttc)** for Line 2 (Siemens `5SV1` + Spelsberg `M20` glands can
-  ship in one Elektro-Wandelt cart).
+* *Estimated total (excl. shipping):* **~€152–€164 [TTC](#ht-and-ttc)**
+  complete (~€100 for SVB `52910` + ~€52–€64 for Line 2; Siemens `5SV1` +
+  Spelsberg `M20` glands can ship in one Elektro-Wandelt cart).
 
 | Qty | Component | Model / Reference | Supplier (FR/EU) | Verified Stock & Unit Price | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1×** | **[IP65](#ip65-and-ip68) Shore-Power Box + Line 1 [RCBO](#rcbo) & 2 Glands** | SVB Marine Art. `52910` (pre-installed 1× Siemens `5SV1`) | SVB Marine (DE/EU) | Valid catalog [SKU](#sku); verify stock in browser (automated HTTP 403) | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
+| **1×** | **[IP65](#ip65-and-ip68) Shore-Power Box + Line 1 [RCBO](#rcbo) & 2 Glands** | SVB Marine Art. `52910` (pre-installed 1× Siemens `5SV1`) | SVB Marine (DE/EU) | ~€100 [TTC](#ht-and-ttc) *(user-verified; automated HTTP 403)* | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
 | **1×** | **Line 2 [RCBO](#rcbo) ([1P+N](#1pn-and-2p), 16A, 30mA, [Type A](#type-a), 1 mod)** | Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) | Elektro-Wandelt (DE) / Elektrobode (NL) | **In stock** — €46.88 (B16 DE) / €53.98 (C16 DE) / €52.87 (B16 NL) | [Elektro-Wandelt B16](https://www.elektro-wandelt.de/Siemens-5SV1316-6KK16-FI-LS-Schalter-6kA-TypA-30mA-B16.html) / [Elektro-Wandelt C16](https://www.elektro-wandelt.de/Siemens-5SV1316-7KK16-FI-LS-Schalter-6kA-TypA-30mA-C16.html) |
 | **2×** | **[IP68](#ip65-and-ip68) Cable Glands for Line 2** *(match cable OD)* | Spelsberg `KVR M20-MGM` (6–12 mm, + locknut) or GoTronic `PG16` (10–14 mm) | Elektro-Wandelt (DE) / GoTronic (FR) | **In stock** — €4.08 ea (`M20` DE) / €1.60 ea (`PG16` FR) | [Elektro-Wandelt M20](https://www.elektro-wandelt.de/Spelsberg-KVR-M20-MGM-Kabelverschraubung-22742001.html) / [GoTronic PG16](https://www.gotronic.fr/art-presse-etoupe-pg16-6375.htm) |
 | **1×** | **2.5 mm² Insulated Wire Ferrules (×30)** | GoTronic `EC250` | GoTronic (FR) | **In stock** — €1.45 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-30-embouts-2-50mm-ec250-14998.htm) |
@@ -591,7 +591,7 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **Marinco 16A 230V Shore Inlet (variants)** | Marinco 16A range | AD Nautic (FR) | **In stock** — from €23.90 / €34.90+ [TTC](#ht-and-ttc) | [AD Nautic](https://www.ad-nautic.com/prises-de-bord-16a-marinco-conf-l43149-1.html) |
 | **Blue Sea 230V [AC](#ac-and-dc) [LED](#led) — Red** *(spares)* | Blue Sea `8166` | AMZ eShop (EU) | **In stock** — €4.29 | [AMZ eShop (8166)](https://www.amz-eshop.com/en/indicator-light-led-230v-ac-230vled-red-8166.html) |
 | **Blue Sea 230V [AC](#ac-and-dc) [LED](#led) — Green** *(spares)* | Blue Sea `8134` | AMZ eShop (EU) / ASAP Supplies (UK) | **In stock** — €4.29 (EU) / £5.14 (UK) | [AMZ eShop (8134)](https://www.amz-eshop.com/en/indicator-light-led-230v-ac-230vled-green-8134.html) / [ASAP](https://www.asap-supplies.com/products/blue-sea-green-led-indicator-lamp-230v-ac-8-28134) |
-| **SVB [IP65](#ip65-and-ip68) Shore-Power Box** | SVB Art. `52910` | SVB Marine (DE/EU) | Catalog item valid; SVB blocks automated HTTP checks (403) — verify stock in browser | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
+| **SVB [IP65](#ip65-and-ip68) Shore-Power Box** | SVB Art. `52910` | SVB Marine (DE/EU) | ~€100 [TTC](#ht-and-ttc) *(user-verified; SVB blocks automated HTTP checks with 403)* | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
 | **Siemens [1P+N](#1pn-and-2p) 16A [B-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo)** | `5SV1316-6KK16` | Elektro-Wandelt (DE) / Elektrobode (NL) | **In stock** — €46.88 (DE) / €52.87 (NL) | [Elektro-Wandelt](https://www.elektro-wandelt.de/Siemens-5SV1316-6KK16-FI-LS-Schalter-6kA-TypA-30mA-B16.html) / [Elektrobode](https://www.elektrobode.nl/products/siemens-5sv1316-aardlekautomaat-2p-16a-0-03ma-b-5sv1316-6kk16-5sv13166kk16) |
 | **Siemens [1P+N](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo)** *(alt)* | `5SV1316-7KK16` | Elektro-Wandelt (DE) | **In stock** — €53.98 | [Elektro-Wandelt](https://www.elektro-wandelt.de/Siemens-5SV1316-7KK16-FI-LS-Schalter-6kA-TypA-30mA-C16.html) |
 | **[IP68](#ip65-and-ip68) Cable Gland ([`PG16`](#pg16-and-m20), 10–14 mm)** | GoTronic `PG16` | GoTronic (FR) | **In stock** — €1.60 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-presse-etoupe-pg16-6375.htm) |
