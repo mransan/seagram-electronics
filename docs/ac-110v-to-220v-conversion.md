@@ -381,19 +381,21 @@ inside a 12-module [IP65](#ip65-and-ip68) box:
 
 Use compact 2-module **true [2P](#1pn-and-2p)** (2 protected poles) 16A 30mA
 [Type A](#type-a) [RCBOs](#rcbo) ([IEC 61009-1](#iec-60947-2-and-iec-61009-1))
-inside a 6- or 8-module [IP65](#ip65-and-ip68) enclosure:
+inside a 6- or 8-module [IP65](#ip65-and-ip68) enclosure. Two clear sub-options
+cover whether the `TEST` button must work on 110V:
 
-* **Full 110V-Testable True [2P](#1pn-and-2p) [RCBOs](#rcbo) (Official ABB
-  catalog `2CSC422004B0203.pdf`, p. 9 — `TEST` button rated `110...253 V`,
-  50/60 Hz, 2.8 Nm bi-directional terminals):**
-  * **ABB `DS202C C16 A30`** (`2CSR252140R1164`, 6 kA, 2 protected poles,
-    [C-curve](#b-curve-and-c-curve), 16A, 30mA [Type A](#type-a), 2 modules).
-  * **ABB `DS202C M C16 A30`** (`2CSR272140R1164`, 10 kA, same specs).
-* **Budget True [2P](#1pn-and-2p) Alternative (230V-testable):** **ABB `DS202CR
-  C16 A30`** (6 kA, 2 protected poles, [C-curve](#b-curve-and-c-curve), 16A,
-  30mA [Type A](#type-a), 2 modules) — ~4× cheaper in Europe, real 30mA
-  tripping still works on 110V, but its 30mA `TEST` button requires ≥ 150 V
-  (`150...254 V`).
+* **Sub-option 2A — 110V `TEST` Supported (ABB):** **ABB `DS202C C16 A30`**
+  (`2CSR252140R1164`, 6 kA, 2 protected poles, [C-curve](#b-curve-and-c-curve),
+  16A, 30mA [Type A](#type-a), 2 modules). Official ABB catalog
+  `2CSC422004B0203.pdf` (p. 9) specifies **`110...253 V` `TEST` button**, 50/60
+  Hz, and 2.8 Nm bi-directional terminals.
+* **Sub-option 2B — 230V-Only `TEST`, Much Cheaper (Schneider Electric):**
+  **Schneider Electric Acti9 iC60 [RCBO](#rcbo) `A9D27216`** (10 kA, 2
+  protected poles, [C-curve](#b-curve-and-c-curve), 16A, 30mA [Type
+  A](#type-a)-SI super-immunized against charger/inverter nuisance tripping, 2
+  modules / 36 mm, top/bottom tunnel terminals). Widely stocked across Europe
+  at ~1/3 the price of ABB `DS202C`; voltage-independent 30mA tripping, rated
+  220–240V 50 Hz (test periodically on 230V shore power).
 * *(Note on Hager `ADA516D`: Although 2 modules wide, Hager's datasheet lists
   `ADA516D` as **[`1P+N`](#1pn-and-2p)** with only 1 protected pole and
   [B-curve](#b-curve-and-c-curve) — not true [2P](#1pn-and-2p) overcurrent
@@ -401,20 +403,20 @@ inside a 6- or 8-module [IP65](#ip65-and-ip68) enclosure:
 
 **Complete Part List — Alternative 2 (2 Lines, Verified EU Stock 2026-12-18):**
 
-* *Estimated total (excl. shipping):* **~€215 [TTC](#ht-and-ttc)** with
-  `DS202CR` (true [2P](#1pn-and-2p), 150V test), or **~€771
-  [TTC](#ht-and-ttc)** with `DS202C` (true [2P](#1pn-and-2p), **110V test**) /
-  **~€827 [TTC](#ht-and-ttc)** with 10 kA `DS202C M`.
+* *Estimated total (excl. shipping):* **~€771 [TTC](#ht-and-ttc)** for
+  **Sub-option 2A** (ABB `DS202C`, 110V `TEST`: **Yes**) or **~€293
+  [TTC](#ht-and-ttc)** for **Sub-option 2B** (Schneider `A9D27216`, 110V
+  `TEST`: **No**, saves ~€478 [TTC](#ht-and-ttc); both the [RCBOs](#rcbo) and
+  Plexo³ box ship from Blanc Habitat).
 
-| Qty | Component | Model / Reference | Supplier (FR/EU) | Verified Stock & Unit Price | Link |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **2×** | **True [2P](#1pn-and-2p) [RCBO](#rcbo) (110–253 V `TEST`, 6 kA)** | ABB `DS202C C16 A30` (`2CSR252140R1164`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
-| **2×** | **True [2P](#1pn-and-2p) [RCBO](#rcbo) (110–253 V `TEST`, 10 kA)** *(alt)* | ABB `DS202C M C16 A30` (`2CSR272140R1164`) | Blanc Habitat (FR) | **In stock** — €395.25 [TTC](#ht-and-ttc) (€329.38 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254572-disj-diff-ds202cm-2p-10ka-c-16a-30ma-type-a-2csr272140r1164-abb-472453) |
-| **2×** | **True [2P](#1pn-and-2p) [RCBO](#rcbo) (budget, ≥ 150 V `TEST`, 6 kA)** *(alt)* | ABB `DS202CR C16 A30` (2P, C16, Type A) | Elettronew (IT/FR) | **In stock** — €89.30 [TTC](#ht-and-ttc) (€73.20 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/interrupteurs-magnetothermique-differentiels-abb/magnetothermique-differentiel-abb-16a-2p-30ma-a-6ka-ds202crc16a30-40843.html) |
-| **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (6 mod, compact)** | Legrand Plexo³ `001906` (or Hensel `KV 9106`) | Blanc Habitat (FR) / Elektro-Wandelt (DE) | **In stock** — €31.22 [TTC](#ht-and-ttc) (FR) / €37.58 (DE) | [Blanc Habitat](https://www.blanc-habitat.com/legrand/197568-coffret-plexo3-ip65-6-modules-legrand-001906) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Hensel-KV-9106-KV-90-Automatengehaeuse-6-Teilungseinheiten-6x18-mm-IP-65.html) |
-| **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (8/9 mod, roomy)** *(alt)* | ABB Mistral65H `1SLM006501A2211` (or Hensel `KV 9109`) | Blanc Habitat (FR) / Elektro-Wandelt (DE) | **In stock** — €83.00 [TTC](#ht-and-ttc) (FR) / €46.18 (DE) | [Blanc Habitat](https://www.blanc-habitat.com/abb/563429-coffret-etanche-mistral65h-1-rangee-8-modules-porte-transparente-1slm006501a2211-abb-l629976) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Hensel-KV-9109-KV-90-Automatengehaeuse-9-Teilungseinheiten-9x18-mm-IP-65.html) |
-| **4×** | **[IP68](#ip65-and-ip68) Cable Glands ([`M20`](#pg16-and-m20), 6–12 mm, + locknuts)** | IMO `SCGM20G` (×10 pack) or Spelsberg `KVR M20-MGM` | Achat-Electrique (FR) / Elektro-Wandelt (DE) | **In stock** — €4.00/pack of 10 (FR) / €4.08 ea (DE) | [Achat-Electrique](https://www.achat-electrique.com/fr/4906-lot-de-10x-presse-etoupe-m20-standard-pour-cables-o-6-a-12mm-filetage-iso-etanche-ip68.html) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Spelsberg-KVR-M20-MGM-Kabelverschraubung-22742001.html) |
-| **1×** | **2.5 mm² Insulated Wire Ferrules (×30)** | GoTronic `EC250` | GoTronic (FR) | **In stock** — €1.45 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-30-embouts-2-50mm-ec250-14998.htm) |
+| Qty | Component | Model / Reference | 110V `TEST` | Supplier (FR/EU) | Verified Stock & Unit Price | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **2×** | **Sub-option 2A: True [2P](#1pn-and-2p) [RCBO](#rcbo) (6 kA, C16, [Type A](#type-a))** | ABB `DS202C C16 A30` (`2CSR252140R1164`) | **Yes** (`110–253 V`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
+| **2×** | **Sub-option 2B: True [2P](#1pn-and-2p) [RCBO](#rcbo) (10 kA, C16, [Type A](#type-a)-SI)** | Schneider Acti9 iC60 `A9D27216` | **No** *(230V only)* | Blanc Habitat (FR) | **In stock** — €127.92 [TTC](#ht-and-ttc) (€106.60 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/schneider/426100-acti9-ic60-rcbo-disjoncteur-differentiel-2p-16a-30ma-c-10ka-typeasi-schneider-a9d27216) |
+| **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (6 mod, compact)** | Legrand Plexo³ `001906` (or Hensel `KV 9106`) | — | Blanc Habitat (FR) / Elektro-Wandelt (DE) | **In stock** — €31.22 [TTC](#ht-and-ttc) (FR) / €37.58 (DE) | [Blanc Habitat](https://www.blanc-habitat.com/legrand/197568-coffret-plexo3-ip65-6-modules-legrand-001906) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Hensel-KV-9106-KV-90-Automatengehaeuse-6-Teilungseinheiten-6x18-mm-IP-65.html) |
+| **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (8/9 mod, roomy)** *(alt)* | ABB Mistral65H `1SLM006501A2211` (or Hensel `KV 9109`) | — | Blanc Habitat (FR) / Elektro-Wandelt (DE) | **In stock** — €83.00 [TTC](#ht-and-ttc) (FR) / €46.18 (DE) | [Blanc Habitat](https://www.blanc-habitat.com/abb/563429-coffret-etanche-mistral65h-1-rangee-8-modules-porte-transparente-1slm006501a2211-abb-l629976) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Hensel-KV-9109-KV-90-Automatengehaeuse-9-Teilungseinheiten-9x18-mm-IP-65.html) |
+| **4×** | **[IP68](#ip65-and-ip68) Cable Glands ([`M20`](#pg16-and-m20), 6–12 mm, + locknuts)** | IMO `SCGM20G` (×10 pack) or Spelsberg `KVR M20-MGM` | — | Achat-Electrique (FR) / Elektro-Wandelt (DE) | **In stock** — €4.00/pack of 10 (FR) / €4.08 ea (DE) | [Achat-Electrique](https://www.achat-electrique.com/fr/4906-lot-de-10x-presse-etoupe-m20-standard-pour-cables-o-6-a-12mm-filetage-iso-etanche-ip68.html) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Spelsberg-KVR-M20-MGM-Kabelverschraubung-22742001.html) |
+| **1×** | **2.5 mm² Insulated Wire Ferrules (×30)** | GoTronic `EC250` | — | GoTronic (FR) | **In stock** — €1.45 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-30-embouts-2-50mm-ec250-14998.htm) |
 
 *(Note: Pop out the pre-mounted pierceable membranes on the Legrand Plexo³
 `001906` box and fit the 4× [IP68](#ip65-and-ip68) [`M20`](#pg16-and-m20)
@@ -516,16 +518,16 @@ flowchart LR
 
 Seagram carries a portable 110V Honda inverter generator (for occasional
 emergency battery charging at anchor). All evaluated [RCDs](#rcd) and
-[RCBOs](#rcbo) (**Siemens `5SV1`**, **ABB `DS202C M`**, **ABB `F202`**, and
-**Schneider `A9R21225`**) are **voltage-independent (electromechanical)** and
-rated for **50/60 Hz**, so **real 30mA earth-fault tripping still works on
-110V–120V / 60 Hz**.
+[RCBOs](#rcbo) (**Siemens `5SV1`**, **ABB `DS202C`**, **Schneider `A9D27216`**,
+**ABB `F202`**, and **Schneider `A9R21225`**) are **voltage-independent
+(electromechanical)**, so **real 30mA earth-fault tripping still works on
+110V–120V**.
 
 | Device | Real 30mA Trip @ 120V / 60 Hz | `TEST` Button @ 120V (Datasheet) |
 | :--- | :--- | :--- |
 | **Siemens `5SV1316-6KK16` / `7KK16`** *(Option 3)* | **Yes** (voltage-independent, 50/60 Hz) | **No** — min test voltage **195 V** (test periodically on 230V shore power) |
-| **ABB `DS202C` / `DS202C M C16 A30`** *(Alt. 2)* | **Yes** (voltage-independent, 50/60 Hz) | **Yes** — official ABB catalog `2CSC422004B0203.pdf` p. 9: **`110...253 V`** |
-| **ABB `DS202CR C16 A30`** *(Alt. 2 budget)* | **Yes** (voltage-independent, 50/60 Hz) | **No** — min test voltage **150 V** (`150...254 V`) |
+| **ABB `DS202C C16 A30`** *(Alt. 2A)* | **Yes** (voltage-independent, 50/60 Hz) | **Yes** — official ABB catalog `2CSC422004B0203.pdf` p. 9: **`110...253 V`** |
+| **Schneider Acti9 iC60 `A9D27216`** *(Alt. 2B)* | **Yes** (voltage-independent; rated 50 Hz) | **No** — 230V test circuit (test periodically on 230V shore power) |
 | **ABB `F202 A-25/0.03`** / **Schneider `A9R21225`** *(Alt. 1)* | **Yes** (voltage-independent, 50/60 Hz) | **Not guaranteed** on standard 230V SKUs *(ABB offers a `110V` variant `2CSF202199R1250`)* |
 
 Key safety rules when running the 110V Honda generator at anchor:
@@ -622,9 +624,8 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **Schneider Multi9 [2P](#1pn-and-2p) [UL 489](#ul-489) 15A [C-Curve](#b-curve-and-c-curve) [MCB](#mcb)** *(Alt. 1)* | `C60BP` 15A (`M9F42215`) | Blanc Habitat (FR) | **In stock** — €187.17 [TTC](#ht-and-ttc) (€155.98 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/schneider/434655-multi9-c60-disjoncteur-2p-courbe-c-15a-10ka-480y-277v-ul489-schneider-m9f42215) |
 | **ABB [2P](#1pn-and-2p) 25A 30mA [Type A](#type-a) [RCD](#rcd)** *(Alt. 1)* | `F202 A-25/0.03` (`2CSF202101R1250`) | Elektro-Wandelt (DE) / Blanc Habitat (FR) | **In stock** — €32.48 (DE) / €98.58 [TTC](#ht-and-ttc) (FR) | [Elektro-Wandelt](https://www.elektro-wandelt.de/ABB-2CSF202101R1250-FI-Schutzschalter-2P-Typ-A-25A-30mA.html) / [Blanc Habitat](https://www.blanc-habitat.com/abb/254673-inter-dif-f202-2p-25a-30ma-type-a-2csf202101r1250-abb-440141) |
 | **Schneider Acti9 iID [2P](#1pn-and-2p) 25A 30mA [Type A](#type-a) [RCD](#rcd)** *(Alt. 1)* | `A9R21225` | Achat-Electrique (FR) | **Out of stock** (`Rupture`, €50.58 [TTC](#ht-and-ttc)) — check Rexel / Sonepar / RS France | [Achat-Electrique](https://www.achat-electrique.com/fr/10467-interrupteur-differentiel-bipolaire-2p-25a-30ma-type-a-acti9-iid-a9r21225.html) |
-| **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (6 kA, 110V test)** *(Alt. 2)* | `DS202C C16 A30` (`2CSR252140R1164`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
-| **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (10 kA, 110V test)** *(Alt. 2)* | `DS202C M C16 A30` (`2CSR272140R1164`) | Blanc Habitat (FR) | **In stock** — €395.25 [TTC](#ht-and-ttc) (€329.38 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254572-disj-diff-ds202cm-2p-10ka-c-16a-30ma-type-a-2csr272140r1164-abb-472453) |
-| **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (6 kA, ≥ 150V test)** *(Alt. 2 budget)* | `DS202CR C16 A30` | Elettronew (IT/FR) | **In stock** — €89.30 [TTC](#ht-and-ttc) (€73.20 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/interrupteurs-magnetothermique-differentiels-abb/magnetothermique-differentiel-abb-16a-2p-30ma-a-6ka-ds202crc16a30-40843.html) |
+| **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (110V `TEST`: Yes)** *(Alt. 2A)* | `DS202C C16 A30` (`2CSR252140R1164`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
+| **Schneider True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a)-SI [RCBO](#rcbo) (110V `TEST`: No)** *(Alt. 2B)* | Acti9 iC60 `A9D27216` | Blanc Habitat (FR) | **In stock** — €127.92 [TTC](#ht-and-ttc) (€106.60 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/schneider/426100-acti9-ic60-rcbo-disjoncteur-differentiel-2p-16a-30ma-c-10ka-typeasi-schneider-a9d27216) |
 
 ---
 
