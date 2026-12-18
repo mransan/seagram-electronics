@@ -125,15 +125,17 @@ and causing the resistors to overheat and smoke.
 
 ### Why a Standard 1-Gang French Box Does Not Directly Fit
 
-Replacing a US single-gang blue box directly with a standard **1-gang** French
-round flush-mounting box (*boîte d'encastrement cloison sèche*, Ø 67 mm) runs
-into a cutout geometry mismatch:
+Seagram's existing wall outlets are mounted in **Carlon `B114R-UPC`** 1-gang
+old-work PVC blue boxes (`14 cu. in.`, cutout `57 × 92 mm`, `69.5 mm` center
+depth tapering to `40 mm` at the corners behind diagonal tabs). Replacing one
+directly with a standard **1-gang** French round flush-mounting box (*boîte
+d'encastrement cloison sèche*, Ø 67 mm) runs into a cutout geometry mismatch:
 
-| Dimension | Existing US Blue Box | 1-Gang French Box (Ø 67 mm) | Result |
+| Dimension | Existing Box (Carlon `B114R-UPC`) | 1-Gang French Box (Ø 67 mm) | Result |
 | :--- | :--- | :--- | :--- |
-| **Cutout width** | **~57–58 mm** | **67 mm** | Must **enlarge** width (+5 mm per side) |
-| **Cutout height** | **~92–95 mm** | **67 mm** | Old hole is **25–28 mm too tall** |
-| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **~82–85 × 85–90 mm** (Dooxie/Céliane) | **Plate will not cover the US cutout** (~5 mm open gap top & bottom) |
+| **Cutout width** | **57 mm** (`2-1/4"`) | **67 mm** | Must **enlarge** width (+5 mm per side) |
+| **Cutout height** | **92 mm** (`3-5/8"`) | **67 mm** | Old hole is **25 mm too tall** |
+| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **~82–85 × 85–90 mm** (Dooxie/Céliane) | **Plate will not cover the US cutout** (~4–5 mm open gap top & bottom) |
 
 A 1-gang French flush box therefore requires both widening the cutout and
 patching the leftover top/bottom height unless paired with a backing bezel
@@ -148,7 +150,7 @@ shore-power inlet box for ground-fault protection:
 | :--- | :--- | :--- | :--- | :--- |
 | **Option 1: Vertical 2-Gang French Box** | Enlarge cutout only (67 × 138 mm; zero patching) | French [2P+T](#2pt) (Type E) | 2 (or 1 + USB) | Off-the-shelf at every FR DIY store (Leroy Merlin / Castorama) |
 | **Option 2: Trim Bezel + 1-Gang French Box** | Backing plate (~95 × 125 mm) + widen center to 67 mm | French [2P+T](#2pt) (Type E) | 1 | Off-the-shelf at every FR DIY store + custom wood/Starboard bezel |
-| **Option 3: Keep US Blue Box — BTicino Livinglight Anthracite** *(Zero-woodwork EU)* | **None** (bolts onto existing 83.5 mm screws; needs ≥ 41 mm box depth) | [Schuko (Type F)](#schuko-type-f) (`L4140/16`), French [2P+T](#2pt) (`L4142`), and/or 20W [USB-PD](#usb-pd) (`L4192C`) | 1 (+ blank, switch, or 20W USB-C) or USB-C only | **All parts verified in stock** in one cart (~€28.53–€47.58/box, Elettronew.com/fr) |
+| **Option 3: Keep US Blue Box — BTicino Livinglight Anthracite** *(Zero-woodwork EU)* | **None** (bolts onto `B114R-UPC` 83.3 mm screws; 30–30.5 mm recessed fits 40 mm corners / 69.5 mm center) | [Schuko (Type F)](#schuko-type-f) (`L4140/16`), French [2P+T](#2pt) (`L4142`), and/or 20W [USB-PD](#usb-pd) (`L4192C`) | 1 (+ blank, switch, or 20W USB-C) or USB-C only | **All parts verified in stock** in one cart (~€28.53–€47.58/box, Elettronew.com/fr) |
 | **Option 4: Keep US Blue Box — Leviton 250V** *(Shallowest drop-in)* | **None** (reuses US box & Decora plate; ~21.4 mm recessed depth) | [NEMA](#nema) 6-15R / 6-20R | 2 | Not stocked in FR/EU (US import + EU adapters needed) |
 | **Option 5: Keep US Blue Box — Legrand Arteor** | **None** (bolts onto existing 83.5 mm screws; 48 mm box depth rec.) | French [2P+T](#2pt) (Type E) | 1 | `576040` + `572021` stocked in FR; `575230` plate is B2B special-order |
 
@@ -160,7 +162,7 @@ Batibox or Schneider Multifix *cloison sèche*):
 
 * **Cutout change (enlarge only, zero woodwork patching):**
   * Width: **57 mm → 67 mm** (+5 mm on each side).
-  * Height: **95 mm → 138 mm** (+21 mm top and bottom).
+  * Height: **92 mm → 138 mm** (+23 mm top and bottom).
 * **Cover plate & mechanisms:** Standard vertical 2-gang **Legrand Dooxie**
   (`87 × 158 mm`), **Legrand Céliane** (`82 × 161 mm`), or **Schneider Odace**
   — completely swallows the old US cutout and is stocked off the shelf at every
@@ -178,7 +180,7 @@ box:
 
 * Fabricate a rectangular backing bezel (**~95 × 125 mm** in varnished
   teak/plywood, white Starboard/HDPE, or brushed stainless) that cleanly covers
-  the entire 57 × 95 mm US cutout.
+  the entire 57 × 92 mm US cutout.
 * Cut a **Ø 67 mm** hole through the bezel, slightly widen the middle of the
   existing bulkhead cutout (57 → 67 mm), and mount any off-the-shelf 1-gang
   French box + Legrand Dooxie/Céliane or Schneider Odace socket.
@@ -193,30 +195,32 @@ finish fits Seagram's interior well and replaces the 2-outlet US duplex
 receptacle with **one** European 16A 250V socket — and/or **dual-voltage
 100–240V USB Type-C charging** — with **zero woodwork**.
 
-**Mechanical Fit Against a Standard US Blue Box (Exact Depth to Be Verified on
+**Mechanical Fit Against Seagram's Carlon `B114R-UPC` Blue Box (Measured On
 Board):**
 
-| Dimension | US Single-Gang Blue Box | BTicino Livinglight Anthracite (`LN4703` + `L4140/16` / `L4192C`) | Fit Verdict |
+| Dimension | Carlon `B114R-UPC` (14 cu. in.) | BTicino Livinglight Anthracite (`LN4703` + `L4140/16` / `L4192C`) | Fit Verdict |
 | :--- | :--- | :--- | :--- |
 | **Screw spacing** | **83.34 mm** (3.281", 6-32 screws) | **83.5 mm** (Italian 503 standard) | **Exact bolt-on** (0.16 mm delta; reuse 6-32 screws) |
-| **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** module body | **Fits cleanly** (~7 mm clearance; tighter on Matix 47 mm or Vimar 49 mm) |
-| **Length between bosses** | ~70–74 mm internal | **66 mm** (3 × 22 mm modules) | **Fits cleanly** |
-| **Box depth** | **To verify on board** (~32 mm shallow to ~70–92 mm standard) | **~30–30.5 mm** recessed (**40–40.5 mm** min box depth) | **Verify first:** fits standard boxes; **too deep** for shallow ~32 mm boxes |
+| **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** module body | **Fits cleanly** (~3.5–4 mm clearance per side) |
+| **Length between bosses** | ~70–74 mm internal (92 mm cutout) | **66 mm** (3 × 22 mm modules) | **Fits cleanly** |
+| **Box depth (center / corners)** | **69.5 mm center**, **40 mm corners** *(diagonal tabs)* | **30.5 mm** (`L4140/16`) / **30.0 mm** (`L4192C`) recessed | **Fits:** clears 40 mm corners by **~9.5–10 mm**; **avoid** flat `L4140/16F` (needs 40.5–50 mm) |
 | **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **120 × 86 mm** (`LNA4803AR`) | **Fully hides** cutout & old Decora outline (+6 mm tall, +16 mm wide) |
 
 **Socket Choice — [Schuko (Type F)](#schuko-type-f) vs. French Earth-Pin (Type
 E):**
 
 Both Livinglight Anthracite sockets occupy **2 modules (44 × 44 mm)**, sit
-**30–30.5 mm** deep, and feature **screw terminals** rated for
+**30.5 mm** deep behind the wall surface (clearing the `B114R-UPC`'s 40 mm
+corner tabs by ~9.5 mm), and feature **screw terminals** rated for
 flexible/stranded wire up to **2.5 mm²** *(avoid push-in automatic-terminal
 `AF` / `A` variants with stranded marine cable)*:
 
 * **BTicino `L4140/16` (Universal [Schuko Type F](#schuko-type-f) + Italian
   10/16A, 250V) — Recommended:** Accepts 100% of modern French/EU grounded [CEE
   7/7](#cee-77) hybrid plugs, 2-pin Europlugs, and Italian 10A/16A plugs — and
-  is cheaper in Anthracite than the non-universal `L4140` (P30). A
-  flush-retracting flat version (**`L4140/16F`**) is also available in stock.
+  is cheaper in Anthracite than the non-universal `L4140` (P30). *(Avoid the
+  flush-retracting flat **`L4140/16F`** variant: it requires 40.5–50 mm box
+  depth, which conflicts with the `B114R-UPC`'s 40 mm diagonal corner tabs.)*
 * **BTicino `L4142` (French [2P+T](#2pt) Type E earth-pin, 16A 250V, screw
   terminals):** Only required if using vintage pre-1990s French-only plugs
   without side earth clips; less commonly stocked online.
@@ -255,25 +259,31 @@ and draw < 0.05 W in standby:
 | **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
 | **Cover Plate (Anthracite)** | `LNA4803AR` | 3-module square plate (120 × 86 mm) | **In stock** — €5.36 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
 | **230V Socket (2 mod, Anthracite)** | `L4140/16` | Universal [Schuko](#schuko-type-f) + IT 10/16A, **screw terminals** | **In stock** — €19.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
-| **230V Socket (2 mod, alt)** | `L4140` | [Schuko](#schuko-type-f) + IT 10A, **screw terminals** | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
-| **Flat 230V Socket (2 mod, alt)** | `L4140/16F` | Flush-retracting [Schuko](#schuko-type-f) + IT 10/16A | **In stock** — €21.64 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/prise-flat-schuko-bticino-livinglight-avec-protection-1016a-l414016f-11188.html) |
-| **20W USB-C [PD](#usb-pd) Charger (1 mod, optional)** | `L4192C` | **100–240V 50/60 Hz**, 20W Type-C, **screw terminals** | **In stock** — €20.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
+| **230V Socket (2 mod, alt)** | `L4140` | [Schuko](#schuko-type-f) + IT 10A, **screw terminals** (30.5 mm recessed) | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **20W USB-C [PD](#usb-pd) Charger (1 mod, optional)** | `L4192C` | **100–240V 50/60 Hz**, 20W Type-C, **screw terminals** (30.0 mm recessed) | **In stock** — €20.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
 | **Blank Filler (1 mod, Anthracite)** | `L4950` | Fills unused 1-module slot(s) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) |
 
-* **Centered 2-Module Alternative (no blank module):** BTicino `LN4719`
-  (centered 2-module 83.5 mm frame) + `LNA4819AR` (Anthracite cover plate with
-  a single centered 2-module window) — symmetrical single-socket look, though
-  less commonly stocked than `LN4703` + `LNA4803AR` + `L4950`.
+* **Centered 2-Module Alternative (best corner-tab clearance, no blank):**
+  BTicino `LN4719` (centered 2-module 83.5 mm frame) + `LNA4819AR` (Anthracite
+  cover plate with a single centered 2-module window) centers the `44 × 44 mm`
+  socket squarely over the `B114R-UPC`'s **69.5 mm deep center cavity** away
+  from the 40 mm corner tabs *(symmetrical look, though less commonly stocked
+  than `LN4703` + `LNA4803AR` + `L4950`)*.
 
-> [!TIP] **Pre-Order & Marine Wiring Checks for Option 3:** 1. **Test-fit one
-> box first:** Pull one Leviton outlet and confirm the blue box inner narrow
-> width is ≥ 46 mm, depth is ≥ 42 mm, and a `120 × 86 mm` vertical plate will
-> not interfere with adjacent teak trim/molding. 2. **Stranded wire gauge (`2.5
-> mm²` screw-terminal limit):** Seagram's 14 [AWG](#awg) (2.08 mm²) tinned
-> marine wire fits directly using insulated ferrules. Where a branch uses **12
-> [AWG](#awg) (3.31 mm²)** or daisy-chained parallel pass-through wires, splice
-> inside the blue box with **WAGO `221-413`** lever connectors and run short
-> 2.5 mm² ferruled pigtails to the socket.
+> [!TIP] **Pre-Order & Marine Wiring Checks for `B114R-UPC` (14 cu. in.):** 1.
+> **Test-fit one box first:** Order a single test kit (`LN4703` + `LNA4803AR` +
+> `L4140/16` + `L4192C` + `L4950`) and test-fit in the tightest daisy-chained
+> `B114R-UPC` box. While `L4140/16` + `L4950` leaves one end wide open for wire
+> bends (and a centered standalone `L4192C` + 2× `L4950` sits dead center over
+> the 69.5 mm cavity), packing **both** `L4140/16` + `L4192C` into a `14 cu.
+> in.` daisy-chained box will be snug — tuck wire bends and Wago splices into
+> the **69.5 mm center pocket** and confirm the `120 × 86 mm` plate clears
+> adjacent teak trim. 2. **Stranded wire gauge (`2.5 mm²` screw-terminal
+> limit):** Seagram's 14 [AWG](#awg) (2.08 mm²) tinned marine wire fits
+> directly using insulated ferrules (`L4192C` accepts `1× 2.5 mm²` per
+> terminal). Where a branch uses **12 [AWG](#awg) (3.31 mm²)** or daisy-chained
+> parallel pass-through wires, splice inside the 69.5 mm center cavity with
+> **WAGO `221-413`** lever connectors and run short 2.5 mm² ferruled pigtails.
 
 #### Option 4 — Drop-In US 250V Non-GFCI Receptacles (Leviton Decora)
 
@@ -607,7 +617,6 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **BTicino Livinglight 3-Mod Anthracite Plate** *(Opt. 3)* | `LNA4803AR` | Elettronew (IT/FR) | **In stock** — €5.36 [TTC](#ht-and-ttc) (€4.39 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
 | **BTicino Livinglight Anthracite [Schuko](#schuko-type-f)+IT 16A Socket** *(Opt. 3)* | `L4140/16` | Elettronew (IT/FR) | **In stock** — €19.68 [TTC](#ht-and-ttc) (€16.13 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
 | **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(Opt. 3 alt)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
-| **BTicino Livinglight Anthracite Flat [Schuko](#schuko-type-f)+IT Socket** *(Opt. 3 alt)* | `L4140/16F` | Elettronew (IT/FR) | **In stock** — €21.64 [TTC](#ht-and-ttc) (€17.74 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/prise-flat-schuko-bticino-livinglight-avec-protection-1016a-l414016f-11188.html) |
 | **BTicino Livinglight Anthracite 20W USB-C [PD](#usb-pd) (1 mod)** *(Opt. 3 optional)* | `L4192C` | Elettronew (IT/FR) | **In stock** — €20.68 [TTC](#ht-and-ttc) (100–240V 50/60 Hz) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
 | **BTicino Livinglight 1-Mod Anthracite Blank** *(Opt. 3)* | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
 | **Legrand Batibox + Dooxie / Céliane** *(Opt. 1 & 2)* | 1- or 2-gang French boxes & sockets | Leroy Merlin / Castorama / Bricoman (FR) | Widely stocked off the shelf across France | Local French DIY stores |
@@ -653,11 +662,13 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
   [AC](#ac-and-dc) models (`8134` / `8166` / `8167`), install them on the
   [AC](#ac-and-dc) panel, and replace the 120V reverse-polarity lamp with a
   230V-rated equivalent.
-* [ ] Measure actual US blue box depth and inner width on board (≥ 42 mm depth
-  and ≥ 46 mm inner width required for BTicino Livinglight Option 3; use
-  Leviton 250V Option 4 if boxes are shallow) and replace all 125V Leviton
-  outlets / [GFCIs](#gfci) (pigtailing 12 [AWG](#awg) / parallel branches via
-  WAGO `221-413` + 2.5 mm² ferrules where needed).
+* [ ] Test-fit one BTicino Livinglight Option 3 kit (`LN4703` + `LNA4803AR` +
+  `L4140/16` + `L4192C` / `L4950`) inside the tightest daisy-chained Carlon
+  `B114R-UPC` box (`69.5 mm` center / `40 mm` corners, `14 cu. in.`) to confirm
+  wire-bend clearance before ordering for all outlets, then replace all 125V
+  Leviton outlets / [GFCIs](#gfci) (pigtailing 12 [AWG](#awg) / parallel
+  branches via WAGO `221-413` + 2.5 mm² ferrules tucked in the 69.5 mm center
+  cavity).
 * [ ] Energize each line individually (after verifying shore polarity) and
   press the **Test** button on both Siemens `5SV1` [RCBOs](#rcbo) to confirm
   immediate 30mA trip operation.
