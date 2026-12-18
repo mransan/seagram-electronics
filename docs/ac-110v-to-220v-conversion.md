@@ -382,10 +382,15 @@ assembly:
 
 * The boat has a US-style main [AC](#ac-and-dc) panel equipped with double-pole
   main breakers (typically rated for 30A at 120V), single-pole branch breakers,
-  a reverse polarity indicator light (wired between Neutral and Ground), and a
-  galvanic isolator at the shore-power inlet.
-* Ground-fault protection was previously handled locally at individual 120V
-  [GFCI](#gfci) wall outlets rather than at the shore-power inlet.
+  a reverse polarity indicator light (wired between Neutral and Ground), an
+  **inline fuse right after the shore-power inlet**, and a galvanic isolator at
+  the shore-power inlet.
+* In the original 120V US build, that inline inlet fuse satisfied the legacy
+  [ABYC E-11](#abyc-e-11) 10-foot (3 m) feeder overcurrent rule
+  (`E-11.10.2.8.3`, when the main panel is > 10 ft from the inlet), paired with
+  the panel's reverse-polarity light and local 120V [GFCI](#gfci) wall outlets
+  for ground-fault protection *(note: modern post-2009 [ABYC E-11](#abyc-e-11)
+  additionally mandates a 30mA [ELCI](#elci) at the shore-power entry)*.
 
 ### Why It Does Not Work in Europe (230V Shore Power, No Transformer)
 
@@ -405,19 +410,24 @@ assembly:
    trips immediately), and the Neutrals for Shore 1 and Shore 2 must stay
    completely separate. Additionally, 120V reverse-polarity indicator bulbs can
    burn out or trip the 30mA breaker if shore polarity reverses at 230V.
-4. **3-Meter Inlet Rule & Amperage Rating:** Both **[ISO 13297](#iso-13297)**
-   and **[ABYC E-11](#abyc-e-11)** require 30mA earth-leakage protection within
-   **3 meters (10 ft)** of the shore-power inlet (unless an isolation
-   transformer is fitted within that distance). Furthermore, the two converted
-   16A inlets require **16A overcurrent protection** rather than the legacy 30A
-   US main breakers.
+4. **3-Meter Inlet Rule, Legacy Inline Fuse & Amperage Rating:** Both **[ISO
+   13297](#iso-13297)** and modern **[ABYC E-11](#abyc-e-11)** (`E-11.11.1`)
+   require **30mA earth-leakage protection** ([RCD](#rcd)/[RCBO](#rcbo) or
+   [ELCI](#elci)) within **3 meters (10 ft)** of the shore-power inlet (unless
+   an isolation transformer is fitted within that distance). While Seagram's
+   existing inline inlet fuse met the legacy 10-foot overcurrent feeder rule
+   for 120V US service, a fuse provides **no 30mA ground-fault protection**, is
+   sized for the legacy 30A 120V circuit rather than the converted **16A 230V**
+   inlets (and may only fuse one conductor or carry a 125V rating). The new < 3
+   m **16A 30mA [RCBO](#rcbo) box** replaces the legacy inline fuse with proper
+   16A overcurrent + 30mA leakage + simultaneous `L+N` disconnection.
 
 ### Compliance Options Evaluated
 
 | Option | Standards / Topology | Representative Parts (per Inlet) | Enclosure Size |
 | :--- | :--- | :--- | :--- |
 | **Dual [ABYC E-11](#abyc-e-11) + [ISO 13297](#iso-13297) [DIN-Rail](#din-rail)** | True [2P](#1pn-and-2p) (2 protected poles) [UL 489](#ul-489) + [IEC 60947-2](#iec-60947-2-and-iec-61009-1) [MCB](#mcb) + [2P](#1pn-and-2p) 30mA [Type A](#type-a) [RCD](#rcd) | [MCB](#mcb): ABB `SU202M-C16` (`2CDS272337R0164`) or Schneider Multi9 `C60BP` 15A (`M9F42215`); [RCD](#rcd): ABB `F202 A-25/0.03` (`2CSF202101R1250`) or Schneider Acti9 iID `A9R21225` | 12-module [IP65](#ip65-and-ip68) box |
-| **Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) ([IEC 61009-1](#iec-60947-2-and-iec-61009-1))** | Compact 2-module true [2P](#1pn-and-2p) (2 protected poles) 16A 30mA [Type A](#type-a) [RCBO](#rcbo) | ABB `DS202C M C16 A30` (`2CSR272140R1164`) | 6- or 8-module [IP65](#ip65-and-ip68) box |
+| **Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) ([IEC 61009-1](#iec-60947-2-and-iec-61009-1))** | Compact 2-module true [2P](#1pn-and-2p) (2 protected poles) 16A 30mA [Type A](#type-a) [RCBO](#rcbo) | ABB `DS202C C16 A30` (`2CSR252140R1164`, 110V `TEST`: Yes) or Schneider `A9D27216` (110V `TEST`: No) | 6- or 8-module [IP65](#ip65-and-ip68) box |
 | **Selected: SVB Marine Siemens 5SV1 Box** | 2× slim 1-module **[1P+N](#1pn-and-2p)** 16A 30mA [Type A](#type-a) [RCBOs](#rcbo) switching [L+N](#l-n-and-pe) | Pre-installed Siemens `5SV1` + added Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) inside SVB Art. `52910` | Compact [IP65](#ip65-and-ip68) box |
 
 #### Alternative 1 — Dual ABYC E-11 (UL 489) + ISO 13297 DIN-Rail Option
@@ -693,8 +703,10 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
   confirm the pre-installed Siemens [RCBO](#rcbo) is [Type A](#type-a), 1
   module wide, and that the [DIN rail](#din-rail) and enclosure wall fit a
   second 1-module [RCBO](#rcbo) plus two [`PG16`/`M20`](#pg16-and-m20) glands.
-* [ ] Mount SVB Marine [IP65](#ip65-and-ip68) box (`52910`) within 3 m (10 ft)
-  of the inlets and galvanic isolator.
+* [ ] Mount the new [IP65](#ip65-and-ip68) 16A 30mA [RCBO](#rcbo) box (SVB
+  `52910` or Alt. 2 box) within 3 m (10 ft) of the inlets and galvanic
+  isolator, and remove/replace the legacy 30A shore-inlet inline fuse holder
+  (replaced by the 16A [RCBOs](#rcbo)).
 * [ ] Install the second Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve))
   or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) [RCBO](#rcbo) and two
   [IP68](#ip65-and-ip68) ([`PG16`/`M20`](#pg16-and-m20)) cable glands in the
@@ -805,6 +817,13 @@ MCBs, RCDs, and RCBOs. Standard module width (1 MW / 1 TE) is ~17.5–18 mm.
 **European Article Number** (specifically EAN-13), a standardized 13-digit
 product barcode identifier used by European wholesalers to match exact hardware
 references across distributors.
+
+### ELCI
+
+**Equipment Leakage Circuit Interrupter** — the North American ABYC E-11 term
+for whole-boat 30mA (≤ 100 ms) shore-power earth-leakage protection installed
+within 10 ft (3 m) of the shore-power inlet (mandatory in ABYC E-11 since 2009;
+functionally analogous to a European 30mA Type A RCD/RCBO).
 
 ### GFCI
 
