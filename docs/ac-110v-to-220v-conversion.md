@@ -438,6 +438,49 @@ flowchart LR
     GI -.->|"Isolated PE"| PE
 ```
 
+### 110V / 60 Hz Operation & Emergency Portable Generator (Honda)
+
+Seagram carries a portable 110V Honda inverter generator (for occasional
+emergency battery charging at anchor). All evaluated [RCDs](#rcd) and
+[RCBOs](#rcbo) (**Siemens `5SV1`**, **ABB `DS202C M`**, **ABB `F202`**, and
+**Schneider `A9R21225`**) are **voltage-independent (electromechanical)** and
+rated for **50/60 Hz**, so **real 30mA earth-fault tripping still works on
+110V–120V / 60 Hz**.
+
+| Device | Real 30mA Trip @ 120V / 60 Hz | `TEST` Button @ 120V (Datasheet) |
+| :--- | :--- | :--- |
+| **Siemens `5SV1316-6KK16` / `7KK16`** *(Selected)* | **Yes** (voltage-independent, 50/60 Hz) | **No** — min test voltage **195 V** (test periodically on 230V shore power) |
+| **ABB `DS202C M C16 A30`** *(Alt. 2)* | **Yes** (voltage-independent, 50/60 Hz) | **Yes** — min test voltage **110 V** |
+| **ABB `F202 A-25/0.03`** / **Schneider `A9R21225`** *(Alt. 1)* | **Yes** (voltage-independent, 50/60 Hz) | **Not guaranteed** on standard 230V SKUs *(ABB offers a `110V` variant `2CSF202199R1250`)* |
+
+Key safety rules when running the 110V Honda generator at anchor:
+
+* **Neutral–Ground Bonding Plug at the Generator:** Portable Honda inverter
+  generators have a **floating neutral** ([N](#l-n-and-pe) is not bonded to
+  [PE](#l-n-and-pe)). Because Seagram has no onboard
+  [N](#l-n-and-pe)–[PE](#l-n-and-pe) bond, a first earth fault on the boat has
+  no return path to the generator and will **not** trip the 30mA [RCBO](#rcbo).
+  Plug a standard **Neutral–Ground bonding plug** ([NEMA](#nema) 5-15P with
+  only Neutral and Ground bridged, Hot unconnected) into the Honda's spare 120V
+  socket so the bond sits **upstream** of the boat's `5SV1` [RCBO](#rcbo).
+* **Battery Charger & Panel Discipline:** Confirm the onboard battery charger
+  is universal auto-ranging (e.g., 90–265V [AC](#ac-and-dc), 45–65 Hz) and
+  within the Honda's continuous wattage limit (~900–1,000 W; throttle charger
+  output if needed). Switch **OFF** all other [AC](#ac-and-dc) branch breakers
+  before starting the generator — especially 230V-only motor/compressor loads —
+  leaving **only the Battery Charger** breaker ON.
+* **Cheapest Adapter Cord (Reusing the Existing EU Shore Cord):** Rather than
+  buying an expensive Marinco 16A female connector, build a short, clearly
+  labeled pigtail adapter: **[NEMA](#nema) 5-15P male → blue [CEE
+  P17](#cee-p17-iec-60309) 16A FEMALE coupler** (tagged `110V HONDA GENERATOR —
+  CHARGER BREAKER ONLY`). The boat's existing European shore-power cord (whose
+  dock end is a blue [CEE P17](#cee-p17-iec-60309) **male** plug) plugs
+  straight into this female coupler.
+
+> [!CAUTION] Use a blue [CEE P17](#cee-p17-iec-60309) 16A **FEMALE** coupler on
+> the adapter cord — **never** a male-to-male cord. A male-to-male cord exposes
+> live 120V pins and will not mate with the shore cord's male blue P17 plug.
+
 ---
 
 ## French & European Sourcing
@@ -584,6 +627,15 @@ The standard modern European grounded **hybrid plug** fitted to virtually all
 French and EU grounded appliances. It incorporates both a female receptacle for
 the French Type E earth pin and side grounding clips for German/European Schuko
 (Type F) sockets, so it mates safely with both socket standards.
+
+### CEE P17 (IEC 60309)
+
+The standard blue 3-pin (**2P+E, 16A, 230V**, 6h earth-pin clock position)
+splashproof industrial/marina shore-power connector used on European dock
+pedestals (commonly called **P17** in France or **CEE 16A blue** across
+Europe). A European shore-power cord has a **male** blue P17 plug on the dock
+end, so any generator adapter feeding it must terminate in a **female** blue
+P17 coupler.
 
 ### DIN Rail
 
