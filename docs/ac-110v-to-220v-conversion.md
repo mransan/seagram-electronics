@@ -148,7 +148,7 @@ shore-power inlet box for ground-fault protection:
 | :--- | :--- | :--- | :--- | :--- |
 | **Option 1: Vertical 2-Gang French Box** | Enlarge cutout only (67 × 138 mm; zero patching) | French [2P+T](#2pt) (Type E) | 2 (or 1 + USB) | Off-the-shelf at every FR DIY store (Leroy Merlin / Castorama) |
 | **Option 2: Trim Bezel + 1-Gang French Box** | Backing plate (~95 × 125 mm) + widen center to 67 mm | French [2P+T](#2pt) (Type E) | 1 | Off-the-shelf at every FR DIY store + custom wood/Starboard bezel |
-| **Option 3: Keep US Blue Box — BTicino Livinglight** *(Zero-woodwork EU)* | **None** (bolts onto existing 83.5 mm screws; needs ≥ 41 mm box depth) | [Schuko (Type F)](#schuko-type-f) (`N4140`) or French [2P+T](#2pt) (`N4142`) | 1 (+ 1-mod blank or switch) | **All 4 parts verified in stock** in one cart (~€29/outlet, Elettronew.com/fr) |
+| **Option 3: Keep US Blue Box — BTicino Livinglight Anthracite** *(Zero-woodwork EU)* | **None** (bolts onto existing 83.5 mm screws; needs ≥ 41 mm box depth) | [Schuko (Type F)](#schuko-type-f) (`L4140/16`), French [2P+T](#2pt) (`L4142`), and/or 20W [USB-PD](#usb-pd) (`L4192C`) | 1 (+ blank, switch, or 20W USB-C) or USB-C only | **All parts verified in stock** in one cart (~€28.53–€47.58/box, Elettronew.com/fr) |
 | **Option 4: Keep US Blue Box — Leviton 250V** *(Shallowest drop-in)* | **None** (reuses US box & Decora plate; ~21.4 mm recessed depth) | [NEMA](#nema) 6-15R / 6-20R | 2 | Not stocked in FR/EU (US import + EU adapters needed) |
 | **Option 5: Keep US Blue Box — Legrand Arteor** | **None** (bolts onto existing 83.5 mm screws; 48 mm box depth rec.) | French [2P+T](#2pt) (Type E) | 1 | `576040` + `572021` stocked in FR; `575230` plate is B2B special-order |
 
@@ -183,57 +183,87 @@ box:
   existing bulkhead cutout (57 → 67 mm), and mount any off-the-shelf 1-gang
   French box + Legrand Dooxie/Céliane or Schneider Odace socket.
 
-#### Option 3 — Keep the US Blue Box with BTicino Livinglight (Zero Woodwork)
+#### Option 3 — US Blue Box with BTicino Livinglight Anthracite
 
 Italian **503** boxes share the exact **83.5 mm** mounting-screw spacing of US
 single-gang blue boxes, and **BTicino Livinglight** (owned by Legrand) is far
-more widely stocked across Europe than Legrand Arteor. It replaces the 2-outlet
-US duplex receptacle with **one** clean European 16A 250V socket with **zero
-woodwork**.
+more widely stocked across Europe than Legrand Arteor. The **Anthracite**
+(matte dark charcoal/black, `L`-prefix modules + `LNA4803AR` cover plate)
+finish fits Seagram's interior well and replaces the 2-outlet US duplex
+receptacle with **one** European 16A 250V socket — and/or **dual-voltage
+100–240V USB Type-C charging** — with **zero woodwork**.
 
 **Mechanical Fit Against a Standard US Blue Box (Exact Depth to Be Verified on
 Board):**
 
-| Dimension | US Single-Gang Blue Box | BTicino Livinglight (`LN4703` + `N4140` / `N4142`) | Fit Verdict |
+| Dimension | US Single-Gang Blue Box | BTicino Livinglight Anthracite (`LN4703` + `L4140/16` / `L4192C`) | Fit Verdict |
 | :--- | :--- | :--- | :--- |
 | **Screw spacing** | **83.34 mm** (3.281", 6-32 screws) | **83.5 mm** (Italian 503 standard) | **Exact bolt-on** (0.16 mm delta; reuse 6-32 screws) |
-| **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** socket body | **Fits cleanly** (~7 mm clearance; tighter on Matix 47 mm or Vimar 49 mm) |
+| **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** module body | **Fits cleanly** (~7 mm clearance; tighter on Matix 47 mm or Vimar 49 mm) |
 | **Length between bosses** | ~70–74 mm internal | **66 mm** (3 × 22 mm modules) | **Fits cleanly** |
-| **Box depth** | **To verify on board** (~32 mm shallow to ~70–92 mm standard) | **30.5 mm** recessed (**40.5 mm** min box depth) | **Verify first:** fits standard boxes; **too deep** for shallow ~32 mm boxes |
-| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **120 × 86 mm** (`LNA4803BI`) | **Fully hides** cutout & old Decora outline (+6 mm tall, +16 mm wide) |
+| **Box depth** | **To verify on board** (~32 mm shallow to ~70–92 mm standard) | **~30–30.5 mm** recessed (**40–40.5 mm** min box depth) | **Verify first:** fits standard boxes; **too deep** for shallow ~32 mm boxes |
+| **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **120 × 86 mm** (`LNA4803AR`) | **Fully hides** cutout & old Decora outline (+6 mm tall, +16 mm wide) |
 
 **Socket Choice — [Schuko (Type F)](#schuko-type-f) vs. French Earth-Pin (Type
 E):**
 
-Both Livinglight sockets occupy **2 modules (44 × 44 mm)**, sit **30–30.5 mm**
-deep, and feature **screw terminals** rated for flexible/stranded wire up to
-**2.5 mm²** *(avoid push-in automatic-terminal `AF` / `A` variants with
-stranded marine cable)*:
+Both Livinglight Anthracite sockets occupy **2 modules (44 × 44 mm)**, sit
+**30–30.5 mm** deep, and feature **screw terminals** rated for
+flexible/stranded wire up to **2.5 mm²** *(avoid push-in automatic-terminal
+`AF` / `A` variants with stranded marine cable)*:
 
-* **BTicino `N4140` ([Schuko Type F](#schuko-type-f), 16A 250V + Italian 10A) —
-  Recommended:** Accepts 100% of modern French/EU grounded [CEE 7/7](#cee-77)
-  hybrid plugs plus all 2-pin Europlugs, and is widely stocked across Europe.
-  *(For universal Italian 16A plug compatibility too, use **`N4140/16`** or the
-  flush-retracting **`N4140/16F`**.)*
-* **BTicino `N4142` (French [2P+T](#2pt) Type E earth-pin, 16A 250V, screw
+* **BTicino `L4140/16` (Universal [Schuko Type F](#schuko-type-f) + Italian
+  10/16A, 250V) — Recommended:** Accepts 100% of modern French/EU grounded [CEE
+  7/7](#cee-77) hybrid plugs, 2-pin Europlugs, and Italian 10A/16A plugs — and
+  is cheaper in Anthracite than the non-universal `L4140` (P30). A
+  flush-retracting flat version (**`L4140/16F`**) is also available in stock.
+* **BTicino `L4142` (French [2P+T](#2pt) Type E earth-pin, 16A 250V, screw
   terminals):** Only required if using vintage pre-1990s French-only plugs
   without side earth clips; less commonly stocked online.
 
-**Complete 4-Part Kit (1 EU Outlet per US Blue Box — Single Cart, ~€29.03
-[TTC](#ht-and-ttc)):**
+**Optional Dual-Voltage USB Type-C Modules (110V & 230V Compatible!):**
+
+All modern BTicino Livinglight Anthracite USB Type-C chargers accept **100–240V
+[AC](#ac-and-dc) at 50/60 Hz** (confirmed per official BTicino datasheets), so
+they work seamlessly on **both European 230V/50 Hz shore power and US
+110V–120V/60 Hz** (including the portable Honda generator). They use **screw
+terminals** (up to 2.5 mm²), have ~30 mm recessed depth (40 mm min box depth),
+and draw < 0.05 W in standby:
+
+* **BTicino `L4192C` (1 module, 20W [USB-PD](#usb-pd) — Recommended):** Single
+  Type-C port with fast Power Delivery (5V/3A, 9V/2.2A, 12V/1.6A, **100–240V
+  50/60 Hz**). Because it takes only **1 module**, it can either sit **next to
+  the 2-module `L4140/16` outlet** in the 3rd slot (replacing the `L4950`
+  blank) **or** replace the AC plug altogether (e.g., 1–3× `L4192C` + `L4950`
+  blanks in berth or nav-station boxes).
+* **Other Catalog USB-C Variants (100–240V / 110–230V, 50/60 Hz):**
+  * `L4191CC` (1 module): Dual USB-C, 5V / 15W total (no [USB-PD](#usb-pd)).
+  * `L4286C2` (2 modules): Dual USB-C, 5V / 15W total (no [USB-PD](#usb-pd)).
+
+**Complete Anthracite Kit (Single Cart on Elettronew — Verified 2026-12-18):**
+
+* *1× EU Outlet + Blank:* `LN4703` + `LNA4803AR` + `L4140/16` + `L4950` =
+  **€28.53 [TTC](#ht-and-ttc)**.
+* *1× EU Outlet + 1× 20W [USB-PD](#usb-pd) (no blank):* `LN4703` + `LNA4803AR`
+  + `L4140/16` + `L4192C` = **€47.58 [TTC](#ht-and-ttc)**.
+* *USB-C-Only Box (alternative to a wall plug, 2× 20W [USB-PD](#usb-pd) +
+  Blank):* `LN4703` + `LNA4803AR` + 2× `L4192C` + `L4950` = **€50.21
+  [TTC](#ht-and-ttc)**.
 
 | Part | BTicino Ref | Role | Verified Stock & Price | Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
-| **Cover Plate (White)** | `LNA4803BI` | 3-module square plate (120 × 86 mm) | **In stock** — €5.28 / €5.24 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Liberotech.fr](https://www.liberotech.fr/fr/plaque-rectangulaire-3-modules-blanc-lna4803bi.html) |
-| **230V Socket (2 mod)** | `N4140` | [Schuko](#schuko-type-f) 16A 250V, **screw terminals** | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-livinglight-prise-schuko-n4140-1381.html) |
-| **Flat 230V Socket (2 mod, alt)** | `N4140/16F` | Flush-retracting [Schuko](#schuko-type-f) + IT 16A | **In stock** — €21.49 [TTC](#ht-and-ttc) | [Liberotech.fr](https://www.liberotech.fr/fr/bticino-n4140-16f-prise-flat-standard-allemand-italien-schuko-livino-light-blanc.html) |
-| **Blank Filler (1 mod)** | `N4950` | Fills the 3rd module slot (white) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew.com/fr](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) |
+| **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
+| **Cover Plate (Anthracite)** | `LNA4803AR` | 3-module square plate (120 × 86 mm) | **In stock** — €5.36 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
+| **230V Socket (2 mod, Anthracite)** | `L4140/16` | Universal [Schuko](#schuko-type-f) + IT 10/16A, **screw terminals** | **In stock** — €19.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
+| **230V Socket (2 mod, alt)** | `L4140` | [Schuko](#schuko-type-f) + IT 10A, **screw terminals** | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **Flat 230V Socket (2 mod, alt)** | `L4140/16F` | Flush-retracting [Schuko](#schuko-type-f) + IT 10/16A | **In stock** — €21.64 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/prise-flat-schuko-bticino-livinglight-avec-protection-1016a-l414016f-11188.html) |
+| **20W USB-C [PD](#usb-pd) Charger (1 mod, optional)** | `L4192C` | **100–240V 50/60 Hz**, 20W Type-C, **screw terminals** | **In stock** — €20.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
+| **Blank Filler (1 mod, Anthracite)** | `L4950` | Fills unused 1-module slot(s) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) |
 
-* **3rd-Module Options:** Instead of the `N4950` blank filler, the 3rd slot can
-  hold a 1-module 16A switch (e.g., `N4001`), or you can use the **centered
-  2-module** frame (`LN4719`) + centered cover plate (`LNA4819BI`) with no
-  blank module (less commonly stocked than `LN4703` + `LNA4803BI` + `N4950`).
+* **Centered 2-Module Alternative (no blank module):** BTicino `LN4719`
+  (centered 2-module 83.5 mm frame) + `LNA4819AR` (Anthracite cover plate with
+  a single centered 2-module window) — symmetrical single-socket look, though
+  less commonly stocked than `LN4703` + `LNA4803AR` + `L4950`.
 
 > [!TIP] **Pre-Order & Marine Wiring Checks for Option 3:** 1. **Test-fit one
 > box first:** Pull one Leviton outlet and confirm the blue box inner narrow
@@ -527,11 +557,12 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | Component | Part / Reference | Supplier (Country) | Verified Availability & Price | Link |
 | :--- | :--- | :--- | :--- | :--- |
 | **BTicino Livinglight 3-Mod 83.5 mm Frame** *(Opt. 3)* | `LN4703` | Elettronew (IT/FR) / Confort-Electrique (FR) | **In stock** — €1.86 [TTC](#ht-and-ttc) (Elettronew) / €5.49 [TTC](#ht-and-ttc) (FR) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) / [Confort-Electrique](https://www.confort-electrique.fr/support-vis-modules-bticino-living-light-p-13036.html) |
-| **BTicino Livinglight 3-Mod White Plate** *(Opt. 3)* | `LNA4803BI` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €5.28 [TTC](#ht-and-ttc) (Elettronew) / €5.24 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Liberotech](https://www.liberotech.fr/fr/plaque-rectangulaire-3-modules-blanc-lna4803bi.html) |
-| **BTicino Livinglight [Schuko](#schuko-type-f) 16A Socket (Screw)** *(Opt. 3)* | `N4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-light/bticino-livinglight-prise-schuko-n4140-1381.html) |
-| **BTicino Livinglight Flat [Schuko](#schuko-type-f)+IT 16A Socket** *(Opt. 3 alt)* | `N4140/16F` | Liberotech (FR) | **In stock** — €21.49 [TTC](#ht-and-ttc) | [Liberotech](https://www.liberotech.fr/fr/bticino-n4140-16f-prise-flat-standard-allemand-italien-schuko-livino-light-blanc.html) |
-| **BTicino Livinglight 1-Mod White Blank** *(Opt. 3)* | `N4950` | Elettronew (IT/FR) / TeamElek (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.13 [TTC](#ht-and-ttc) (TeamElek) | [Elettronew](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) / [TeamElek](https://www.teamelek.com/obturateur-simple-livinglight-blanc-1-module-n4950-8012199050973-bticino.html) |
-| **BTicino Livinglight French [2P+T](#2pt) Socket (Screw)** *(Opt. 3 alt)* | `N4142` | MaterielElectrique (FR) | **Sold out** (€6.12 [TTC](#ht-and-ttc) when in stock) — check Rexel / Yesss / Cebeo | [MaterielElectrique](https://www.materielelectrique.com/prise-250v-connexion-livinglight-blanc-p-207092.html) |
+| **BTicino Livinglight 3-Mod Anthracite Plate** *(Opt. 3)* | `LNA4803AR` | Elettronew (IT/FR) | **In stock** — €5.36 [TTC](#ht-and-ttc) (€4.39 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
+| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f)+IT 16A Socket** *(Opt. 3)* | `L4140/16` | Elettronew (IT/FR) | **In stock** — €19.68 [TTC](#ht-and-ttc) (€16.13 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
+| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(Opt. 3 alt)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **BTicino Livinglight Anthracite Flat [Schuko](#schuko-type-f)+IT Socket** *(Opt. 3 alt)* | `L4140/16F` | Elettronew (IT/FR) | **In stock** — €21.64 [TTC](#ht-and-ttc) (€17.74 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/prise-flat-schuko-bticino-livinglight-avec-protection-1016a-l414016f-11188.html) |
+| **BTicino Livinglight Anthracite 20W USB-C [PD](#usb-pd) (1 mod)** *(Opt. 3 optional)* | `L4192C` | Elettronew (IT/FR) | **In stock** — €20.68 [TTC](#ht-and-ttc) (100–240V 50/60 Hz) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
+| **BTicino Livinglight 1-Mod Anthracite Blank** *(Opt. 3)* | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
 | **Legrand Batibox + Dooxie / Céliane** *(Opt. 1 & 2)* | 1- or 2-gang French boxes & sockets | Leroy Merlin / Castorama / Bricoman (FR) | Widely stocked off the shelf across France | Local French DIY stores |
 | **Legrand Arteor US Support Frame** *(Opt. 5)* | `576040` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€3.40 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€2.80 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664429-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/frame-3-modules-fixation-a-vis-2-x4-us-italie-n-f-b-674654) |
 | **Legrand Arteor French [2P+T](#2pt) 16A Socket** *(Opt. 5)* | `572021` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€8.22 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€8.20 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664216-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/prise-de-courant-2p-t-10-16a-a-eclipses-arteor-carre-blanc-674442) |
@@ -792,3 +823,10 @@ onboard.
 **Underwriters Laboratories Standard 489** (*Molded-Case Circuit Breakers*).
 The North American branch-circuit breaker certification required by ABYC E-11
 (distinct from UL 1077, which covers supplementary protectors only).
+
+### USB-PD
+
+**USB Power Delivery** — a USB Type-C fast-charging protocol that dynamically
+negotiates higher voltages (e.g., 5V, 9V, 12V up to 20W on BTicino `L4192C`) to
+fast-charge modern phones and tablets directly from 100–240V AC without an
+external power brick.
