@@ -40,8 +40,8 @@ All technical acronyms and abbreviations used below are defined in the
       RCD](#alternative-1--dual-abyc-e-11-ul-489--iso-13297-din-rail-option)
     * [Alternative 2 — True 2P RCBOs (ABB /
       Schneider)](#alternative-2--single-unit-true-2p-iec-61009-1-option)
-  * [Selected Solution (Option 3): SVB + Siemens
-    5SV1](#selected-solution-option-3-svb-marine-siemens-5sv1-setup)
+  * [Selected Solution (Alternative 3): SVB + Siemens
+    5SV1](#selected-solution-alternative-3-svb-marine-siemens-5sv1-setup)
   * [110V / 60 Hz & Honda Generator
     Operation](#110v--60-hz-operation--emergency-portable-generator-honda)
 * [French & European Sourcing](#french--european-sourcing)
@@ -430,7 +430,7 @@ assembly:
 | **Alt. 1 — Separate True [2P](#1pn-and-2p) [MCB](#mcb) + [2P](#1pn-and-2p) [RCD](#rcd):** 2 protected poles, 16A (or 15A) [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a); dual-certified [UL 489](#ul-489) + [IEC 60947-2](#iec-60947-2-and-iec-61009-1) [MCB](#mcb); largest footprint (4 mod/line, 12-mod [IP65](#ip65-and-ip68) box) | **Yes** | **Partial / Closest match** — [UL 489](#ul-489) [2P](#1pn-and-2p) [MCB](#mcb) meets overcurrent rules; [IEC](#iec-60947-2-and-iec-61009-1) 30mA [RCD](#rcd) matches [ELCI](#elci) trip curve *(strict `E-11.11.1` requires UL-listed [ELCI](#elci))* | [MCB](#mcb): ABB `SU202M-C16` (`2CDS272337R0164`) or Schneider `C60BP` 15A (`M9F42215`); [RCD](#rcd): ABB `F202 A-25/0.03` or Schneider `A9R21225` |
 | **Alt. 2A — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (110V `TEST`):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **only option whose `TEST` button works on 110V** (`110–253 V`); 2 mod/line (6–8 mod [IP65](#ip65-and-ip68) box) | **Yes** | **No** *(formal UL listing)* — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, though functionally equivalent (true [2P](#1pn-and-2p), 30mA, 50/60 Hz, 110V `TEST` works) | 2× ABB `DS202C C16 A30` (`2CSR252140R1164`) + Legrand Plexo³ `001906` *(~€771 [TTC](#ht-and-ttc) complete)* |
 | **Alt. 2B — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (230V `TEST`, Budget):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA **[Type A](#type-a)-SI** (super-immunized against charger/inverter nuisance trips), 10 kA; **~3× cheaper than 2A**; 230V-only `TEST`; 2 mod/line (6–8 mod box) | **Yes** | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only (not [UL 489](#ul-489) / UL [ELCI](#elci)), rated 220–240V 50 Hz, `TEST` button requires 230V | 2× Schneider Acti9 iC60 `A9D27216` + Legrand Plexo³ `001906` *(~€293 [TTC](#ht-and-ttc) complete)* |
-| **Option 3 (Selected) — Slim [`1P+N`](#1pn-and-2p) [RCBO](#rcbo):** 1 protected pole + switched neutral (`L+N` disconnect), 16A [B16/C16](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **cheapest & ultra-compact** (1 mod/line in pre-wired 4-mod [IP65](#ip65-and-ip68) box); `TEST` ≥ 195 V | **Yes (with polarity check)** — requires 230V reverse-polarity indicator because Neutral has no overcurrent trip | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, only 1 protected pole (vs. [2P](#1pn-and-2p) shore-inlet requirement), and `TEST` requires ≥ 195 V | SVB Art. `52910` (pre-installed 1× Siemens `5SV1`) + 1× Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `7KK16` ([C16](#b-curve-and-c-curve)) *(~€152–€164 [TTC](#ht-and-ttc) complete)* |
+| **Alt. 3 (Selected) — Slim [`1P+N`](#1pn-and-2p) [RCBO](#rcbo):** 1 protected pole + switched neutral (`L+N` disconnect), 16A [B16/C16](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **cheapest & ultra-compact** (1 mod/line in pre-wired 4-mod [IP65](#ip65-and-ip68) box); `TEST` ≥ 195 V | **Yes (with polarity check)** — requires 230V reverse-polarity indicator because Neutral has no overcurrent trip | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, only 1 protected pole (vs. [2P](#1pn-and-2p) shore-inlet requirement), and `TEST` requires ≥ 195 V | SVB Art. `52910` (pre-installed 1× Siemens `5SV1`) + 1× Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `7KK16` ([C16](#b-curve-and-c-curve)) *(~€152–€164 [TTC](#ht-and-ttc) complete)* |
 
 #### Alternative 1 — Dual ABYC E-11 (UL 489) + ISO 13297 DIN-Rail Option
 
@@ -493,7 +493,7 @@ cover whether the `TEST` button must work on 110V:
 glands for proper strain relief on marine shore cables. Keep [PE](#l-n-and-pe)
 earth wires routed through the galvanic isolator outside both [RCBOs](#rcbo).)*
 
-### Selected Solution (Option 3): SVB Marine Siemens 5SV1 Setup
+### Selected Solution (Alternative 3): SVB Marine Siemens 5SV1 Setup
 
 Install the **SVB Marine [IP65](#ip65-and-ip68) Waterproof Shore-Power Box
 (Art. `52910`)** right next to the shore-power inlets and galvanic isolator
@@ -526,8 +526,8 @@ lines:
   connected through the **galvanic isolator** outside the [RCBO](#rcbo)
   breakers.
 
-**Complete Part List — Option 3 / Selected Setup (2 Lines, Verified EU Stock
-2026-12-18):**
+**Complete Part List — Alternative 3 / Selected Setup (2 Lines, Verified EU
+Stock 2026-12-18):**
 
 * *Estimated total (excl. shipping):* **~€152–€164 [TTC](#ht-and-ttc)**
   complete (~€100 for SVB `52910` + ~€52–€64 for Line 2; Siemens `5SV1` +
@@ -595,7 +595,7 @@ emergency battery charging at anchor). All evaluated [RCDs](#rcd) and
 
 | Device | Real 30mA Trip @ 120V / 60 Hz | `TEST` Button @ 120V (Datasheet) |
 | :--- | :--- | :--- |
-| **Siemens `5SV1316-6KK16` / `7KK16`** *(Option 3)* | **Yes** (voltage-independent, 50/60 Hz) | **No** — min test voltage **195 V** (test periodically on 230V shore power) |
+| **Siemens `5SV1316-6KK16` / `7KK16`** *(Alt. 3)* | **Yes** (voltage-independent, 50/60 Hz) | **No** — min test voltage **195 V** (test periodically on 230V shore power) |
 | **ABB `DS202C C16 A30`** *(Alt. 2A)* | **Yes** (voltage-independent, 50/60 Hz) | **Yes** — official ABB catalog `2CSC422004B0203.pdf` p. 9: **`110...253 V`** |
 | **Schneider Acti9 iC60 `A9D27216`** *(Alt. 2B)* | **Yes** (voltage-independent; rated 50 Hz) | **No** — 230V test circuit (test periodically on 230V shore power) |
 | **ABB `F202 A-25/0.03`** / **Schneider `A9R21225`** *(Alt. 1)* | **Yes** (voltage-independent, 50/60 Hz) | **Not guaranteed** on standard 230V SKUs *(ABB offers a `110V` variant `2CSF202199R1250`)* |
