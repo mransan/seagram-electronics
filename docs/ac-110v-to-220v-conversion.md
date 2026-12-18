@@ -8,6 +8,53 @@ inlets) to European **220V–230V / 50 Hz** shore power (dual 16A inlets)
 All technical acronyms and abbreviations used below are defined in the
 [Acronyms & Glossary](#acronyms--glossary) section at the end of this document.
 
+## Table of Contents
+
+* [Conversion Status Overview](#conversion-status-overview)
+* [Shore Connection](#shore-connection)
+* [Breaker Panel LEDs](#breaker-panel-leds)
+  * [Root Cause of Failure on 220V](#root-cause-of-failure-on-220v)
+  * [Fix & Current Status](#fix--current-status)
+* [Plugs](#plugs)
+  * [Current Setup (110V US-Wired Boat)](#current-setup-110v-us-wired-boat)
+  * [Why It Does Not Work on 220V–230V](#why-it-does-not-work-on-220v230v)
+  * [Why a 1-Gang French Box Does Not
+    Fit](#why-a-standard-1-gang-french-box-does-not-directly-fit)
+  * [Solutions](#solutions)
+    * [Option 1 — Vertical 2-Gang French
+      Box](#option-1--enlarge-to-a-vertical-2-gang-french-box-off-the-shelf-fr)
+    * [Option 2 — Trim Bezel + 1-Gang French
+      Box](#option-2--trim-bezel--standard-1-gang-french-box)
+    * [Option 3 — US Box + BTicino
+      Anthracite](#option-3--us-blue-box-with-bticino-livinglight-anthracite)
+    * [Option 4 — Leviton 250V
+      Drop-In](#option-4--drop-in-us-250v-non-gfci-receptacles-leviton-decora)
+    * [Option 5 — US Box + Legrand
+      Arteor](#option-5--french-2pt-outlet-in-us-box-legrand-arteor)
+* [Breakers (Overcurrent & Leakage)](#breakers-overcurrent-and-current-leakage)
+  * [Current US Approach](#current-us-approach-implemented-on-the-boat)
+  * [Why It Does Not Work in
+    Europe](#why-it-does-not-work-in-europe-230v-shore-power-no-transformer)
+  * [Compliance Options Evaluated](#compliance-options-evaluated)
+    * [Alternative 1 — UL 489 MCB + 2P
+      RCD](#alternative-1--dual-abyc-e-11-ul-489--iso-13297-din-rail-option)
+    * [Alternative 2 — True 2P RCBOs (ABB /
+      Schneider)](#alternative-2--single-unit-true-2p-iec-61009-1-option)
+  * [Selected Solution (Option 3): SVB + Siemens
+    5SV1](#selected-solution-option-3-svb-marine-siemens-5sv1-setup)
+  * [110V / 60 Hz & Honda Generator
+    Operation](#110v--60-hz-operation--emergency-portable-generator-honda)
+* [French & European Sourcing](#french--european-sourcing)
+  * [Selected Conversion Components](#selected-conversion-components)
+  * [Wall Plug Options](#wall-plug-options)
+  * [Alternative True 2-Pole
+    Breakers](#alternative-true-2-pole-breaker-components)
+* [Installation & Commissioning
+  Checklist](#installation--commissioning-checklist)
+* [Acronyms & Glossary](#acronyms--glossary)
+
+---
+
 ## Conversion Status Overview
 
 | Subsystem | Original US Setup (110V–120V) | Target EU Setup (220V–230V) | Status |
