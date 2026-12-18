@@ -463,23 +463,42 @@ Key safety rules when running the 110V Honda generator at anchor:
   Plug a standard **Neutral–Ground bonding plug** ([NEMA](#nema) 5-15P with
   only Neutral and Ground bridged, Hot unconnected) into the Honda's spare 120V
   socket so the bond sits **upstream** of the boat's `5SV1` [RCBO](#rcbo).
-* **Battery Charger & Panel Discipline:** Confirm the onboard battery charger
-  is universal auto-ranging (e.g., 90–265V [AC](#ac-and-dc), 45–65 Hz) and
+* **Battery Charger & Panel Discipline:** Seagram's onboard battery charger is
+  confirmed dual-voltage compatible (110V–230V [AC](#ac-and-dc)); keep draw
   within the Honda's continuous wattage limit (~900–1,000 W; throttle charger
   output if needed). Switch **OFF** all other [AC](#ac-and-dc) branch breakers
   before starting the generator — especially 230V-only motor/compressor loads —
   leaving **only the Battery Charger** breaker ON.
-* **Cheapest Adapter Cord (Reusing the Existing EU Shore Cord):** Rather than
-  buying an expensive Marinco 16A female connector, build a short, clearly
-  labeled pigtail adapter: **[NEMA](#nema) 5-15P male → blue [CEE
-  P17](#cee-p17-iec-60309) 16A FEMALE coupler** (tagged `110V HONDA GENERATOR —
-  CHARGER BREAKER ONLY`). The boat's existing European shore-power cord (whose
-  dock end is a blue [CEE P17](#cee-p17-iec-60309) **male** plug) plugs
-  straight into this female coupler.
+* **Cheapest Adapter Cord (DIY, Reusing the Existing EU Shore Cord):**
+  Ready-made `NEMA 5-15P male → CEE P17 16A blue female` pigtails are not sold
+  off the shelf in Europe (they cross US 125V household and EU 230V industrial
+  standards), so build a short, clearly labeled DIY pigtail (~€10–€12, tagged
+  `110V HONDA GENERATOR — CHARGER BREAKER ONLY`). The boat's existing European
+  shore-power cord (whose dock end is a blue [CEE P17](#cee-p17-iec-60309)
+  **male** plug) plugs straight into this **female** coupler.
 
 > [!CAUTION] Use a blue [CEE P17](#cee-p17-iec-60309) 16A **FEMALE** coupler on
 > the adapter cord — **never** a male-to-male cord. A male-to-male cord exposes
 > live 120V pins and will not mate with the shore cord's male blue P17 plug.
+
+**DIY Generator Pigtail & Bonding-Plug Parts (Verified 2026-12-18):**
+
+| Part | Model / Spec | Supplier (FR/EU) | Verified Stock & Price | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **Blue [CEE P17](#cee-p17-iec-60309) 16A Female Coupler** | `IDE 2201` ([2P+T](#2pt), 16A, IP44) | Achat-Electrique (FR) | **In stock** — €4.26 [TTC](#ht-and-ttc) | [Achat-Electrique](https://www.achat-electrique.com/fr/4498-fiche-femelle-p17-16a-2pt-220v-etanche-ip44-ide.html) |
+| **Blue [CEE P17](#cee-p17-iec-60309) 16A Female Coupler** *(alt)* | `HABA` P17 16A Female (IP44) | H2R Équipements (FR) | **In stock** — €6.80 [TTC](#ht-and-ttc) | [H2R Équipements](https://www.h2r-equipements.com/adapteur-secteur-cee-de-camping-car-et-van/5372-haba-fiche-femelle-p17-16a.html) |
+| **Molded US [NEMA](#nema) 5-15P → C13 Cord (10A)** *(donor cord)* | Snip off C13 end, wire into P17 | Touslescables (FR) | **In stock** — €5.51 [TTC](#ht-and-ttc) | [Touslescables](https://www.touslescables.com/cable-secteur-us-c13-R5AL-366.html) |
+| **Rewirable 15A [NEMA](#nema) 5-15P Male Plug** *(for N–G bonding plug or 15A cord)* | `Qualtek Q-910` (UL, screw terminals) | Mouser France | Valid catalog [SKU](#sku); verify stock in browser (automated HTTP blocked) | [Mouser France](https://www.mouser.fr/fr/ProductDetail/Qualtek/Q-910?qs=DuoOggApuK%2F3Zz%2FQ7m5KfQ%3D%3D) |
+
+* **Wiring Map (Snipped Donor Cord → Blue P17 Female Coupler):** Crimp ferrules
+  and land US **Black (Hot)** → P17 **`L`**, US **White (Neutral)** → P17
+  **`N`**, and US **Green (Ground)** → P17 **`PE`**. *(A 10A @ 120V = 1,200 W
+  donor cord is sufficient for a ~1 kW Honda; use a 15A rewirable plug + 3G2.5
+  mm² H07RN-F rubber cord for ≥ 2 kW generators.)*
+* **Neutral–Ground Bonding Plug Build:** Inside a rewirable [NEMA](#nema) 5-15P
+  male plug (e.g., `Qualtek Q-910` or a spare US plug from Seagram), bridge
+  only the **Neutral (silver)** and **Ground (green)** screws with a short
+  jumper wire and leave the **Hot (brass)** screw disconnected.
 
 ---
 
