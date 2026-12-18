@@ -380,17 +380,18 @@ assembly:
 
 ### Current US Approach Implemented on the Boat
 
-* The boat has a US-style main [AC](#ac-and-dc) panel equipped with double-pole
-  main breakers (typically rated for 30A at 120V), single-pole branch breakers,
-  a reverse polarity indicator light (wired between Neutral and Ground), an
-  **inline fuse right after the shore-power inlet**, and a galvanic isolator at
-  the shore-power inlet.
-* In the original 120V US build, that inline inlet fuse satisfied the legacy
-  [ABYC E-11](#abyc-e-11) 10-foot (3 m) feeder overcurrent rule
-  (`E-11.10.2.8.3`, when the main panel is > 10 ft from the inlet), paired with
-  the panel's reverse-polarity light and local 120V [GFCI](#gfci) wall outlets
-  for ground-fault protection *(note: modern post-2009 [ABYC E-11](#abyc-e-11)
-  additionally mandates a 30mA [ELCI](#elci) at the shore-power entry)*.
+* **Seagram (2006 build)** has a US-style main [AC](#ac-and-dc) panel equipped
+  with double-pole main breakers (typically rated for 30A at 120V), single-pole
+  branch breakers, a reverse polarity indicator light (wired between Neutral
+  and Ground), an **inline fuse right after the shore-power inlet**, and a
+  galvanic isolator at the shore-power inlet.
+* Because Seagram was built in **2006 (pre-2009 [ABYC E-11](#abyc-e-11)
+  update)**, this original US architecture — pairing the inline inlet fuse
+  (10-foot / 3 m feeder overcurrent rule `E-11.10.2.8.3`), the reverse-polarity
+  indicator light, and local 120V [GFCI](#gfci) wall outlets — **met [ABYC
+  E-11](#abyc-e-11) when built, but no longer meets modern post-2009 [ABYC
+  E-11](#abyc-e-11)**, which added mandatory 30mA [ELCI](#elci) protection at
+  the shore-power entry (`E-11.11.1`).
 
 ### Why It Does Not Work in Europe (230V Shore Power, No Transformer)
 
@@ -424,11 +425,12 @@ assembly:
 
 ### Compliance Options Evaluated
 
-| Option | Standards / Topology | Representative Parts (per Inlet) | Enclosure Size |
+| Technology & Key Features | European Standard ([ISO 13297](#iso-13297)) | [ABYC](#abyc-e-11) Compliance ([ABYC E-11](#abyc-e-11)) | Representative Parts |
 | :--- | :--- | :--- | :--- |
-| **Dual [ABYC E-11](#abyc-e-11) + [ISO 13297](#iso-13297) [DIN-Rail](#din-rail)** | True [2P](#1pn-and-2p) (2 protected poles) [UL 489](#ul-489) + [IEC 60947-2](#iec-60947-2-and-iec-61009-1) [MCB](#mcb) + [2P](#1pn-and-2p) 30mA [Type A](#type-a) [RCD](#rcd) | [MCB](#mcb): ABB `SU202M-C16` (`2CDS272337R0164`) or Schneider Multi9 `C60BP` 15A (`M9F42215`); [RCD](#rcd): ABB `F202 A-25/0.03` (`2CSF202101R1250`) or Schneider Acti9 iID `A9R21225` | 12-module [IP65](#ip65-and-ip68) box |
-| **Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) ([IEC 61009-1](#iec-60947-2-and-iec-61009-1))** | Compact 2-module true [2P](#1pn-and-2p) (2 protected poles) 16A 30mA [Type A](#type-a) [RCBO](#rcbo) | ABB `DS202C C16 A30` (`2CSR252140R1164`, 110V `TEST`: Yes) or Schneider `A9D27216` (110V `TEST`: No) | 6- or 8-module [IP65](#ip65-and-ip68) box |
-| **Selected: SVB Marine Siemens 5SV1 Box** | 2× slim 1-module **[1P+N](#1pn-and-2p)** 16A 30mA [Type A](#type-a) [RCBOs](#rcbo) switching [L+N](#l-n-and-pe) | Pre-installed Siemens `5SV1` + added Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) inside SVB Art. `52910` | Compact [IP65](#ip65-and-ip68) box |
+| **Alt. 1 — Separate True [2P](#1pn-and-2p) [MCB](#mcb) + [2P](#1pn-and-2p) [RCD](#rcd):** 2 protected poles, 16A (or 15A) [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a); dual-certified [UL 489](#ul-489) + [IEC 60947-2](#iec-60947-2-and-iec-61009-1) [MCB](#mcb); largest footprint (4 mod/line, 12-mod [IP65](#ip65-and-ip68) box) | **Yes** | **Partial / Closest match** — [UL 489](#ul-489) [2P](#1pn-and-2p) [MCB](#mcb) meets overcurrent rules; [IEC](#iec-60947-2-and-iec-61009-1) 30mA [RCD](#rcd) matches [ELCI](#elci) trip curve *(strict `E-11.11.1` requires UL-listed [ELCI](#elci))* | [MCB](#mcb): ABB `SU202M-C16` (`2CDS272337R0164`) or Schneider `C60BP` 15A (`M9F42215`); [RCD](#rcd): ABB `F202 A-25/0.03` or Schneider `A9R21225` |
+| **Alt. 2A — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (110V `TEST`):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **only option whose `TEST` button works on 110V** (`110–253 V`); 2 mod/line (6–8 mod [IP65](#ip65-and-ip68) box) | **Yes** | **No** *(formal UL listing)* — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, though functionally equivalent (true [2P](#1pn-and-2p), 30mA, 50/60 Hz, 110V `TEST` works) | 2× ABB `DS202C C16 A30` (`2CSR252140R1164`) + Legrand Plexo³ `001906` *(~€771 [TTC](#ht-and-ttc) complete)* |
+| **Alt. 2B — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (230V `TEST`, Budget):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA **[Type A](#type-a)-SI** (super-immunized against charger/inverter nuisance trips), 10 kA; **~3× cheaper than 2A**; 230V-only `TEST`; 2 mod/line (6–8 mod box) | **Yes** | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only (not [UL 489](#ul-489) / UL [ELCI](#elci)), rated 220–240V 50 Hz, `TEST` button requires 230V | 2× Schneider Acti9 iC60 `A9D27216` + Legrand Plexo³ `001906` *(~€293 [TTC](#ht-and-ttc) complete)* |
+| **Option 3 (Selected) — Slim [`1P+N`](#1pn-and-2p) [RCBO](#rcbo):** 1 protected pole + switched neutral (`L+N` disconnect), 16A [B16/C16](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **cheapest & ultra-compact** (1 mod/line in pre-wired 4-mod [IP65](#ip65-and-ip68) box); `TEST` ≥ 195 V | **Yes (with polarity check)** — requires 230V reverse-polarity indicator because Neutral has no overcurrent trip | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, only 1 protected pole (vs. [2P](#1pn-and-2p) shore-inlet requirement), and `TEST` requires ≥ 195 V | SVB Art. `52910` (pre-installed 1× Siemens `5SV1`) + 1× Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `7KK16` ([C16](#b-curve-and-c-curve)) *(~€152–€164 [TTC](#ht-and-ttc) complete)* |
 
 #### Alternative 1 — Dual ABYC E-11 (UL 489) + ISO 13297 DIN-Rail Option
 
