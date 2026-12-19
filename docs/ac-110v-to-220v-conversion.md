@@ -624,10 +624,6 @@ Key safety rules when running the 110V Honda generator at anchor:
   shore-power cord (whose dock end is a blue [CEE P17](#cee-p17-iec-60309)
   **male** plug) plugs straight into this **female** coupler.
 
-> [!CAUTION] Use a blue [CEE P17](#cee-p17-iec-60309) 16A **FEMALE** coupler on
-> the adapter cord — **never** a male-to-male cord. A male-to-male cord exposes
-> live 120V pins and will not mate with the shore cord's male blue P17 plug.
-
 **DIY Generator Pigtail & Bonding-Plug Parts (Verified 2026-12-18):**
 
 | Part | Model / Spec | Supplier (FR/EU) | Verified Stock & Price | Link |
