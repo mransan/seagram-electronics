@@ -31,6 +31,8 @@ All technical acronyms and abbreviations used below are defined in the
       Drop-In](#option-4--drop-in-us-250v-non-gfci-receptacles-leviton-decora)
     * [Option 5 — US Box + Legrand
       Arteor](#option-5--french-2pt-outlet-in-us-box-legrand-arteor)
+  * [Wet-Location Outlets (Head & Galley) — Removal & Blank
+    Covers](#wet-location-outlets-head--galley--removal--blank-covers)
 * [Breakers (Overcurrent & Leakage)](#breakers-overcurrent-and-current-leakage)
   * [Current US Approach](#current-us-approach-implemented-on-the-boat)
   * [Why It Does Not Work in
@@ -317,6 +319,21 @@ and draw < 0.05 W in standby:
   socket squarely over the `B114R-UPC`'s **69.5 mm deep center cavity** away
   from the 40 mm corner tabs *(symmetrical look, though less commonly stocked
   than `LN4703` + `LNA4803AR` + `L4950`)*.
+* **Tight Cabinetry / Trim Clearance — 3D-Printed Narrow Cover Plate:** While
+  the factory `LNA4803AR` plate is **`120 × 86 mm`**, the underlying `LN4703`
+  support frame is only **`106 × 71 mm`** (close to a US Decora plate at `114.3
+  × 69.8 mm`). Where adjacent teak molding blocks the 120 × 86 mm plate, it is
+  straightforward to 3D-print a custom snap-on trim plate (flat plate with a
+  `66 × 44 mm` window and 4 perimeter clip tabs matching `LN4703`, or simply
+  trimming/sanding 2–4 mm off a factory `LNA4803AR`) down to **`~108–110 ×
+  73–75 mm`**, saving ~10–12 mm on each axis.
+  * **Filament Safety Requirement (Never Use PLA):** Because this sits around
+    live 230V wiring inside a warm boat cabin, **do not use PLA** (softens at
+    ~55–60 °C and is flammable). Print exclusively in a **UL 94 V-0
+    flame-retardant filament** (e.g., **Prusament PETG V0**, **FR-ABS**, or
+    **PC-FR**). The printed cover acts purely as cosmetic trim over the
+    CE-certified `LN4703` frame and `L4140/16` socket body (which carry all
+    electrical insulation and plug-insertion forces).
 
 > [!TIP] **Pre-Order & Marine Wiring Checks for `B114R-UPC` (14 cu. in.):** 1.
 > **Test-fit one box first:** Order a single test kit (`LN4703` + `LNA4803AR` +
@@ -373,6 +390,32 @@ assembly:
 > Arteor [SKU](#sku) not stocked on mainstream French retail websites and
 > typically requires special ordering through a Legrand distributor (e.g.,
 > Rexel or Sonepar).
+
+### Wet-Location Outlets (Head & Galley) — Removal & Blank Covers
+
+Per **[ABYC E-11](#abyc-e-11) (`E-11.13.3.5`)**, [AC](#ac-and-dc) receptacles
+installed in a **head, galley, machinery space, or weather deck** require
+localized **5 mA Type A [GFCI](#gfci)** personnel protection in addition to
+whole-boat 30mA [ELCI](#elci)/[RCBO](#rcbo) protection. Because 230V wall
+outlets do not include built-in 5 mA [GFCI](#gfci) protection, Seagram's **head
+and galley outlets will be decommissioned and removed**:
+
+* **Reference:** [Blue Sea Systems — Understanding ELCIs and GFCIs](
+  https://www.bluesea.com/support/articles/AC_Circuits/1381/AC_Ground_Faults_the_Boater_and_ABYC-Understanding_Equipment_Leakage_Circuit_Interrupters_%5BELCIs%5D_and_Ground_Fault_Circuit_Interrupters_%5BGFCIs%5D_to_make_your_boat_safer)
+
+* **Daisy-Chain Pass-Through Wiring:** Remove each 125V receptacle and join its
+  incoming and outgoing `L`, `N`, and `PE` conductors inside the existing
+  `Carlon B114R-UPC` box using **WAGO `221-412`** (2-port) or **`221-413`**
+  (3-port) lever connectors. Keep each junction box **accessible** behind a
+  removable screw-on blank cover plate (never permanently glue or glass over a
+  live splice).
+* **Blank Cover Plate Sourcing (Fits `Carlon B114R-UPC` 83.34 mm Screws):**
+
+| Cover Plate Option | Ref / Size | Supplier | Verified Stock & Price | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **BTicino 503 Solid Blank Cover** *(recommended, paintable, single-cart Elettronew)* | `503EC` (`114 × 80 mm`, 83.5 mm bolt-on) | Elettronew (IT/FR) | **In stock** — €1.34 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-couvercle-pour-boite-a-3-places-encastree-ou-murale-a-peindre-503ec-1376.html) |
+| **BTicino Livinglight Anthracite Blank Set** *(matches Opt. 3 outlets)* | `LN4703` + `LNA4803AR` + 3× `L4950` (`120 × 86 mm`) | Elettronew (IT/FR) | **In stock** — €12.11 [TTC](#ht-and-ttc) total | [Elettronew (`LN4703`)](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
+| **US 1-Gang Blank Plate on Amazon.fr** *(US import listings only)* | Leviton `88014` (White) / `88014-E` or `PJ13-E` (Black, `114 × 70 mm`) | Amazon.fr | Not natively stocked in FR; check US-import listings in browser *(Amazon blocks automated checks)* | Search `"Leviton 88014"` on `amazon.fr` *(avoid French `86 × 86 mm` / 60 mm plates — will not fit `B114R-UPC`)* |
 
 ---
 
@@ -706,6 +749,7 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(Opt. 3 alt)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
 | **BTicino Livinglight Anthracite 20W USB-C [PD](#usb-pd) (1 mod)** *(Opt. 3 optional)* | `L4192C` | Elettronew (IT/FR) | **In stock** — €20.68 [TTC](#ht-and-ttc) (100–240V 50/60 Hz) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
 | **BTicino Livinglight 1-Mod Anthracite Blank** *(Opt. 3)* | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
+| **BTicino 503 Solid Blank Junction Cover** *(head/galley removal)* | `503EC` (`114 × 80 mm`, paintable) | Elettronew (IT/FR) | **In stock** — €1.34 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-couvercle-pour-boite-a-3-places-encastree-ou-murale-a-peindre-503ec-1376.html) |
 | **Legrand Batibox + Dooxie / Céliane** *(Opt. 1 & 2)* | 1- or 2-gang French boxes & sockets | Leroy Merlin / Castorama / Bricoman (FR) | Widely stocked off the shelf across France | Local French DIY stores |
 | **Legrand Arteor US Support Frame** *(Opt. 5)* | `576040` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€3.40 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€2.80 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664429-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/frame-3-modules-fixation-a-vis-2-x4-us-italie-n-f-b-674654) |
 | **Legrand Arteor French [2P+T](#2pt) 16A Socket** *(Opt. 5)* | `572021` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€8.22 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€8.20 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664216-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/prise-de-courant-2p-t-10-16a-a-eclipses-arteor-carre-blanc-674442) |
@@ -755,6 +799,11 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
   [AC](#ac-and-dc) models (`8134` / `8166` / `8167`), install them on the
   [AC](#ac-and-dc) panel, and replace the 120V reverse-polarity lamp with a
   230V-rated equivalent.
+* [ ] Decommission and remove the wet-location **head** and **galley** outlets
+  ([ABYC E-11](#abyc-e-11) `E-11.13.3.5`), splice daisy-chain pass-through
+  wires inside each `Carlon B114R-UPC` box with WAGO `221` lever connectors,
+  and close with removable blank cover plates (`BTicino 503EC`, Anthracite
+  3-blank set, or US 1-gang blank plate).
 * [ ] Test-fit one BTicino Livinglight Option 3 kit (`LN4703` + `LNA4803AR` +
   `L4140/16` + `L4192C` / `L4950`) inside the tightest daisy-chained Carlon
   `B114R-UPC` box (`69.5 mm` center / `40 mm` corners, `14 cu. in.`) to confirm
