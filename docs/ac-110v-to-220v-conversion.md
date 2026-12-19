@@ -428,8 +428,8 @@ assembly:
 | Technology & Key Features | European Standard ([ISO 13297](#iso-13297)) | [ABYC](#abyc-e-11) Compliance ([ABYC E-11](#abyc-e-11)) | Representative Parts |
 | :--- | :--- | :--- | :--- |
 | **Alt. 1 — Separate True [2P](#1pn-and-2p) [MCB](#mcb) + [2P](#1pn-and-2p) [RCD](#rcd):** 2 protected poles, 16A (or 15A) [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a); dual-certified [UL 489](#ul-489) + [IEC 60947-2](#iec-60947-2-and-iec-61009-1) [MCB](#mcb); largest footprint (4 mod/line, 12-mod [IP65](#ip65-and-ip68) box) | **Yes** | **Partial / Closest match** — [UL 489](#ul-489) [2P](#1pn-and-2p) [MCB](#mcb) meets overcurrent rules; [IEC](#iec-60947-2-and-iec-61009-1) 30mA [RCD](#rcd) matches [ELCI](#elci) trip curve *(strict `E-11.11.1` requires UL-listed [ELCI](#elci))* | [MCB](#mcb): ABB `SU202M-C16` (`2CDS272337R0164`) or Schneider `C60BP` 15A (`M9F42215`); [RCD](#rcd): ABB `F202 A-25/0.03` or Schneider `A9R21225` |
-| **Alt. 2A — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (110V `TEST`):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **only option whose `TEST` button works on 110V** (`110–253 V`); 2 mod/line (4-mod compact [IP65](#ip65-and-ip68) box) | **Yes** | **No** *(formal UL listing)* — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, though functionally equivalent (true [2P](#1pn-and-2p), 30mA, 50/60 Hz, 110V `TEST` works) | 2× ABB `DS202C C16 A30` (`2CSR252140R1164`) + BTicino `F107N4D` *(~€757 [TTC](#ht-and-ttc) complete)* |
-| **Alt. 2B — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (230V `TEST`, Single-Cart Elettronew):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 6 kA; **~3× cheaper than 2A** and ships in one Elettronew cart with BTicino outlets; `TEST` ≥ 195 V; 2 mod/line (4-mod compact box) | **Yes** | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only (not [UL 489](#ul-489) / UL [ELCI](#elci)), rated 50 Hz, `TEST` button requires ≥ 195 V | 2× Siemens `5SU1326-7FP16` + BTicino `F107N4D` + 4× Cembre `1900.M20/X` *(~€277 [TTC](#ht-and-ttc) complete)* |
+| **Alt. 2A — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (110V `TEST`):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **only option whose `TEST` button works on 110V** (`110–253 V`); 2 mod/line (4-mod compact [IP65](#ip65-and-ip68) box) | **Yes** | **No** *(formal UL listing)* — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, though functionally equivalent (true [2P](#1pn-and-2p), 30mA, 50/60 Hz, 110V `TEST` works) | 2× ABB `DS202C C16 A30` (`2CSR252140R1164`) + BTicino `F107N4D` *(~€762–€802 [TTC](#ht-and-ttc) complete)* |
+| **Alt. 2B — Single-Unit True [2P](#1pn-and-2p) [RCBO](#rcbo) (230V `TEST`, Single-Cart Elettronew):** 2 protected poles, 16A [C-curve](#b-curve-and-c-curve), 30mA [Type A](#type-a), 6 kA; **~3× cheaper than 2A** and ships in one Elettronew cart with BTicino outlets; `TEST` ≥ 195 V; 2 mod/line (4-mod compact box) | **Yes** | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only (not [UL 489](#ul-489) / UL [ELCI](#elci)), rated 50 Hz, `TEST` button requires ≥ 195 V | 2× Siemens `5SU1326-7FP16` + BTicino `F107N4D` + flat `M32` or sealed `M25` glands *(~€282–€322 [TTC](#ht-and-ttc) complete)* |
 | **Alt. 3 (Selected) — Slim [`1P+N`](#1pn-and-2p) [RCBO](#rcbo):** 1 protected pole + switched neutral (`L+N` disconnect), 16A [B16/C16](#b-curve-and-c-curve), 30mA [Type A](#type-a), 50/60 Hz; **cheapest & ultra-compact** (1 mod/line in pre-wired 4-mod [IP65](#ip65-and-ip68) box); `TEST` ≥ 195 V | **Yes (with polarity check)** — requires 230V reverse-polarity indicator because Neutral has no overcurrent trip | **No** — [IEC 61009-1](#iec-60947-2-and-iec-61009-1) only, only 1 protected pole (vs. [2P](#1pn-and-2p) shore-inlet requirement), and `TEST` requires ≥ 195 V | SVB Art. `52910` (pre-installed 1× Siemens `5SV1`) + 1× Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `7KK16` ([C16](#b-curve-and-c-curve)) *(~€152–€164 [TTC](#ht-and-ttc) complete)* |
 
 #### Alternative 1 — Dual ABYC E-11 (UL 489) + ISO 13297 DIN-Rail Option
@@ -475,14 +475,18 @@ Two clear sub-options cover whether the `TEST` button must work on 110V:
   [B-curve](#b-curve-and-c-curve) — not true [2P](#1pn-and-2p) overcurrent
   protection.)*
 
-**Complete Part List — Alternative 2 (2 Lines, Verified EU Stock 2026-12-19):**
+**Complete Part List — Alternative 2 (2 Lines, Assumed `10/3` [AWG](#awg) Flat
+Ancor Cable `6 × 17 mm`, Verified EU Stock 2026-12-19):**
 
-* *Estimated total (excl. shipping):* **~€757 [TTC](#ht-and-ttc)** for
-  **Sub-option 2A** (ABB `DS202C`, 110V `TEST`: **Yes**) or **~€277
-  [TTC](#ht-and-ttc)** for **Sub-option 2B** (Siemens `5SU1326-7FP16`, 110V
-  `TEST`: **No**, saves ~€480 [TTC](#ht-and-ttc); **~€275.71
-  [TTC](#ht-and-ttc)** ships in one Elettronew cart alongside BTicino outlets,
-  plus €1.45 for 2.5 mm² ferrules).
+* *Estimated total (excl. shipping):*
+  * **Sub-option 2A (ABB `DS202C`, 110V `TEST`: Yes):** **~€762
+    [TTC](#ht-and-ttc)** with round `M25` + sealant, or **~€802
+    [TTC](#ht-and-ttc)** with true flat [IP68](#ip65-and-ip68) `M32` glands.
+  * **Sub-option 2B (Siemens `5SU1326-7FP16`, 110V `TEST`: No):** **~€282
+    [TTC](#ht-and-ttc)** with round `M25` + sealant (**~€277.11
+    [TTC](#ht-and-ttc)** ships in one Elettronew cart alongside BTicino
+    outlets, plus €4.56 for `6 mm²` ferrules), or **~€322 [TTC](#ht-and-ttc)**
+    with true flat [IP68](#ip65-and-ip68) `M32` glands.
 
 | Qty | Component | Model / Reference | 110V `TEST` | Supplier (FR/EU) | Verified Stock & Unit Price | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -490,15 +494,35 @@ Two clear sub-options cover whether the `TEST` button must work on 110V:
 | **2×** | **Sub-option 2B: True [2P](#1pn-and-2p) [RCBO](#rcbo) (6 kA, C16, [Type A](#type-a))** | Siemens `5SU1326-7FP16` | **No** *(≥ 195 V)* | Elettronew (IT/FR) | **In stock** — €127.30 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/interrupteurs-magnetothermique-differentiels-siemens/magnetothermique-differentiel-siemens-2p-16a-30ma-6ka-2m-type-a-41349.html) |
 | **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (4 mod, compact)** | BTicino Idroboard `F107N4D` (`200 × 128 × 115.6 mm`) | — | Elettronew (IT/FR) | **In stock** — €18.55 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/tableaux-electriques/bticino-tableau-mural-renforce-ip65-4-modules-f107n4d-11063.html) |
 | **1×** | **[IP65](#ip65-and-ip68) [DIN-Rail](#din-rail) Box (6 mod, wider)** *(alt)* | Schneider `10313` (`200 × 159 × 112 mm`) or BTicino `F107N6D` (`200 × 164 × 115.6 mm`) | — | Elettronew (IT/FR) | **In stock** — €22.28 / €18.55 [TTC](#ht-and-ttc) | [Schneider 10313](https://www.elettronew.com/fr/tableaux-electriques/tableau-mural-schneider-6-modules-ip65-porte-transparente-10313-14372.html) / [BTicino F107N6D](https://www.elettronew.com/fr/tableaux-electriques/bticino-tableau-mural-renforce-ip65-6-modules-f107n6d-11064.html) |
-| **4×** | **[IP68](#ip65-and-ip68) Cable Glands ([`M20`](#pg16-and-m20), 7–13 mm, + locknuts)** | Cembre Maxiblock `1900.M20/X` | — | Elettronew (IT/FR) | **In stock** — €0.64 [TTC](#ht-and-ttc) ea | [Elettronew](https://www.elettronew.com/fr/accessoires-pour-tuyauterie-externe/presse-etoupe-cembre-maxiblock-m20x1-5-ip68-1900-m20-x-43412.html) |
-| **1×** | **2.5 mm² Insulated Wire Ferrules (×30)** | GoTronic `EC250` *(or local DIY pack)* | — | GoTronic (FR) | **In stock** — €1.45 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-30-embouts-2-50mm-ec250-14998.htm) |
+| **4×** | **Gland Opt. A: True Flat-Cable [IP68](#ip65-and-ip68) Gland (`M32`, `15–20 × 3–7 mm`)** | LAPP `SKINTOP® FLAT M32` (`53119376` + 4× `M32` locknuts `52103050`) | — | Comptoir du Câble (FR) | **In stock** — €9.60 [TTC](#ht-and-ttc) ea *(excl. ~€1.50 locknuts)* | [Comptoir du Câble](https://www.comptoir-du-cable.com/produits-base-kits/344-SKNTP-FLT.html) |
+| **4×** | **Gland Opt. B: Round `M25` Gland + Sealant (`10–17 mm`, + locknut)** *(single-cart Elettronew)* | Cembre Maxiblock `1900.M25/X` + butyl tape (`3M 2228`) or marine silicone | — | Elettronew (IT/FR) | **In stock** — €0.99 [TTC](#ht-and-ttc) ea | [Elettronew](https://www.elettronew.com/fr/accessoires-pour-tuyauterie-externe/presse-etoupe-cembre-maxiblock-m25x1-5-ip68-1900-m25-x-43413.html) |
+| **1×** | **`6 mm²` Insulated Wire Ferrules (×100, for `10 AWG = 5.26 mm²`)** | Achat-Electrique `6 mm²` (green) or Klauke `475/12` | — | Achat-Electrique (FR) / Elektro-Wandelt (DE) | **In stock** — €4.56 [TTC](#ht-and-ttc) (FR) / €6.48 (DE) | [Achat-Electrique](https://www.achat-electrique.com/fr/5645-embout-de-cablage-fil-souple-6mm-vert-100-pieces.html) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Klauke-475-12-Aderendhuelsen-6-00mm-isoliert-100-Stueck.html) |
 
-*(Note on `F107N4D` gland layout: Because `F107N4D` is a compact `128 mm` wide,
-mount the 4× [IP68](#ip65-and-ip68) [`M20`](#pg16-and-m20) glands **2 on top +
-2 on the bottom** rather than all 4 along one edge — or step up to the 6-module
-`10313` / `F107N6D` if all 4 cables must enter from one side. Keep
-[PE](#l-n-and-pe) earth wires routed through the galvanic isolator outside both
-[RCBOs](#rcbo).)*
+> [!NOTE] **Flat Ancor Triplex Cable (`10/3` [AWG](#awg) Assumed = `6 × 17
+> mm`), Glands & Ferrules:** Standard round [`M20`](#pg16-and-m20) glands (7–13
+> mm) will **not** fit flat Ancor `10/3` (`6 × 17 mm`) or `12/3` (`6 × 14 mm`)
+> marine cable and cannot seal a flat jacket: * **Gland Opt. A (`LAPP 53119376`
+> `M32`):** True [IP68](#ip65-and-ip68) (5 bar) slotted flat-cable elastomer
+> seal (`15–20 × 3–7 mm`); preserves full [IP65](#ip65-and-ip68) washdown
+> protection on `10/3` flat Ancor. * **Gland Opt. B (`Cembre 1900.M25/X` +
+> sealant):** Budget single-cart Elettronew option for a **dry interior
+> locker** (`10–17 mm` bore clears the `17 mm` cable width); wrap a round
+> collar of **self-amalgamating butyl tape** (`3M Scotch 2228`) or seal the
+> flat-side gaps with **marine neutral-cure silicone / Sikaflex** inside the
+> gland throat *(good drip/dust seal, though not formally certified
+> [IP65](#ip65-and-ip68) under water jets)*. * **Layout & Short-Jumper Tip:**
+> On the compact `128 mm`-wide `F107N4D` box, mount the 4 glands **2 on top + 2
+> on the bottom** (both `M25` and `M32` pairs fit comfortably). If mounting
+> right beside the Marinco inlets, you can also wire the two short inlet →
+> [RCBO](#rcbo) jumpers in round `3G2.5 mm²` `H07RN-F` cable (using standard
+> round [`M20`](#pg16-and-m20) glands) so only **2×** flat/`M25` glands are
+> needed on the outgoing Ancor side. * **Verify Actual Gauge on Board:** If the
+> Ancor jacket reads **`12/3` [AWG](#awg)** (`6 × 14 mm`, `3.31 mm²`), use `4
+> mm²` ferrules (and `LAPP SKINTOP® FLAT M25` `53119375`, `11–16 × 3–6 mm`,
+> fits); if **`14/3` [AWG](#awg)** (`2.08 mm²`), use `2.5 mm²` ferrules. Both
+> Siemens `5SU1`/`5SV1` (up to `10 mm²`) and ABB `DS202C` (up to `25 mm²`)
+> accept `10` [AWG](#awg) directly. Keep [PE](#l-n-and-pe) earth wires routed
+> through the galvanic isolator outside both [RCBOs](#rcbo).
 
 #### Alternative 3 — SVB Marine Siemens 5SV1 Setup (Selected)
 
@@ -542,10 +566,10 @@ Stock 2026-12-18):**
 
 | Qty | Component | Model / Reference | Supplier (FR/EU) | Verified Stock & Unit Price | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1×** | **[IP65](#ip65-and-ip68) Shore-Power Box + Line 1 [RCBO](#rcbo) & 2 Glands** | SVB Marine Art. `52910` (pre-installed 1× Siemens `5SV1`) | SVB Marine (DE/EU) | ~€100 [TTC](#ht-and-ttc) *(user-verified; automated HTTP 403)* | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
+| **1×** | **[IP65](#ip65-and-ip68) Shore-Power Box + Line 1 [RCBO](#rcbo) & 2 Glands** | SVB Marine Art. `52910` (pre-installed 1× Siemens `5SV1`; swap round glands for flat Ancor `10/3`) | SVB Marine (DE/EU) | ~€100 [TTC](#ht-and-ttc) *(user-verified; automated HTTP 403)* | [SVB Marine (IT)](https://www.svb-marine.it/it/siemens-unita-di-alimentazione-da-banchina-30-ma.html) / [SVB24 (NL)](https://www.svb24.nl/nl/siemens-walaansluitingseenheid-30-ma.html) |
 | **1×** | **Line 2 [RCBO](#rcbo) ([1P+N](#1pn-and-2p), 16A, 30mA, [Type A](#type-a), 1 mod)** | Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve)) or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) | Elektro-Wandelt (DE) / Elektrobode (NL) | **In stock** — €46.88 (B16 DE) / €53.98 (C16 DE) / €52.87 (B16 NL) | [Elektro-Wandelt B16](https://www.elektro-wandelt.de/Siemens-5SV1316-6KK16-FI-LS-Schalter-6kA-TypA-30mA-B16.html) / [Elektro-Wandelt C16](https://www.elektro-wandelt.de/Siemens-5SV1316-7KK16-FI-LS-Schalter-6kA-TypA-30mA-C16.html) |
-| **2×** | **[IP68](#ip65-and-ip68) Cable Glands for Line 2** *(match cable OD)* | Spelsberg `KVR M20-MGM` (6–12 mm, + locknut) or GoTronic `PG16` (10–14 mm) | Elektro-Wandelt (DE) / GoTronic (FR) | **In stock** — €4.08 ea (`M20` DE) / €1.60 ea (`PG16` FR) | [Elektro-Wandelt M20](https://www.elektro-wandelt.de/Spelsberg-KVR-M20-MGM-Kabelverschraubung-22742001.html) / [GoTronic PG16](https://www.gotronic.fr/art-presse-etoupe-pg16-6375.htm) |
-| **1×** | **2.5 mm² Insulated Wire Ferrules (×30)** | GoTronic `EC250` | GoTronic (FR) | **In stock** — €1.45 [TTC](#ht-and-ttc) | [GoTronic](https://www.gotronic.fr/art-30-embouts-2-50mm-ec250-14998.htm) |
+| **2–4×** | **Cable Glands for Flat `10/3` Ancor (`6 × 17 mm`)** | **Opt. A:** LAPP `53119376` (`M32` flat [IP68](#ip65-and-ip68)) or **Opt. B:** Cembre `1900.M25/X` (`M25` round + sealant) | Comptoir du Câble (FR) / Elettronew (IT/FR) | **In stock** — €9.60 (`M32` flat) / €0.99 (`M25` round) | [Comptoir du Câble](https://www.comptoir-du-cable.com/produits-base-kits/344-SKNTP-FLT.html) / [Elettronew](https://www.elettronew.com/fr/accessoires-pour-tuyauterie-externe/presse-etoupe-cembre-maxiblock-m25x1-5-ip68-1900-m25-x-43413.html) |
+| **1×** | **`6 mm²` Insulated Wire Ferrules (for `10 AWG`; or `2.5 mm²` for round cable)** | Achat-Electrique `6 mm²` (×100) or Klauke `475/12` | Achat-Electrique (FR) / Elektro-Wandelt (DE) | **In stock** — €4.56 [TTC](#ht-and-ttc) (FR) / €6.48 (DE) | [Achat-Electrique](https://www.achat-electrique.com/fr/5645-embout-de-cablage-fil-souple-6mm-vert-100-pieces.html) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Klauke-475-12-Aderendhuelsen-6-00mm-isoliert-100-Stueck.html) |
 
 > [!CAUTION] **Important Limitation of [`1P+N`](#1pn-and-2p) [RCBOs](#rcbo)
 > Under Reversed Polarity:** Per the Siemens datasheet, `5SV1316-6KK16` (and
@@ -699,7 +723,9 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (110V `TEST`: Yes)** *(Alt. 2A)* | `DS202C C16 A30` (`2CSR252140R1164`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
 | **Siemens True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (110V `TEST`: No)** *(Alt. 2B)* | SENTRON `5SU1326-7FP16` | Elettronew (IT/FR) | **In stock** — €127.30 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/interrupteurs-magnetothermique-differentiels-siemens/magnetothermique-differentiel-siemens-2p-16a-30ma-6ka-2m-type-a-41349.html) |
 | **BTicino Compact 4-Mod [IP65](#ip65-and-ip68) Box** *(Alt. 2)* | Idroboard `F107N4D` (`200 × 128 × 115.6 mm`) | Elettronew (IT/FR) | **In stock** — €18.55 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/tableaux-electriques/bticino-tableau-mural-renforce-ip65-4-modules-f107n4d-11063.html) |
-| **Cembre [IP68](#ip65-and-ip68) [`M20`](#pg16-and-m20) Cable Gland + Locknut** *(Alt. 2)* | Maxiblock `1900.M20/X` (7–13 mm) | Elettronew (IT/FR) | **In stock** — €0.64 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/accessoires-pour-tuyauterie-externe/presse-etoupe-cembre-maxiblock-m20x1-5-ip68-1900-m20-x-43412.html) |
+| **LAPP True Flat-Cable [IP68](#ip65-and-ip68) `M32` Gland** *(Alt. 2/3, Opt. A)* | `SKINTOP® FLAT M32` (`53119376`, `15–20 × 3–7 mm`) | Comptoir du Câble (FR) | **In stock** — €9.60 [TTC](#ht-and-ttc) *(add `M32` locknuts `52103050`)* | [Comptoir du Câble](https://www.comptoir-du-cable.com/produits-base-kits/344-SKNTP-FLT.html) |
+| **Cembre Round [IP68](#ip65-and-ip68) `M25` Gland + Locknut** *(Alt. 2/3, Opt. B + sealant)* | Maxiblock `1900.M25/X` (`10–17 mm`) | Elettronew (IT/FR) | **In stock** — €0.99 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/accessoires-pour-tuyauterie-externe/presse-etoupe-cembre-maxiblock-m25x1-5-ip68-1900-m25-x-43413.html) |
+| **`6 mm²` Insulated Wire Ferrules (×100, for `10 AWG`)** *(Alt. 2/3)* | Achat-Electrique `6 mm²` / Klauke `475/12` | Achat-Electrique (FR) / Elektro-Wandelt (DE) | **In stock** — €4.56 [TTC](#ht-and-ttc) (FR) / €6.48 (DE) | [Achat-Electrique](https://www.achat-electrique.com/fr/5645-embout-de-cablage-fil-souple-6mm-vert-100-pieces.html) / [Elektro-Wandelt](https://www.elektro-wandelt.de/Klauke-475-12-Aderendhuelsen-6-00mm-isoliert-100-Stueck.html) |
 
 ---
 
@@ -714,12 +740,12 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
   `52910` or Alt. 2 box) within 3 m (10 ft) of the inlets and galvanic
   isolator, and remove/replace the legacy 30A shore-inlet inline fuse holder
   (replaced by the 16A [RCBOs](#rcbo)).
-* [ ] Install the second Siemens `5SV1316-6KK16` ([B16](#b-curve-and-c-curve))
-  or `5SV1316-7KK16` ([C16](#b-curve-and-c-curve)) [RCBO](#rcbo) and two
-  [IP68](#ip65-and-ip68) ([`PG16`/`M20`](#pg16-and-m20)) cable glands in the
-  [IP65](#ip65-and-ip68) box.
-* [ ] Terminate all 2.5 mm² stranded conductors with insulated ferrules and
-  torque [RCBO](#rcbo) terminals to **1.2–2.0 Nm**.
+* [ ] Verify actual flat Ancor shore-feeder gauge on board (assumed `10/3`
+  [AWG](#awg) = `6 × 17 mm`), install the matching flat `M32` (`LAPP 53119376`)
+  or sealed round `M25` (`Cembre 1900.M25/X` + butyl tape/silicone) glands,
+  terminate all stranded conductors with matching insulated ferrules (`6 mm²`
+  for `10 AWG`, `4 mm²` for `12 AWG`, `2.5 mm²` for `14 AWG`), and torque
+  [RCBO](#rcbo) terminals to spec (**1.2–2.0 Nm** Siemens / **2.8 Nm** ABB).
 * [ ] Verify Protective Earth ([PE](#l-n-and-pe)) routes through the galvanic
   isolator outside both [RCBOs](#rcbo).
 * [ ] Confirm with a multimeter (power disconnected) that **Neutral and Earth
