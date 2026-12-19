@@ -40,8 +40,8 @@ All technical acronyms and abbreviations used below are defined in the
       RCD](#alternative-1--dual-abyc-e-11-ul-489--iso-13297-din-rail-option)
     * [Alternative 2 — True 2P RCBOs (ABB /
       Siemens)](#alternative-2--single-unit-true-2p-iec-61009-1-option)
-  * [Selected Solution (Alternative 3): SVB + Siemens
-    5SV1](#selected-solution-alternative-3-svb-marine-siemens-5sv1-setup)
+    * [Alternative 3 — SVB + Siemens 5SV1
+      (Selected)](#alternative-3--svb-marine-siemens-5sv1-setup-selected)
   * [110V / 60 Hz & Honda Generator
     Operation](#110v--60-hz-operation--emergency-portable-generator-honda)
 * [French & European Sourcing](#french--european-sourcing)
@@ -500,7 +500,7 @@ mount the 4× [IP68](#ip65-and-ip68) [`M20`](#pg16-and-m20) glands **2 on top +
 [PE](#l-n-and-pe) earth wires routed through the galvanic isolator outside both
 [RCBOs](#rcbo).)*
 
-### Selected Solution (Alternative 3): SVB Marine Siemens 5SV1 Setup
+#### Alternative 3 — SVB Marine Siemens 5SV1 Setup (Selected)
 
 Install the **SVB Marine [IP65](#ip65-and-ip68) Waterproof Shore-Power Box
 (Art. `52910`)** right next to the shore-power inlets and galvanic isolator
