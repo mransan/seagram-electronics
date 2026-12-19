@@ -409,19 +409,20 @@ and galley outlets will be decommissioned and removed**:
   (3-port) lever connectors. Keep each junction box **accessible** behind a
   removable screw-on blank cover plate (never permanently glue or glass over a
   live splice).
-* **Selected BTicino Blank Cover Plates — 1× White + 1× Anthracite (Single Cart
-  on Elettronew, Verified 2026-12-19, Fits `Carlon B114R-UPC` 83.34 mm
-  Screws):**
-  * *Combined total for both boxes:* **€24.14 [TTC](#ht-and-ttc)** using
-    matching BTicino Livinglight 3-blank assemblies in **White** (€12.03) and
-    **Anthracite** (€12.11), **or €13.45 [TTC](#ht-and-ttc)** if using the
-    simpler 1-piece white `503EC` cover (€1.34) for the white location.
-
-| Finish / Box | Qty & Parts | Ref / Size | Verified Stock & Unit Price | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **White (Livinglight set)** | 1× Frame + 1× White Plate + 3× White Blanks | `LN4703` + `LNA4803BI` (`120 × 86 mm`) + 3× `N4950` | **In stock** — €1.86 + €5.28 + 3× €1.63 = **€12.03 [TTC](#ht-and-ttc)** | [Frame `LN4703`](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) / [Plate `LNA4803BI`](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) / [Blank `N4950`](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) |
-| **White (1-piece solid alt)** | 1× Solid White/Paintable 503 Cover | `503EC` (`114 × 80 mm`, 83.5 mm bolt-on) | **In stock** — **€1.34 [TTC](#ht-and-ttc)** | [Elettronew (`503EC`)](https://www.elettronew.com/fr/bticino-light-tech/bticino-couvercle-pour-boite-a-3-places-encastree-ou-murale-a-peindre-503ec-1376.html) |
-| **Anthracite (Livinglight set)** | 1× Frame + 1× Anthracite Plate + 3× Anthracite Blanks | `LN4703` + `LNA4803AR` (`120 × 86 mm`) + 3× `L4950` | **In stock** — €1.86 + €5.36 + 3× €1.63 = **€12.11 [TTC](#ht-and-ttc)** | [Frame `LN4703`](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) / [Plate `LNA4803AR`](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) / [Blank `L4950`](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) |
+* **3D-Printed Blank Cover Plates (1× White + 1× Anthracite, No Frame
+  Needed):** Instead of buying BTicino support frames and blank modules,
+  3D-print two solid flat blank plates that bolt directly onto the existing
+  `Carlon B114R-UPC` 6-32 mounting screws:
+  * **Dimensions:** **`114.3 × 69.8 mm`** (matching the original US Decora
+    plate footprint; adjust slightly if needed to hide old paint lines), ~3–4
+    mm thick, with two centered clearance/countersunk holes spaced at **`83.34
+    mm`** (`3.281"`).
+  * **Material Safety (Never Use PLA):** Print strictly in **UL 94 V-0
+    flame-retardant filament** (e.g., **Prusament PETG V0**, **FR-ABS**, or
+    **PC-FR** — self-extinguishing and heat-resistant > 80–110 °C; **never
+    PLA**, which softens in a warm cabin and is flammable). Optionally add a
+    thin closed-cell silicone/neoprene perimeter gasket for extra moisture
+    sealing in the head and galley.
 
 ---
 
@@ -755,9 +756,6 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 | **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(Opt. 3 alt)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
 | **BTicino Livinglight Anthracite 20W USB-C [PD](#usb-pd) (1 mod)** *(Opt. 3 optional)* | `L4192C` | Elettronew (IT/FR) | **In stock** — €20.68 [TTC](#ht-and-ttc) (100–240V 50/60 Hz) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
 | **BTicino Livinglight 1-Mod Anthracite Blank** *(Opt. 3)* | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
-| **BTicino Livinglight 3-Mod White Plate** *(head/galley blank)* | `LNA4803BI` (`120 × 86 mm`) | Elettronew (IT/FR) | **In stock** — €5.28 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-livinglight-plaque-3-modules-carres-lna4803bi-3475.html) |
-| **BTicino Livinglight 1-Mod White Blank** *(head/galley blank)* | `N4950` | Elettronew (IT/FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light/bticino-living-light-faux-module-n4950-284.html) |
-| **BTicino 503 Solid White Blank Cover** *(1-piece white alt)* | `503EC` (`114 × 80 mm`, paintable) | Elettronew (IT/FR) | **In stock** — €1.34 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-couvercle-pour-boite-a-3-places-encastree-ou-murale-a-peindre-503ec-1376.html) |
 | **Legrand Batibox + Dooxie / Céliane** *(Opt. 1 & 2)* | 1- or 2-gang French boxes & sockets | Leroy Merlin / Castorama / Bricoman (FR) | Widely stocked off the shelf across France | Local French DIY stores |
 | **Legrand Arteor US Support Frame** *(Opt. 5)* | `576040` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€3.40 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€2.80 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664429-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/frame-3-modules-fixation-a-vis-2-x4-us-italie-n-f-b-674654) |
 | **Legrand Arteor French [2P+T](#2pt) 16A Socket** *(Opt. 5)* | `572021` | Blanc Habitat (FR) / MaterielElectrique (FR) | **In stock** at Blanc Habitat (€8.22 [TTC](#ht-and-ttc)); BackOrder at MaterielElectrique (€8.20 [TTC](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/gamme-arteor/664216-product) / [MaterielElectrique](https://www.materielelectrique.com/catalogue/p/prise-de-courant-2p-t-10-16a-a-eclipses-arteor-carre-blanc-674442) |
@@ -810,8 +808,9 @@ indicative ([TTC](#ht-and-ttc) / [HT](#ht-and-ttc)) and exclude shipping.
 * [ ] Decommission and remove the wet-location **head** and **galley** outlets
   ([ABYC E-11](#abyc-e-11) `E-11.13.3.5`), splice daisy-chain pass-through
   wires inside each `Carlon B114R-UPC` box with WAGO `221` lever connectors,
-  and close with the selected BTicino **White** (`LNA4803BI` + 3× `N4950` or
-  `503EC`) and **Anthracite** (`LNA4803AR` + 3× `L4950`) blank cover plates.
+  and close with **3D-printed UL 94 V-0 blank cover plates** (1× White, 1×
+  Anthracite; `114.3 × 69.8 mm`, `83.34 mm` screw holes) bolted directly onto
+  the existing 6-32 box screws.
 * [ ] Test-fit one BTicino Livinglight Option 3 kit (`LN4703` + `LNA4803AR` +
   `L4140/16` + `L4192C` / `L4950`) inside the tightest daisy-chained Carlon
   `B114R-UPC` box (`69.5 mm` center / `40 mm` corners, `14 cu. in.`) to confirm
