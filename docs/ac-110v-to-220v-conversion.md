@@ -153,7 +153,8 @@ and causing the resistors to overheat and smoke.
   screw spacing, measured **`69.5 mm` depth in the center** tapering to **`40
   mm` at the corners** due to diagonal internal tabs) fitted with standard 125V
   Leviton outlets.
-* There are **3 [AC](#ac-and-dc) branch breakers** dedicated to wall outlets:
+* There are **3 15A [AC](#ac-and-dc) branch breakers** dedicated to wall
+  outlets:
   * **Starboard side:** Connects directly to a 125V [GFCI](#gfci) receptacle
     (with **Test/Reset** buttons), which daisy-chains to **2 downstream
     outlets**.
@@ -417,17 +418,17 @@ Options](#annex-alternative-wall-plug-options):
    `L+N` disconnection.
 5. **Why 16A Protection Is Required Even Though Seagram Is Wired for 30A:**
    Even though Seagram's internal shore feeder wiring (`10 AWG`) is sized to
-   carry 30A, stepping the main shore-entry overcurrent protection down to
-   **16A** is still necessary for two reasons:
-   * **Upstream Shore Cord & Inlet Protection:** Both the European shore-power
-     cable and the converted **16A 220V Marinco shore inlet** are strictly
-     rated for **16A maximum**; legacy 30A breakers/fuses would allow sustained
-     overloads above their 16A rating.
-   * **Downstream 16A Wall-Outlet Protection:** Standard European wall
-     receptacles — including the elected **BTicino `L4140`** — are strictly
-     rated **16A / 250V AC** (never higher). A 16A upstream [RCBO](#rcbo)
-     protects both the shore connection and the downstream 16A outlets even
-     where existing US panel branch breakers are rated higher (e.g., 20A).
+   carry 30A — and the individual [AC](#ac-and-dc) branch breakers feeding the
+   wall outlets are confirmed **15A** (so the downstream 16A-rated BTicino
+   `L4140` outlets are already protected against overcurrent on their branch
+   circuit) — stepping the main shore-entry breaker down to **16A** is still
+   required to protect the **upstream 16A European shore-power cord** and **16A
+   220V Marinco shore inlet**. Both are strictly rated for **16A maximum**;
+   with multiple 15A branch loads running simultaneously, legacy 30A main
+   breakers/fuses would allow sustained currents above 16A through the shore
+   cord and inlet. *(Additionally, a true [2P](#1pn-and-2p) 16A [RCBO](#rcbo)
+   ensures overcurrent protection on both conductors even if dock polarity is
+   reversed and bypasses a single-pole 15A branch breaker.)*
 
 ### Active Options Under Evaluation
 
