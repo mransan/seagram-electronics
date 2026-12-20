@@ -1,9 +1,21 @@
 # AC Shore-Power Conversion: 110V US to 220V European
 
 This document describes the [AC](#ac-and-dc) shore-power conversion on
-**Seagram** from the original US **110V–120V / 60 Hz** architecture (dual 30A
-inlets) to European **220V–230V / 50 Hz** shore power (dual 16A inlets)
+**Seagram** (a **2006 Sabre 386**, originally built to the 2006 [ABYC
+E-11](#abyc-e-11) standard) from US **110V–120V / 60 Hz** architecture (dual
+30A inlets) to European **220V–230V / 50 Hz** shore power (dual 16A inlets)
 **without an isolation transformer**.
+
+Design philosophy:
+
+* **Long-Term European Cruising:** Seagram is expected to remain long-term in
+  Europe, which is why **220V–230V** is adopted as the primary [AC](#ac-and-dc)
+  voltage rather than installing a heavy, costly isolation transformer.
+* **Easy Reversibility to US 110V:** Because there is still a chance the vessel
+  may return to the US, the conversion is intentionally designed so reverting
+  to 110V remains straightforward (reusing the original US wall boxes with zero
+  woodwork, preserving existing 30A-capable feeder wiring, selecting
+  dual-voltage 100–240V USB-C modules, and verifying 110V/60 Hz operation).
 
 All technical acronyms and abbreviations used below are defined in the
 [Acronyms & Glossary](#acronyms--glossary) section at the end of this document.
@@ -60,7 +72,7 @@ All technical acronyms and abbreviations used below are defined in the
 | **Shore Connection (Line 1)** | 1× 30A Marinco inlet | 1× 16A 220V Marinco inlet | **Done** |
 | **Shore Connection (Line 2)** | 1× 30A Marinco inlet | 1× 16A 220V Marinco inlet | **Pending** |
 | **Breaker Panel [LEDs](#led)** | 110V-dimensioned [LEDs](#led) + series resistors | Blue Sea Systems 230V [AC](#ac-and-dc) [LEDs](#led) | **Purchased (to install)** |
-| **Wall Plugs** | 125V Leviton [GFCI](#gfci) + parallel outlets in `Carlon B114R-UPC` boxes | BTicino Livinglight Anthracite in existing `B114R-UPC` boxes + 3D-printed UL 94 V-0 blank plates (head/galley) | **Purchased (to install)** |
+| **Wall Plugs** | 125V Leviton [GFCI](#gfci) + daisy-chained outlets in `Carlon B114R-UPC` boxes | BTicino Livinglight Anthracite (`L4140`) in existing `B114R-UPC` boxes + 3D-printed `Prusament PETG V0` blank plates (head/galley) | **Purchased (to install)** |
 | **Overcurrent & Leakage Breakers** | 30A panel main breakers + inlet inline fuse + outlet 120V [GFCIs](#gfci) | Evaluating **Alt. 2** (true [2P](#1pn-and-2p) [RCBOs](#rcbo) in `F107N4D`) vs. **Alt. 3** (SVB `52910` + 2× Siemens `5SV1`) | **Evaluating (Alt. 2 vs. Alt. 3)** |
 
 ---
@@ -77,15 +89,19 @@ For European 220V–230V operation, the inlets are being re-wired to **two 16A
 * **Line 2:** Still to be converted from the original 30A 120V Marinco inlet to
   a matching 16A 220V Marinco inlet.
 
-Key wiring constraints across both shore inlets:
+Key wiring constraints across both shore inlets (already implemented as part of
+Seagram's original 2006 [ABYC](#abyc-e-11)-compliant Sabre 386 wiring — must be
+**preserved** through the new [RCBO](#rcbo) box):
 
 * **Independent Neutrals:** The Neutral ([N](#l-n-and-pe)) conductors for Shore
-  Line 1 and Shore Line 2 must remain completely separate from the inlets
-  through the breakers and [AC](#ac-and-dc) panel.
-* **No Onboard Neutral-Ground Bond:** Because there is no isolation
-  transformer, Neutral and Protective Earth ([PE](#l-n-and-pe) / Ground) must
-  not be bonded onboard; any [N](#l-n-and-pe)-[PE](#l-n-and-pe) bond will
-  immediately trip the upstream 30mA residual current breakers.
+  Line 1 and Shore Line 2 are already completely separate from the inlets
+  through the [AC](#ac-and-dc) panel (per 2006 [ABYC E-11](#abyc-e-11)) and
+  must remain strictly isolated through the new breakers.
+* **No Onboard Neutral-Ground Bond:** Already unbonded onboard per 2006
+  [ABYC](#abyc-e-11). Because there is no isolation transformer, Neutral and
+  Protective Earth ([PE](#l-n-and-pe) / Ground) must remain unbonded onboard;
+  any [N](#l-n-and-pe)-[PE](#l-n-and-pe) bond will immediately trip the
+  upstream 30mA residual current breakers.
 * **Galvanic Isolator:** The Protective Earth ([PE](#l-n-and-pe)) wires from
   the inlets remain connected through the existing galvanic isolator outside
   the [RCBO](#rcbo) breakers.
@@ -136,11 +152,18 @@ and causing the resistors to overheat and smoke.
   PVC electrical wall boxes (`14 cu. in.`, `57 × 92 mm` cutout, `83.34 mm`
   screw spacing, measured **`69.5 mm` depth in the center** tapering to **`40
   mm` at the corners** due to diagonal internal tabs) fitted with standard 125V
-  Leviton outlets wired in parallel, including [GFCI](#gfci) receptacles with
-  **Test/Reset** buttons.
-* When downstream outlets are wired to the [GFCI](#gfci)'s `LOAD` terminals,
-  they share its ground-fault protection; when wired in true parallel via the
-  `LINE` terminals, they operate independently.
+  Leviton outlets.
+* There are **3 [AC](#ac-and-dc) branch breakers** dedicated to wall outlets:
+  * **Starboard side:** Connects directly to a 125V [GFCI](#gfci) receptacle
+    (with **Test/Reset** buttons), which daisy-chains to **2 downstream
+    outlets**.
+  * **Port side:** Connects directly to a 125V [GFCI](#gfci) receptacle, which
+    daisy-chains to **2 downstream outlets**.
+  * **Microwave:** Connects to a single regular (non-[GFCI](#gfci)) 125V
+    outlet.
+* On both the Starboard and Port branches, the 2 downstream outlets are
+  currently wired under each [GFCI](#gfci)'s **`LOAD` terminals**, sharing its
+  ground-fault protection.
 
 ### Why It Does Not Work on 220V–230V
 
@@ -184,28 +207,30 @@ duplex receptacle with **one** European 16A 250V socket — and/or **dual-voltag
 **Mechanical Fit Against Seagram's Carlon `B114R-UPC` Blue Box (Measured On
 Board):**
 
-| Dimension | Carlon `B114R-UPC` (14 cu. in.) | BTicino Livinglight Anthracite (`LN4703` + `L4140/16` / `L4192C`) | Fit Verdict |
+| Dimension | Carlon `B114R-UPC` (14 cu. in.) | BTicino Livinglight Anthracite (`LN4703` + `L4140` / `L4192C`) | Fit Verdict |
 | :--- | :--- | :--- | :--- |
 | **Screw spacing** | **83.34 mm** (3.281", 6-32 screws) | **83.5 mm** (Italian 503 standard) | **Exact bolt-on** (0.16 mm delta; reuse 6-32 screws) |
 | **Narrow cavity width** | ~51–52 mm internal (57.2 mm OD) | **44 mm** module body | **Fits cleanly** (~3.5–4 mm clearance per side) |
 | **Length between bosses** | ~70–74 mm internal (92 mm cutout) | **66 mm** (3 × 22 mm modules) | **Fits cleanly** |
-| **Box depth (center / corners)** | **69.5 mm center**, **40 mm corners** *(diagonal tabs)* | **30.5 mm** (`L4140/16`) / **30.0 mm** (`L4192C`) recessed | **Fits:** clears 40 mm corners by **~9.5–10 mm**; **avoid** flat `L4140/16F` (needs 40.5–50 mm) |
+| **Box depth (center / corners)** | **69.5 mm center**, **40 mm corners** *(diagonal tabs)* | **30.5 mm** (`L4140`) / **30.0 mm** (`L4192C`) recessed | **Fits:** clears 40 mm corners by **~9.5–10 mm**; **avoid** flat `L4140/16F` (needs 40.5–50 mm) |
 | **Cover plate size** | 114.3 × 69.8 mm (US Decora) | **120 × 86 mm** (`LNA4803AR`) | **Fully hides** cutout & old Decora outline (+6 mm tall, +16 mm wide) |
 
-**Socket Choice — [Schuko (Type F)](#schuko-type-f) vs. French Earth-Pin (Type
-E):**
+**Socket Choice — Elected BTicino `L4140` ([Schuko Type F](#schuko-type-f)):**
 
-Both Livinglight Anthracite sockets occupy **2 modules (44 × 44 mm)**, sit
-**30.5 mm** deep behind the wall surface (clearing the `B114R-UPC`'s 40 mm
-corner tabs by ~9.5 mm), and feature **screw terminals** rated for
-flexible/stranded wire up to **2.5 mm²** *(avoid push-in automatic-terminal
-`AF` / `A` variants with stranded marine cable)*:
+Livinglight Anthracite sockets occupy **2 modules (44 × 44 mm)**, sit **30.5
+mm** deep behind the wall surface (clearing the `B114R-UPC`'s 40 mm corner tabs
+by ~9.5 mm), are strictly rated **16A / 250V AC**, and feature **screw
+terminals** rated for flexible/stranded wire up to **2.5 mm²** *(avoid push-in
+automatic-terminal `AF` / `A` variants with stranded marine cable)*:
 
+* **BTicino `L4140` ([Schuko Type F](#schuko-type-f) + Italian 10A, 16A 250V) —
+  Elected & Purchased:** Clean round-hole faceplate that accepts 100% of modern
+  French/EU grounded [CEE 7/7](#cee-77) hybrid plugs, 2-pin Europlugs, and
+  Italian 10A plugs.
 * **BTicino `L4140/16` (Universal [Schuko Type F](#schuko-type-f) + Italian
-  10/16A, 250V) — Recommended:** Accepts 100% of modern French/EU grounded [CEE
-  7/7](#cee-77) hybrid plugs, 2-pin Europlugs, and Italian 10A/16A plugs — and
-  is cheaper in Anthracite than the non-universal `L4140` (P30). *(Avoid the
-  flush-retracting flat **`L4140/16F`** variant: it requires 40.5–50 mm box
+  10/16A, 16A 250V) — Optional Alternative:** Adds oversized slotted holes for
+  legacy 16A 3-in-line Italian plugs at a slightly lower unit price. *(Avoid
+  the flush-retracting flat **`L4140/16F`** variant: it requires 40.5–50 mm box
   depth, which conflicts with the `B114R-UPC`'s 40 mm diagonal corner tabs.)*
 * **BTicino `L4142` (French [2P+T](#2pt) Type E earth-pin, 16A 250V, screw
   terminals):** Only required if using vintage pre-1990s French-only plugs
@@ -223,31 +248,31 @@ and draw < 0.05 W in standby:
 * **BTicino `L4192C` (1 module, 20W [USB-PD](#usb-pd) — Recommended):** Single
   Type-C port with fast Power Delivery (5V/3A, 9V/2.2A, 12V/1.6A, **100–240V
   50/60 Hz**). Because it takes only **1 module**, it can either sit **next to
-  the 2-module `L4140/16` outlet** in the 3rd slot (replacing the `L4950`
-  blank) **or** replace the AC plug altogether (e.g., 1–3× `L4192C` + `L4950`
-  blanks in berth or nav-station boxes).
+  the 2-module `L4140` outlet** in the 3rd slot (replacing the `L4950` blank)
+  **or** replace the AC plug altogether (e.g., 1–3× `L4192C` + `L4950` blanks
+  in berth or nav-station boxes).
 * **Other Catalog USB-C Variants (100–240V / 110–230V, 50/60 Hz):**
   * `L4191CC` (1 module): Dual USB-C, 5V / 15W total (no [USB-PD](#usb-pd)).
   * `L4286C2` (2 modules): Dual USB-C, 5V / 15W total (no [USB-PD](#usb-pd)).
 
 **Complete Anthracite Kit (Single Cart on Elettronew — Verified 2026-12-18):**
 
-* *1× EU Outlet + Blank:* `LN4703` + `LNA4803AR` + `L4140/16` + `L4950` =
-  **€28.53 [TTC](#ht-and-ttc)**.
+* *1× EU Outlet + Blank:* `LN4703` + `LNA4803AR` + `L4140` + `L4950` = **€29.11
+  [TTC](#ht-and-ttc)**.
 * *1× EU Outlet + 1× 20W [USB-PD](#usb-pd) (no blank):* `LN4703` + `LNA4803AR`
-  + `L4140/16` + `L4192C` = **€47.58 [TTC](#ht-and-ttc)**.
+  + `L4140` + `L4192C` = **€48.16 [TTC](#ht-and-ttc)**.
 * *USB-C-Only Box (alternative to a wall plug, 2× 20W [USB-PD](#usb-pd) +
   Blank):* `LN4703` + `LNA4803AR` + 2× `L4192C` + `L4950` = **€50.21
   [TTC](#ht-and-ttc)**.
 
 | Part | BTicino Ref | Role | Verified Stock & Price | Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **Support Frame (83.5 mm)** | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
-| **Cover Plate (Anthracite)** | `LNA4803AR` | 3-module square plate (120 × 86 mm) | **In stock** — €5.36 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
-| **230V Socket (2 mod, Anthracite)** | `L4140/16` | Universal [Schuko](#schuko-type-f) + IT 10/16A, **screw terminals** | **In stock** — €19.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
-| **230V Socket (2 mod, alt)** | `L4140` | [Schuko](#schuko-type-f) + IT 10A, **screw terminals** (30.5 mm recessed) | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **Support Frame (83.5 mm)** *(purchased)* | `LN4703` | 3-module frame for 503 / US box | **In stock** — €1.86 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) |
+| **Cover Plate (Anthracite)** *(purchased)* | `LNA4803AR` | 3-module square plate (120 × 86 mm) | **In stock** — €5.36 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
+| **230V Socket (2 mod, Anthracite)** *(elected & purchased)* | `L4140` | [Schuko](#schuko-type-f) + IT 10A, 16A 250V, **screw terminals** (30.5 mm recessed) | **In stock** — €20.26 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **230V Socket (2 mod, alt)** | `L4140/16` | Universal [Schuko](#schuko-type-f) + IT 10/16A, 16A 250V, **screw terminals** | **In stock** — €19.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
 | **20W USB-C [PD](#usb-pd) Charger (1 mod, optional)** | `L4192C` | **100–240V 50/60 Hz**, 20W Type-C, **screw terminals** (30.0 mm recessed) | **In stock** — €20.68 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
-| **Blank Filler (1 mod, Anthracite)** | `L4950` | Fills unused 1-module slot(s) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) |
+| **Blank Filler (1 mod, Anthracite)** *(purchased)* | `L4950` | Fills unused 1-module slot(s) | **In stock** — €1.63 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) |
 
 * **Centered 2-Module Alternative (best corner-tab clearance, no blank):**
   BTicino `LN4719` (centered 2-module 83.5 mm frame) + `LNA4819AR` (Anthracite
@@ -266,25 +291,26 @@ and draw < 0.05 W in standby:
   * **Filament Safety Requirement (Never Use PLA):** Because this sits around
     live 230V wiring inside a warm boat cabin, **do not use PLA** (softens at
     ~55–60 °C and is flammable). Print exclusively in a **UL 94 V-0
-    flame-retardant filament** (e.g., **Prusament PETG V0**, **FR-ABS**, or
-    **PC-FR**). The printed cover acts purely as cosmetic trim over the
-    CE-certified `LN4703` frame and `L4140/16` socket body (which carry all
-    electrical insulation and plug-insertion forces).
+    flame-retardant filament**. The printed cover acts purely as cosmetic trim
+    over the CE-certified `LN4703` frame and `L4140` socket body (which carry
+    all electrical insulation and plug-insertion forces).
+  * **Selected Filament:** [Prusament PETG V0 Jet Black (1 kg, UL 94 V-0)](
+    https://www.prusa3d.com/product/prusament-petg-v0-jet-black-1kg-nfc/)
 
 > [!TIP] **Pre-Order & Marine Wiring Checks for `B114R-UPC` (14 cu. in.):** 1.
-> **Test-fit one box first:** Order a single test kit (`LN4703` + `LNA4803AR` +
-> `L4140/16` + `L4192C` + `L4950`) and test-fit in the tightest daisy-chained
-> `B114R-UPC` box. While `L4140/16` + `L4950` leaves one end wide open for wire
-> bends (and a centered standalone `L4192C` + 2× `L4950` sits dead center over
-> the 69.5 mm cavity), packing **both** `L4140/16` + `L4192C` into a `14 cu.
-> in.` daisy-chained box will be snug — tuck wire bends and Wago splices into
-> the **69.5 mm center pocket** and confirm the `120 × 86 mm` plate clears
-> adjacent teak trim. 2. **Stranded wire gauge (`2.5 mm²` screw-terminal
-> limit):** Seagram's 14 [AWG](#awg) (2.08 mm²) tinned marine wire fits
-> directly using insulated ferrules (`L4192C` accepts `1× 2.5 mm²` per
-> terminal). Where a branch uses **12 [AWG](#awg) (3.31 mm²)** or daisy-chained
-> parallel pass-through wires, splice inside the 69.5 mm center cavity with
-> **WAGO `221-413`** lever connectors and run short 2.5 mm² ferruled pigtails.
+> **Test-fit one box first:** Test-fit one kit (`LN4703` + `LNA4803AR` +
+> `L4140` + `L4192C` / `L4950`) in the tightest daisy-chained `B114R-UPC` box.
+> While `L4140` + `L4950` leaves one end wide open for wire bends (and a
+> centered standalone `L4192C` + 2× `L4950` sits dead center over the 69.5 mm
+> cavity), packing **both** `L4140` + `L4192C` into a `14 cu. in.`
+> daisy-chained box will be snug — tuck wire bends and Wago splices into the
+> **69.5 mm center pocket** and confirm the `120 × 86 mm` plate clears adjacent
+> teak trim. 2. **Stranded wire gauge (`2.5 mm²` screw-terminal limit):**
+> Seagram's 14 [AWG](#awg) (2.08 mm²) tinned marine wire fits directly using
+> insulated ferrules (`L4192C` accepts `1× 2.5 mm²` per terminal). Where a
+> branch uses **12 [AWG](#awg) (3.31 mm²)** or daisy-chained parallel
+> pass-through wires, splice inside the 69.5 mm center cavity with **WAGO
+> `221-413`** lever connectors and run short 2.5 mm² ferruled pigtails.
 
 ### Wet-Location Outlets (Head & Galley) — Removal & Blank Covers
 
@@ -304,20 +330,24 @@ and galley outlets will be decommissioned and removed**:
   (3-port) lever connectors. Keep each junction box **accessible** behind a
   removable screw-on blank cover plate (never permanently glue or glass over a
   live splice).
-* **3D-Printed Blank Cover Plates (1× White + 1× Anthracite, No Frame
-  Needed):** Instead of buying BTicino support frames and blank modules,
-  3D-print two solid flat blank plates that bolt directly onto the existing
-  `Carlon B114R-UPC` 6-32 mounting screws:
+* **3D-Printed Blank Cover Plates (No Frame Needed):** Instead of buying
+  BTicino support frames and blank modules, 3D-print two solid flat blank
+  plates that bolt directly onto the existing `Carlon B114R-UPC` 6-32 mounting
+  screws:
   * **Dimensions:** **`114.3 × 69.8 mm`** (matching the original US Decora
     plate footprint; adjust slightly if needed to hide old paint lines), ~3–4
     mm thick, with two centered clearance/countersunk holes spaced at **`83.34
     mm`** (`3.281"`).
   * **Material Safety (Never Use PLA):** Print strictly in **UL 94 V-0
-    flame-retardant filament** (e.g., **Prusament PETG V0**, **FR-ABS**, or
-    **PC-FR** — self-extinguishing and heat-resistant > 80–110 °C; **never
-    PLA**, which softens in a warm cabin and is flammable). Optionally add a
-    thin closed-cell silicone/neoprene perimeter gasket for extra moisture
-    sealing in the head and galley.
+    flame-retardant filament** (self-extinguishing and heat-resistant > 80 °C;
+    **never PLA**, which softens in a warm cabin and is flammable). Optionally
+    add a thin closed-cell silicone/neoprene perimeter gasket for extra
+    moisture sealing in the head and galley.
+  * **Selected Filament:** [Prusament PETG V0 Jet Black (1 kg, UL 94 V-0)](
+    https://www.prusa3d.com/product/prusament-petg-v0-jet-black-1kg-nfc/)
+    *(note: Prusament PETG V0 is offered in **Jet Black** and **Natural**, not
+    pure White — print both plates in Jet Black, or use Natural for a lighter
+    head plate).*
 
 ### Other Wall-Plug Options Evaluated
 
@@ -343,11 +373,11 @@ Options](#annex-alternative-wall-plug-options):
 
 ### Current US Approach Implemented on the Boat
 
-* **Seagram (2006 build)** has a US-style main [AC](#ac-and-dc) panel equipped
-  with double-pole main breakers (typically rated for 30A at 120V), single-pole
-  branch breakers, a reverse polarity indicator light (wired between Neutral
-  and Ground), an **inline fuse right after the shore-power inlet**, and a
-  galvanic isolator at the shore-power inlet.
+* **Seagram (2006 Sabre 386)** has a US-style main [AC](#ac-and-dc) panel
+  equipped with double-pole main breakers (typically rated for 30A at 120V),
+  single-pole branch breakers, a reverse polarity indicator light (wired
+  between Neutral and Ground), an **inline fuse right after the shore-power
+  inlet**, and a galvanic isolator at the shore-power inlet.
 * Because Seagram was built in **2006 (pre-2009 [ABYC E-11](#abyc-e-11)
   update)**, this original US architecture — pairing the inline inlet fuse
   (10-foot / 3 m feeder overcurrent rule `E-11.10.2.8.3`), the reverse-polarity
@@ -374,17 +404,30 @@ Options](#annex-alternative-wall-plug-options):
    trips immediately), and the Neutrals for Shore 1 and Shore 2 must stay
    completely separate. Additionally, 120V reverse-polarity indicator bulbs can
    burn out or trip the 30mA breaker if shore polarity reverses at 230V.
-4. **3-Meter Inlet Rule, Legacy Inline Fuse & Amperage Rating:** Both **[ISO
+4. **3-Meter Inlet Rule & Legacy Inline Fuse:** Both **[ISO
    13297](#iso-13297)** and modern **[ABYC E-11](#abyc-e-11)** (`E-11.11.1`)
    require **30mA earth-leakage protection** ([RCD](#rcd)/[RCBO](#rcbo) or
    [ELCI](#elci)) within **3 meters (10 ft)** of the shore-power inlet (unless
    an isolation transformer is fitted within that distance). While Seagram's
    existing inline inlet fuse met the legacy 10-foot overcurrent feeder rule
    for 120V US service, a fuse provides **no 30mA ground-fault protection**, is
-   sized for the legacy 30A 120V circuit rather than the converted **16A 230V**
-   inlets (and may only fuse one conductor or carry a 125V rating). The new < 3
-   m **16A 30mA [RCBO](#rcbo) box** replaces the legacy inline fuse with proper
-   16A overcurrent + 30mA leakage + simultaneous `L+N` disconnection.
+   sized for 30A rather than 16A (and may only fuse one conductor or carry a
+   125V rating). The new < 3 m **16A 30mA [RCBO](#rcbo) box** replaces the
+   legacy inline fuse with proper 16A overcurrent + 30mA leakage + simultaneous
+   `L+N` disconnection.
+5. **Why 16A Protection Is Required Even Though Seagram Is Wired for 30A:**
+   Even though Seagram's internal shore feeder wiring (`10 AWG`) is sized to
+   carry 30A, stepping the main shore-entry overcurrent protection down to
+   **16A** is still necessary for two reasons:
+   * **Upstream Shore Cord & Inlet Protection:** Both the European shore-power
+     cable and the converted **16A 220V Marinco shore inlet** are strictly
+     rated for **16A maximum**; legacy 30A breakers/fuses would allow sustained
+     overloads above their 16A rating.
+   * **Downstream 16A Wall-Outlet Protection:** Standard European wall
+     receptacles — including the elected **BTicino `L4140`** — are strictly
+     rated **16A / 250V AC** (never higher). A 16A upstream [RCBO](#rcbo)
+     protects both the shore connection and the downstream 16A outlets even
+     where existing US panel branch breakers are rated higher (e.g., 20A).
 
 ### Active Options Under Evaluation
 
@@ -651,10 +694,11 @@ for deprioritized wall-plug and breaker options are archived in the
 | **Blue Sea 230V [AC](#ac-and-dc) [LED](#led) — Green** *(purchased)* | Blue Sea `8134` | AMZ eShop (EU) / ASAP Supplies (UK) | **In stock** — €4.29 (EU) / £5.14 (UK) | [AMZ eShop (8134)](https://www.amz-eshop.com/en/indicator-light-led-230v-ac-230vled-green-8134.html) / [ASAP](https://www.asap-supplies.com/products/blue-sea-green-led-indicator-lamp-230v-ac-8-28134) |
 | **BTicino Livinglight 3-Mod 83.5 mm Frame** *(purchased)* | `LN4703` | Elettronew (IT/FR) / Confort-Electrique (FR) | **In stock** — €1.86 [TTC](#ht-and-ttc) (Elettronew) / €5.49 [TTC](#ht-and-ttc) (FR) | [Elettronew](https://www.elettronew.com/fr/bticino-light-tech/bticino-livinglight-support-3-modules-ln4703-213.html) / [Confort-Electrique](https://www.confort-electrique.fr/support-vis-modules-bticino-living-light-p-13036.html) |
 | **BTicino Livinglight 3-Mod Anthracite Plate** *(purchased)* | `LNA4803AR` | Elettronew (IT/FR) | **In stock** — €5.36 [TTC](#ht-and-ttc) (€4.39 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-livinglight/bticino-plaque-livinglight-3-modules-carres-lna4803ar-3474.html) |
-| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f)+IT 16A Socket** *(purchased)* | `L4140/16` | Elettronew (IT/FR) | **In stock** — €19.68 [TTC](#ht-and-ttc) (€16.13 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
-| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(alt)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f) Socket** *(elected & purchased)* | `L4140` | Elettronew (IT/FR) | **In stock** — €20.26 [TTC](#ht-and-ttc) (€16.61 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-livinglight-prise-schuko-2t-l4140-1319.html) |
+| **BTicino Livinglight Anthracite [Schuko](#schuko-type-f)+IT 16A Socket** *(alt)* | `L4140/16` | Elettronew (IT/FR) | **In stock** — €19.68 [TTC](#ht-and-ttc) (€16.13 [HT](#ht-and-ttc)) | [Elettronew](https://www.elettronew.com/fr/bticino-living-international/bticino-living-light-prise-schuko-l4140-16-184.html) |
 | **BTicino Livinglight Anthracite 20W USB-C [PD](#usb-pd) (1 mod)** | `L4192C` | Elettronew (IT/FR) | **In stock** — €20.68 [TTC](#ht-and-ttc) (100–240V 50/60 Hz) | [Elettronew](https://www.elettronew.com/fr/modules-antharacite-bticino-living-light/chargeur-usb-bticino-livinglight-type-c1-module-anthracite-l4192c-37122.html) |
-| **BTicino Livinglight 1-Mod Anthracite Blank** | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
+| **BTicino Livinglight 1-Mod Anthracite Blank** *(purchased)* | `L4950` | Elettronew (IT/FR) / Liberotech (FR) | **In stock** — €1.63 [TTC](#ht-and-ttc) (Elettronew) / €1.62 [TTC](#ht-and-ttc) (Liberotech) | [Elettronew](https://www.elettronew.com/en/bticino-living-international/bticino-livinglight-falso-module-l4950-177.html) / [Liberotech](https://www.liberotech.fr/fr/suppression-modules-anthracite-bticino-livilight-l4950.html) |
+| **Prusament PETG V0 Jet Black (UL 94 V-0, 1 kg)** *(selected for 3D-printed plates)* | Prusament PETG V0 | Prusa Research (EU) | Official Prusa store (UL 94 V-0 self-extinguishing PETG) | [Prusa3D](https://www.prusa3d.com/product/prusament-petg-v0-jet-black-1kg-nfc/) |
 | **ABB True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (110V `TEST`: Yes)** *(Alt. 2A)* | `DS202C C16 A30` (`2CSR252140R1164`) | Blanc Habitat (FR) | **In stock** — €367.20 [TTC](#ht-and-ttc) (€306.00 [HT](#ht-and-ttc)) | [Blanc Habitat](https://www.blanc-habitat.com/abb/254561-disj-diff-ds202c-2p-6-10ka-c-16a-30ma-type-a-2csr252140r1164-abb-472153) |
 | **Siemens True [2P](#1pn-and-2p) 16A [C-Curve](#b-curve-and-c-curve) 30mA [Type A](#type-a) [RCBO](#rcbo) (110V `TEST`: No)** *(Alt. 2B)* | SENTRON `5SU1326-7FP16` | Elettronew (IT/FR) | **In stock** — €127.30 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/interrupteurs-magnetothermique-differentiels-siemens/magnetothermique-differentiel-siemens-2p-16a-30ma-6ka-2m-type-a-41349.html) |
 | **BTicino Compact 4-Mod [IP65](#ip65-and-ip68) Box** *(Alt. 2)* | Idroboard `F107N4D` (`200 × 128 × 115.6 mm`) | Elettronew (IT/FR) | **In stock** — €18.55 [TTC](#ht-and-ttc) | [Elettronew](https://www.elettronew.com/fr/tableaux-electriques/bticino-tableau-mural-renforce-ip65-4-modules-f107n4d-11063.html) |
@@ -697,15 +741,15 @@ for deprioritized wall-plug and breaker options are archived in the
 * [ ] Decommission and remove the wet-location **head** and **galley** outlets
   ([ABYC E-11](#abyc-e-11) `E-11.13.3.5`), splice daisy-chain pass-through
   wires inside each `Carlon B114R-UPC` box with WAGO `221` lever connectors,
-  and close with **3D-printed UL 94 V-0 blank cover plates** (1× White, 1×
-  Anthracite; `114.3 × 69.8 mm`, `83.34 mm` screw holes) bolted directly onto
-  the existing 6-32 box screws.
+  and close with **3D-printed `Prusament PETG V0` (UL 94 V-0) blank cover
+  plates** (`114.3 × 69.8 mm`, `83.34 mm` screw holes) bolted directly onto the
+  existing 6-32 box screws.
 * [ ] Install the purchased BTicino Livinglight Anthracite kits (`LN4703` +
-  `LNA4803AR` + `L4140/16` + `L4192C` / `L4950`) in the remaining `Carlon
+  `LNA4803AR` + `L4140` + `L4192C` / `L4950`) in the remaining `Carlon
   B114R-UPC` boxes (`69.5 mm` center / `40 mm` corners, `14 cu. in.`),
   pigtailing 12 [AWG](#awg) / parallel branches via WAGO `221-413` + 2.5 mm²
-  ferrules tucked in the 69.5 mm center cavity, and 3D-printing UL 94 V-0
-  narrow plates where teak trim restricts the `120 × 86 mm` faceplate.
+  ferrules tucked in the 69.5 mm center cavity, and 3D-printing narrow plates
+  in `Prusament PETG V0` where teak trim restricts the `120 × 86 mm` faceplate.
 * [ ] Energize each line individually (after verifying shore polarity) and
   press the **Test** button on both [RCBOs](#rcbo) to confirm immediate 30mA
   trip operation.
