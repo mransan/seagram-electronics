@@ -64,6 +64,11 @@ electronics for the Seagram sailing yacht.
     power budgeting.
   - [`seatalk1`](docs/seatalk1.md): SeaTalk1 protocol specification, electrical
     architecture, Wired-OR signaling, datagram structures, and N2K bridging.
+  - [`wiring-diagram-approaches`](docs/wiring-diagram-approaches.md):
+    Evaluation of free, Git-native approaches for complex AC & DC boat wiring
+    diagrams with HTML/printable colored output (QElectroTech, KiCad, WireViz,
+    draw.io, and custom YAML SSOT + generator pipeline), with pros, cons,
+    recommendations, and a suggested POC.
 - `parts/`: Hardware component and gateway specifications (separate from
   per-sensor integration guides in `docs/HALMET-integration/`).
   - [`E22158`](parts/E22158.md): Raymarine SeaTalk1 to SeaTalkng Converter Kit
